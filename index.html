@@ -49,11 +49,24 @@
           <p class="lead">Save ₹1 a day. Give your time. Help someone in need.</p>
           <a class="button" href="./contribute.html">Get involved <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="story-visual" aria-label="Illustrated stories of community care" aria-roledescription="carousel">
+        <div
+          class="story-visual"
+          role="region"
+          aria-roledescription="carousel"
+          aria-labelledby="sceneCarouselLabel"
+        >
+          <h2 class="visually-hidden" id="sceneCarouselLabel">Community illustrations</h2>
+          <p class="visually-hidden" id="sceneLive" aria-live="polite" aria-atomic="true"></p>
           <div class="scene-track" id="sceneTrack">
-            <article class="art-scene scene-water is-active" data-scene="0" aria-hidden="false">
-              <span class="scene-kicker">01 / EVERY DROP COUNTS</span>
-              <span class="art-sticker sticker-one">A LITTLE<br>GOES A LONG WAY</span>
+            <article
+              class="art-scene scene-water is-active"
+              id="hero-scene-0"
+              data-scene="0"
+              aria-hidden="false"
+              aria-label="Slide 1 of 4"
+            >
+              <span class="scene-kicker" aria-hidden="true">01 / EVERY DROP COUNTS</span>
+              <span class="art-sticker sticker-one" aria-hidden="true">A LITTLE<br>GOES A LONG WAY</span>
               <svg class="scene-art" viewBox="0 0 620 410" role="img" aria-label="A giant smiling water drop surrounded by ripples and tiny stars">
                 <path d="M306 47C306 47 190 181 190 253a116 116 0 0 0 232 0C422 181 306 47 306 47Z" fill="#9ed6e9" stroke="#25232b" stroke-width="8" stroke-linejoin="round"/>
                 <path d="M250 245c0-24 19-43 43-43" fill="none" stroke="#fffdf7" stroke-width="13" stroke-linecap="round"/>
@@ -66,11 +79,17 @@
                 <circle cx="470" cy="287" r="12" fill="#cfe9d8" stroke="#25232b" stroke-width="5"/>
                 <circle cx="147" cy="263" r="9" fill="#ddd4f5" stroke="#25232b" stroke-width="5"/>
               </svg>
-              <span class="scene-caption">One small act. A ripple of good.</span>
+              <span class="scene-caption" aria-hidden="true">One small act. A ripple of good.</span>
             </article>
-            <article class="art-scene scene-hands" data-scene="1" aria-hidden="true">
-              <span class="scene-kicker">02 / SHARE WHAT YOU CAN</span>
-              <span class="art-sticker sticker-two">GIVE A<br>HELPING HAND</span>
+            <article
+              class="art-scene scene-hands"
+              id="hero-scene-1"
+              data-scene="1"
+              aria-hidden="true"
+              aria-label="Slide 2 of 4"
+            >
+              <span class="scene-kicker" aria-hidden="true">02 / SHARE WHAT YOU CAN</span>
+              <span class="art-sticker sticker-two" aria-hidden="true">GIVE A<br>HELPING HAND</span>
               <svg class="scene-art" viewBox="0 0 620 410" role="img" aria-label="Two hands passing a heart-shaped gift">
                 <path d="M102 265c32-38 76-51 119-35l77 29 31-19c24-14 52-8 63 12 8 15 2 34-13 45l-84 61c-23 17-53 21-80 11l-93-34Z" fill="#f7cbd8" stroke="#25232b" stroke-width="8" stroke-linejoin="round"/>
                 <path d="m518 265-62-40c-31-20-73-18-102 5l-64 50 47 43 75-28 45 34Z" fill="#cce5f3" stroke="#25232b" stroke-width="8" stroke-linejoin="round"/>
@@ -80,11 +99,17 @@
                 <circle cx="484" cy="132" r="14" fill="#cfe9d8" stroke="#25232b" stroke-width="5"/>
                 <path d="M120 337q190 60 380 0" fill="none" stroke="#25232b" stroke-width="7" stroke-linecap="round"/>
               </svg>
-              <span class="scene-caption">You don't need a lot to make a difference.</span>
+              <span class="scene-caption" aria-hidden="true">You don't need a lot to make a difference.</span>
             </article>
-            <article class="art-scene scene-community" data-scene="2" aria-hidden="true">
-              <span class="scene-kicker">03 / BETTER, TOGETHER</span>
-              <span class="art-sticker sticker-three">COMMUNITY<br>OVER EVERYTHING</span>
+            <article
+              class="art-scene scene-community"
+              id="hero-scene-2"
+              data-scene="2"
+              aria-hidden="true"
+              aria-label="Slide 3 of 4"
+            >
+              <span class="scene-kicker" aria-hidden="true">03 / BETTER, TOGETHER</span>
+              <span class="art-sticker sticker-three" aria-hidden="true">COMMUNITY<br>OVER EVERYTHING</span>
               <svg class="scene-art" viewBox="0 0 620 410" role="img" aria-label="Three cheerful neighbours standing together around a growing plant">
                 <path d="M90 340h440" stroke="#25232b" stroke-width="8" stroke-linecap="round"/>
                 <path d="M170 341v-84q0-43 43-43t43 43v84Z" fill="#f7cbd8" stroke="#25232b" stroke-width="7"/>
@@ -105,11 +130,17 @@
                 <path d="M302 116v-39m0 25q-43-45-67-9 25 33 67 9Zm0-9q33-48 68-18-22 39-68 18Z" fill="#a9d1ad" stroke="#25232b" stroke-width="6" stroke-linejoin="round"/>
                 <path d="M284 341h36l-8 28h-20Z" fill="#f7e9a9" stroke="#25232b" stroke-width="6"/>
               </svg>
-              <span class="scene-caption">Small contributions. Stronger communities.</span>
+              <span class="scene-caption" aria-hidden="true">Small contributions. Stronger communities.</span>
             </article>
-            <article class="art-scene scene-care" data-scene="3" aria-hidden="true">
-              <span class="scene-kicker">04 / CARE IN ACTION</span>
-              <span class="art-sticker sticker-four">KINDNESS<br>IN MOTION</span>
+            <article
+              class="art-scene scene-care"
+              id="hero-scene-3"
+              data-scene="3"
+              aria-hidden="true"
+              aria-label="Slide 4 of 4"
+            >
+              <span class="scene-kicker" aria-hidden="true">04 / CARE IN ACTION</span>
+              <span class="art-sticker sticker-four" aria-hidden="true">KINDNESS<br>IN MOTION</span>
               <svg class="scene-art" viewBox="0 0 620 410" role="img" aria-label="A cheerful parcel of essentials with a heart and sparkles">
                 <path d="M180 183 310 117l130 66v151H180Z" fill="#f7e9a9" stroke="#25232b" stroke-width="8" stroke-linejoin="round"/>
                 <path d="m180 183 130 70 130-70M310 253v81" fill="none" stroke="#25232b" stroke-width="8" stroke-linejoin="round"/>
@@ -122,18 +153,54 @@
                 <circle cx="139" cy="293" r="10" fill="#cce5f3" stroke="#25232b" stroke-width="5"/>
                 <path d="M130 352h360" stroke="#25232b" stroke-width="7" stroke-linecap="round"/>
               </svg>
-              <span class="scene-caption">Real people. Practical help. Shared hope.</span>
+              <span class="scene-caption" aria-hidden="true">Real people. Practical help. Shared hope.</span>
             </article>
           </div>
           <div class="scene-controls">
             <div class="scene-dots" role="group" aria-label="Choose an illustration">
-              <button class="scene-dot active" type="button" aria-label="Show water illustration" aria-pressed="true" data-go="0"></button>
-              <button class="scene-dot" type="button" aria-label="Show helping hands illustration" aria-pressed="false" data-go="1"></button>
-              <button class="scene-dot" type="button" aria-label="Show community illustration" aria-pressed="false" data-go="2"></button>
-              <button class="scene-dot" type="button" aria-label="Show care illustration" aria-pressed="false" data-go="3"></button>
+              <button
+                class="scene-dot active"
+                type="button"
+                aria-label="Show water illustration"
+                aria-pressed="true"
+                aria-controls="hero-scene-0"
+                data-go="0"
+              ></button>
+              <button
+                class="scene-dot"
+                type="button"
+                aria-label="Show helping hands illustration"
+                aria-pressed="false"
+                aria-controls="hero-scene-1"
+                data-go="1"
+              ></button>
+              <button
+                class="scene-dot"
+                type="button"
+                aria-label="Show community illustration"
+                aria-pressed="false"
+                aria-controls="hero-scene-2"
+                data-go="2"
+              ></button>
+              <button
+                class="scene-dot"
+                type="button"
+                aria-label="Show care illustration"
+                aria-pressed="false"
+                aria-controls="hero-scene-3"
+                data-go="3"
+              ></button>
             </div>
-            <span class="scene-count" id="sceneCount">01 / 04</span>
-            
+            <button
+              class="scene-pause"
+              id="scenePause"
+              type="button"
+              aria-pressed="false"
+              aria-label="Pause automatic slideshow"
+            >
+              Pause
+            </button>
+            <span class="scene-count" id="sceneCount" aria-hidden="true">01 / 04</span>
           </div>
         </div>
       </section>
@@ -255,11 +322,43 @@
       const sceneCards = Array.from(document.querySelectorAll('.art-scene'));
       const sceneDots = Array.from(document.querySelectorAll('.scene-dot'));
       const sceneCount = document.querySelector('#sceneCount');
+      const sceneLive = document.querySelector('#sceneLive');
+      const scenePause = document.querySelector('#scenePause');
       const SCENE_INTERVAL_MS = 5000;
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const sceneTotal = sceneCards.length;
+      const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const prefersReducedMotion = () => motionQuery.matches;
       let activeScene = 0;
       let sceneTimer = null;
-      let scenePaused = false;
+      let hoverHold = false;
+      let interactionHold = false;
+      let autoplayAllowed = !prefersReducedMotion();
+
+      function slideCaption(scene) {
+        return scene?.querySelector('.scene-caption')?.textContent?.trim() || '';
+      }
+
+      function announceScene() {
+        if (!sceneLive) return;
+        const caption = slideCaption(sceneCards[activeScene]);
+        sceneLive.textContent =
+          'Slide ' +
+          (activeScene + 1) +
+          ' of ' +
+          sceneTotal +
+          (caption ? '. ' + caption : '');
+      }
+
+      function updatePauseControl() {
+        if (!scenePause) return;
+        scenePause.hidden = prefersReducedMotion();
+        scenePause.setAttribute('aria-pressed', String(!autoplayAllowed));
+        scenePause.textContent = autoplayAllowed ? 'Pause' : 'Play';
+        scenePause.setAttribute(
+          'aria-label',
+          autoplayAllowed ? 'Pause automatic slideshow' : 'Play automatic slideshow',
+        );
+      }
 
       function showScene(index) {
         activeScene = (index + sceneCards.length) % sceneCards.length;
@@ -267,13 +366,17 @@
           const active = i === activeScene;
           scene.classList.toggle('is-active', active);
           scene.setAttribute('aria-hidden', String(!active));
+          scene.setAttribute('aria-label', 'Slide ' + (i + 1) + ' of ' + sceneTotal);
+          scene.querySelector('.scene-art')?.setAttribute('aria-hidden', 'true');
         });
         sceneDots.forEach((dot, i) => {
           const active = i === activeScene;
           dot.classList.toggle('active', active);
           dot.setAttribute('aria-pressed', String(active));
         });
-        sceneCount.textContent = String(activeScene + 1).padStart(2, '0') + ' / 04';
+        sceneCount.textContent =
+          String(activeScene + 1).padStart(2, '0') + ' / ' + String(sceneTotal).padStart(2, '0');
+        announceScene();
       }
 
       function stopSceneAutoplay() {
@@ -283,46 +386,85 @@
         }
       }
 
+      function canAutoplay() {
+        return (
+          autoplayAllowed &&
+          !hoverHold &&
+          !interactionHold &&
+          !document.hidden &&
+          sceneTotal > 1 &&
+          !prefersReducedMotion()
+        );
+      }
+
       function startSceneAutoplay() {
         stopSceneAutoplay();
-        if (prefersReducedMotion || scenePaused || document.hidden || sceneCards.length < 2) return;
+        if (!canAutoplay()) return;
         sceneTimer = window.setInterval(() => {
           showScene(activeScene + 1);
         }, SCENE_INTERVAL_MS);
       }
 
-      function pauseSceneAutoplay() {
-        scenePaused = true;
+      function holdSceneAutoplayForInteraction() {
+        interactionHold = true;
         stopSceneAutoplay();
-      }
-
-      function resumeSceneAutoplay() {
-        scenePaused = false;
-        startSceneAutoplay();
+        window.setTimeout(() => {
+          interactionHold = false;
+          startSceneAutoplay();
+        }, SCENE_INTERVAL_MS * 2);
       }
 
       sceneDots.forEach((dot) =>
         dot.addEventListener('click', () => {
           showScene(Number(dot.dataset.go));
-          pauseSceneAutoplay();
-          window.setTimeout(resumeSceneAutoplay, SCENE_INTERVAL_MS * 2);
+          holdSceneAutoplayForInteraction();
         }),
       );
 
+      scenePause?.addEventListener('click', () => {
+        autoplayAllowed = !autoplayAllowed;
+        updatePauseControl();
+        if (autoplayAllowed) startSceneAutoplay();
+        else stopSceneAutoplay();
+      });
+
       if (sceneRoot) {
-        sceneRoot.addEventListener('mouseenter', pauseSceneAutoplay);
-        sceneRoot.addEventListener('mouseleave', resumeSceneAutoplay);
-        sceneRoot.addEventListener('focusin', pauseSceneAutoplay);
+        sceneRoot.addEventListener('mouseenter', () => {
+          hoverHold = true;
+          stopSceneAutoplay();
+        });
+        sceneRoot.addEventListener('mouseleave', () => {
+          hoverHold = false;
+          startSceneAutoplay();
+        });
+        sceneRoot.addEventListener('focusin', () => {
+          hoverHold = true;
+          stopSceneAutoplay();
+        });
         sceneRoot.addEventListener('focusout', (event) => {
-          if (!sceneRoot.contains(event.relatedTarget)) resumeSceneAutoplay();
+          if (!sceneRoot.contains(event.relatedTarget)) {
+            hoverHold = false;
+            startSceneAutoplay();
+          }
         });
       }
+
+      motionQuery.addEventListener('change', (event) => {
+        if (event.matches) {
+          autoplayAllowed = false;
+          stopSceneAutoplay();
+        } else if (autoplayAllowed) {
+          startSceneAutoplay();
+        }
+        updatePauseControl();
+      });
 
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) stopSceneAutoplay();
         else startSceneAutoplay();
       });
 
+      updatePauseControl();
       showScene(0);
       startSceneAutoplay();
 

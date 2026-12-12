@@ -1,5 +1,17 @@
 /* Home page */
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .home-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
@@ -179,8 +191,33 @@
   background: var(--ink);
 }
 
-.scene-count {
+.scene-pause {
   margin-left: auto;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  background: var(--paper-2);
+  font-family: inherit;
+  font-size: 0.6875rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--motion), box-shadow var(--motion);
+}
+
+.scene-pause:hover {
+  transform: translate(1px, 1px);
+  box-shadow: var(--shadow-press);
+}
+
+.scene-pause[hidden] {
+  display: none;
+}
+
+.scene-count {
   font-size: 0.625rem;
   font-weight: 900;
   letter-spacing: 0.1em;

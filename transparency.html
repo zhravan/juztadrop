@@ -95,69 +95,74 @@
         </header>
 
         <div class="t-filters">
-          <div class="t-tabs" role="group" aria-label="Filter by activity type">
-            <button class="t-tab active" type="button" data-type="all">All activity</button>
-            <button class="t-tab" type="button" data-type="income">Received</button>
-            <button class="t-tab" type="button" data-type="expense">Spent</button>
-          </div>
-
-          <div class="t-filter-panel">
-            <div class="t-presets">
-              <span class="t-kicker">Date range</span>
-              <div class="preset-options" role="group" aria-label="Quick date range">
+          <div class="t-filters__row t-filters__row--primary">
+            <div class="t-tabs" role="group" aria-label="Filter by activity type">
+              <button class="t-tab active" type="button" data-type="all">All activity</button>
+              <button class="t-tab" type="button" data-type="income">Received</button>
+              <button class="t-tab" type="button" data-type="expense">Spent</button>
+            </div>
+            <div class="t-presets" role="group" aria-label="Quick date range">
+              <span class="t-kicker">Period</span>
+              <div class="preset-options">
                 <button type="button" class="t-preset date-preset" data-days="7">7 days</button>
                 <button type="button" class="t-preset date-preset active" data-days="30">30 days</button>
                 <button type="button" class="t-preset date-preset" data-days="90">90 days</button>
                 <button type="button" class="t-preset date-preset" data-days="all">All time</button>
               </div>
             </div>
-            <div class="t-filter-grid">
-              <label class="t-field t-field--search" for="search">
-                <span class="t-kicker">Search</span>
-                <input id="search" type="search" placeholder="Activity, reference…" aria-label="Search ledger" />
-              </label>
-              <div class="t-field t-field--contributor">
-                <span class="t-kicker" id="contributorLabel">Contributor</span>
-                <div class="t-contributor" id="contributorSelect">
+          </div>
+
+          <div class="t-filters__row t-filters__row--secondary">
+            <label class="t-field t-field--search" for="search">
+              <span class="t-kicker">Search</span>
+              <input id="search" type="search" placeholder="Activity, reference, name…" aria-label="Search ledger" />
+            </label>
+            <div class="t-field t-field--contributor">
+              <span class="t-kicker" id="contributorLabel">Contributor</span>
+              <div class="t-contributor" id="contributorSelect">
+                <button
+                  class="t-contributor-trigger"
+                  id="contributorTrigger"
+                  type="button"
+                  aria-labelledby="contributorLabel contributorValue"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                >
+                  <span id="contributorValue">All contributors</span>
+                  <span class="t-chevron" aria-hidden="true">⌄</span>
+                </button>
+                <div class="t-contributor-menu" id="contributorMenu" role="listbox" aria-labelledby="contributorLabel" hidden>
                   <button
-                    class="t-contributor-trigger"
-                    id="contributorTrigger"
+                    class="t-contributor-option contributor-option is-selected"
                     type="button"
-                    aria-labelledby="contributorLabel contributorValue"
-                    aria-haspopup="listbox"
-                    aria-expanded="false"
+                    role="option"
+                    aria-selected="true"
+                    data-value="all"
                   >
-                    <span id="contributorValue">All contributors</span>
-                    <span aria-hidden="true">⌄</span>
+                    <span>All contributors</span>
                   </button>
-                  <div class="t-contributor-menu" id="contributorMenu" role="listbox" aria-labelledby="contributorLabel" hidden>
-                    <button
-                      class="t-contributor-option contributor-option is-selected"
-                      type="button"
-                      role="option"
-                      aria-selected="true"
-                      data-value="all"
-                    >
-                      <span>All contributors</span>
-                    </button>
-                  </div>
                 </div>
               </div>
-              <label class="t-field" for="fromDate">
-                <span class="t-kicker">From</span>
-                <input id="fromDate" type="date" aria-label="From date" />
-              </label>
-              <label class="t-field" for="toDate">
-                <span class="t-kicker">To</span>
-                <input id="toDate" type="date" aria-label="To date" />
-              </label>
-              <button class="t-btn t-btn--primary" id="applyFilters" type="button">Apply</button>
-              <button class="t-btn t-btn--ghost" id="allDates" type="button" aria-label="Reset filters">Reset</button>
             </div>
+            <details class="t-filter-custom" id="customDates">
+              <summary>Custom dates</summary>
+              <div class="t-filter-custom__grid">
+                <label class="t-field" for="fromDate">
+                  <span class="t-kicker">From</span>
+                  <input id="fromDate" type="date" aria-label="From date" />
+                </label>
+                <label class="t-field" for="toDate">
+                  <span class="t-kicker">To</span>
+                  <input id="toDate" type="date" aria-label="To date" />
+                </label>
+                <button class="t-btn t-btn--primary" id="applyFilters" type="button">Apply dates</button>
+              </div>
+            </details>
+            <button class="t-btn t-btn--ghost t-btn--reset" id="allDates" type="button">Reset filters</button>
           </div>
         </div>
 
-        <p class="t-period" id="periodNote">Loading verified activity…</p>
+        <p class="t-ledger-status" id="ledgerStatus" role="status" aria-live="polite">Loading verified activity…</p>
         <div class="payu-status" id="payuStatus" role="status" aria-live="polite" hidden></div>
         <div id="ledger" class="t-ledger-body">
           <div class="t-skeleton-block" aria-hidden="true">
@@ -414,9 +419,9 @@
             '<td class="mono">' +
             formatDate(entry.date) +
             '</td>' +
-            '<td><strong>' +
+            '<td class="t-table-activity"><strong>' +
             esc(title) +
-            '</strong><br /><span class="mono">' +
+            '</strong><span class="t-table-sub">' +
             esc(subtitle) +
             '</span></td>' +
             '<td><span class="t-tx__pill">' +
@@ -476,8 +481,18 @@
           )
           .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
-        document.querySelector('#periodNote').textContent =
-          'Showing verified activity from ' + formatDate(from) + ' to ' + formatDate(to) + '.';
+        const statusEl = document.querySelector('#ledgerStatus');
+        const typeLabel =
+          activeType === 'income' ? 'Received' : activeType === 'expense' ? 'Spent' : 'All activity';
+        statusEl.textContent =
+          typeLabel +
+          ' · ' +
+          formatDate(from) +
+          ' to ' +
+          formatDate(to) +
+          ' · ' +
+          filtered.length +
+          (filtered.length === 1 ? ' entry' : ' entries');
 
         const root = document.querySelector('#ledger');
         if (!filtered.length) {
@@ -518,9 +533,9 @@
 
         const pager =
           pageCount > 1
-            ? '<nav class="t-pagination" aria-label="Ledger pages"><span>Showing ' +
+            ? '<nav class="t-pagination" aria-label="Ledger pages"><span>' +
               (startIndex + 1) +
-              '–' +
+              ' to ' +
               endIndex +
               ' of ' +
               filtered.length +
@@ -533,16 +548,13 @@
               '</span> <button class="page-button" id="nextPage" type="button" ' +
               (currentPage === pageCount ? 'disabled' : '') +
               '>Next</button></div></nav>'
-            : '<div class="t-pagination"><span>Showing all ' + filtered.length + ' entries</span></div>';
+            : '';
 
         root.innerHTML =
-          '<div class="t-ledger-meta"><span><strong>' +
-          filtered.length +
-          '</strong> verified entries</span><span>Newest first</span></div>' +
           cardsHtml +
-          '<table class="t-desktop-table"><thead><tr><th>Date</th><th>Activity</th><th>Method</th><th>Reference</th><th style="text-align:right">Amount</th></tr></thead><tbody>' +
+          '<div class="t-table-wrap"><table class="t-desktop-table"><colgroup><col class="col-date" /><col class="col-activity" /><col class="col-method" /><col class="col-reference" /><col class="col-amt" /></colgroup><thead><tr><th>Date</th><th>Activity</th><th>Method</th><th>Reference</th><th class="t-th-amt">Amount</th></tr></thead><tbody>' +
           tableRows +
-          '</tbody></table>' +
+          '</tbody></table></div>' +
           pager;
 
         const previous = root.querySelector('#previousPage');
@@ -551,13 +563,22 @@
         if (next) next.addEventListener('click', () => { currentPage += 1; render(); });
       }
 
+      function clearPresetHighlight() {
+        document.querySelectorAll('.date-preset').forEach((button) => button.classList.remove('active'));
+      }
+
       function setRange(start, end, preset = 'custom') {
         currentPage = 1;
         fromInput.value = start;
         toInput.value = end;
-        document.querySelectorAll('.date-preset').forEach((button) =>
-          button.classList.toggle('active', button.dataset.days === String(preset)),
-        );
+        if (preset === 'custom') {
+          clearPresetHighlight();
+          document.querySelector('#customDates')?.setAttribute('open', '');
+        } else {
+          document.querySelectorAll('.date-preset').forEach((button) =>
+            button.classList.toggle('active', button.dataset.days === String(preset)),
+          );
+        }
         render();
       }
 
@@ -648,23 +669,34 @@
         render();
       });
 
-      document.querySelector('#applyFilters').addEventListener('click', () => {
+      function applyCustomDates() {
         if (!fromInput.value || !toInput.value || fromInput.value > toInput.value) {
           setPayUStatus('Choose a valid date range.', true);
           return;
         }
+        clearPresetHighlight();
+        payuStatus.hidden = true;
         currentPage = 1;
         render();
+      }
+
+      document.querySelector('#applyFilters').addEventListener('click', applyCustomDates);
+
+      fromInput.addEventListener('change', () => {
+        clearPresetHighlight();
+        applyCustomDates();
       });
+      toInput.addEventListener('change', applyCustomDates);
 
       document.querySelector('#allDates').addEventListener('click', () => {
         searchInput.value = '';
         chooseContributor('all', 'All contributors');
         activeType = 'all';
+        payuStatus.hidden = true;
         document.querySelectorAll('.t-tab').forEach((item) => item.classList.toggle('active', item.dataset.type === 'all'));
-        const firstDate =
-          entries.map((entry) => entry.date).filter(Boolean).sort()[0] || PAYU_START_DATE;
-        setRange(firstDate, todayIST(), 'all');
+        document.querySelector('#customDates')?.removeAttribute('open');
+        const today = todayIST();
+        setRange(shiftDate(today, -29), today, '30');
       });
 
       async function load() {
