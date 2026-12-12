@@ -1,24 +1,39 @@
-/* Just A Drop · Warm editorial minimalism (Gentle Earth) */
+/* Just A Drop · Warm editorial minimalism (brand palette) */
 
 :root {
   color-scheme: light;
-  --ivory: #faf8f2;
-  --forest: #315c4c;
-  --forest-hover: #274a3d;
-  --sage: #a8b9a0;
-  --sage-soft: #e4ebe1;
-  --clay: #c98569;
-  --clay-soft: #f3e5dc;
-  --sand: #e9e0d0;
-  --charcoal: #292d29;
+  /* Core brand */
+  --brand-blue: #223997;
+  --brand-blue-hover: #1a2d78;
+  --brand-blue-soft: #e6eaf7;
+  --brand-blue-mid: #a8b5e0;
+  --brand-magenta: #dd0560;
+  --brand-magenta-hover: #b80450;
+  --brand-magenta-soft: #fce8f0;
+  --brand-magenta-mid: #f06a9a;
+  --brand-purple: #2e0452;
+  --brand-purple-hover: #23033f;
+  --brand-purple-soft: #ede6f5;
+  --brand-ink: #1e1c1c;
+
+  /* Semantic (layout + components) */
+  --ivory: #faf9fc;
+  --forest: var(--brand-blue);
+  --forest-hover: var(--brand-blue-hover);
+  --sage: var(--brand-blue-mid);
+  --sage-soft: var(--brand-blue-soft);
+  --clay: var(--brand-magenta);
+  --clay-soft: var(--brand-magenta-soft);
+  --sand: var(--brand-purple-soft);
+  --charcoal: var(--brand-ink);
   --white: #ffffff;
-  --muted: #777970;
-  --line: rgba(41, 45, 41, 0.1);
+  --muted: #5e5a66;
+  --line: rgba(30, 28, 28, 0.1);
   --border: 1px solid var(--line);
   --radius: 10px;
   --radius-lg: 14px;
-  --shadow-sm: 0 8px 28px rgba(41, 45, 41, 0.06);
-  --shadow-md: 0 14px 40px rgba(41, 45, 41, 0.08);
+  --shadow-sm: 0 8px 28px rgba(30, 28, 28, 0.06);
+  --shadow-md: 0 14px 40px rgba(30, 28, 28, 0.08);
   --font-serif: 'DM Serif Display', Georgia, 'Times New Roman', serif;
   --font-sans: 'DM Sans', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -34,15 +49,15 @@
   --paper: var(--ivory);
   --paper-2: var(--white);
   --ink: var(--charcoal);
-  --blue: var(--forest);
-  --blue-hover: var(--forest-hover);
-  --green: var(--forest);
-  --green-soft: var(--sage-soft);
-  --yellow: var(--sand);
-  --mint: var(--sage-soft);
-  --coral: var(--clay);
-  --coral-soft: var(--clay-soft);
-  --sky: var(--sage-soft);
+  --blue: var(--brand-blue);
+  --blue-hover: var(--brand-blue-hover);
+  --green: var(--brand-blue);
+  --green-soft: var(--brand-blue-soft);
+  --yellow: var(--brand-purple-soft);
+  --mint: var(--brand-blue-soft);
+  --coral: var(--brand-magenta);
+  --coral-soft: var(--brand-magenta-soft);
+  --sky: var(--brand-blue-soft);
   --border-strong: var(--border);
   --font-ui: var(--font-body);
   --shadow: var(--shadow-sm);
@@ -131,7 +146,7 @@ h4 {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(250, 248, 242, 0.92);
+  background: rgba(250, 249, 252, 0.92);
   backdrop-filter: blur(12px);
   border-bottom: var(--border);
 }
@@ -458,7 +473,7 @@ h4 {
 
 .stat-card--focus {
   background: var(--sand);
-  border-color: rgba(49, 92, 76, 0.15);
+  border-color: rgba(34, 57, 151, 0.18);
 }
 
 .stat-card__label {
@@ -566,6 +581,25 @@ h4 {
 
 .site-footer a:hover {
   color: var(--forest);
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.4;
+}
+
+.footer-link__icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  color: var(--forest);
+  opacity: 0.92;
+}
+
+.footer-link:hover .footer-link__icon {
+  opacity: 1;
 }
 
 .site-footer__closing {

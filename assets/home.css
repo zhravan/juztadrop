@@ -87,7 +87,7 @@
 }
 
 .scene-care {
-  background: linear-gradient(160deg, #eef2eb, var(--ivory));
+  background: linear-gradient(160deg, var(--brand-blue-soft), var(--ivory));
 }
 
 .scene-kicker {

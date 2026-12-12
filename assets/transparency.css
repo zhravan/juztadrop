@@ -4,7 +4,7 @@
   --shadow: var(--shadow-sm);
   --shadow-press: 1px 1px 0 var(--ink);
   --font-display: var(--font-heading);
-  --sky: #dce8ff;
+  --sky: #d4daf5;
 }
 .transparency {
   padding: 48px 0 56px;
@@ -55,7 +55,7 @@
   justify-self: end;
   width: min(100%, 280px);
   padding: 22px 20px;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: var(--radius-lg);
   background: var(--white);
   box-shadow: var(--shadow-sm);
@@ -83,7 +83,7 @@
   gap: 12px;
   margin-bottom: 32px;
   padding: 18px 20px;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: var(--radius);
   background: var(--paper-2);
   box-shadow: var(--shadow-sm);
@@ -131,7 +131,7 @@
 
 .t-metric {
   padding: 22px 20px;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
   transition: transform var(--motion), box-shadow var(--motion);
@@ -211,7 +211,7 @@
 
 .t-metric.is-loading .t-metric__value {
   color: transparent;
-  background: linear-gradient(90deg, #e8dfd0 25%, #f5efe4 50%, #e8dfd0 75%);
+  background: linear-gradient(90deg, #e6e2ef 25%, #f5f2fa 50%, #e6e2ef 75%);
   background-size: 200% 100%;
   animation: t-shimmer 1.2s ease infinite;
   border-radius: 6px;
@@ -239,7 +239,7 @@
 /* Ledger panel */
 .t-ledger {
   padding: 26px 24px 22px;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: 14px;
   background: var(--paper-2);
   box-shadow: var(--shadow);
@@ -253,7 +253,7 @@
   gap: 16px;
   margin-bottom: 22px;
   padding-bottom: 18px;
-  border-bottom: 1px solid rgba(41, 45, 41, 0.12);
+  border-bottom: 1px solid rgba(30, 28, 28, 0.12);
 }
 
 .t-ledger__head h2 {
@@ -276,7 +276,7 @@
   gap: 14px;
   margin-bottom: 18px;
   padding: 16px;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: var(--radius);
   background: var(--paper);
   box-shadow: var(--shadow-sm);
@@ -300,7 +300,7 @@
   flex-wrap: wrap;
   gap: 6px;
   padding: 5px;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: var(--radius);
   background: var(--paper-2);
   box-shadow: var(--shadow-sm);
@@ -357,7 +357,7 @@
 .t-preset {
   min-height: 36px;
   padding: 6px 12px;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: 7px;
   background: var(--paper-2);
   font-family: inherit;
@@ -397,7 +397,7 @@
 .t-filter-custom {
   flex: 1 1 220px;
   min-width: 0;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: 8px;
   background: var(--paper-2);
 }
@@ -472,7 +472,7 @@
   width: 100%;
   min-height: 44px;
   padding: 0 12px;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: 8px;
   background: var(--paper-2);
   font-family: inherit;
@@ -490,7 +490,7 @@
 .t-btn {
   min-height: 44px;
   padding: 0 16px;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: 8px;
   font-family: inherit;
   font-size: 14px;
@@ -516,7 +516,7 @@
 .t-ledger-status {
   margin: 0 0 14px;
   padding: 10px 12px;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: 8px;
   background: var(--mint);
   font-size: 0.875rem;
@@ -527,7 +527,7 @@
 .payu-status {
   margin: 0 0 14px;
   padding: 12px 14px;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: 8px;
   background: var(--green-soft);
   font-size: 14px;
@@ -571,7 +571,7 @@
   margin: 0 0 10px;
   padding: 6px 10px;
   display: inline-block;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: 6px;
   background: var(--yellow);
   font-family: var(--font-mono);
@@ -587,7 +587,7 @@
   align-items: center;
   padding: 14px 16px;
   margin-bottom: 8px;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: var(--radius);
   background: var(--paper-2);
   box-shadow: var(--shadow-sm);
@@ -612,7 +612,7 @@
   height: 42px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: 8px;
   font-size: 11px;
   font-weight: 600;
@@ -693,7 +693,7 @@
 .t-pagination button {
   min-height: 36px;
   padding: 0 12px;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: 7px;
   background: var(--yellow);
   font-family: inherit;
@@ -754,7 +754,7 @@
   margin-bottom: 8px;
   border: 2px solid rgba(26, 26, 26, 0.15);
   border-radius: var(--radius);
-  background: linear-gradient(90deg, #efe6d8 25%, #faf4ea 50%, #efe6d8 75%);
+  background: linear-gradient(90deg, #e6e2ef 25%, #f5f2fa 50%, #e6e2ef 75%);
   background-size: 200% 100%;
   animation: t-shimmer 1.2s ease infinite;
 }
@@ -773,7 +773,7 @@
 
 .t-trust details {
   margin-bottom: 10px;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: var(--radius);
   background: var(--paper-2);
   box-shadow: var(--shadow-sm);
@@ -831,7 +831,7 @@
   max-height: 220px;
   overflow: auto;
   padding: 6px;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: var(--radius);
   background: var(--paper-2);
   box-shadow: var(--shadow);
@@ -874,7 +874,7 @@
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: var(--radius);
   background: var(--paper-2);
   box-shadow: var(--shadow-sm);
@@ -945,7 +945,7 @@
 
 .t-desktop-table th {
   padding: 11px 12px;
-  border-bottom: 1px solid rgba(41, 45, 41, 0.12);
+  border-bottom: 1px solid rgba(30, 28, 28, 0.12);
   text-align: left;
   font-size: 0.6875rem;
   font-weight: 600;
@@ -1040,13 +1040,13 @@
 
 .t-type-pill--expense {
   background: var(--clay-soft);
-  color: #8f4f38;
+  color: var(--brand-magenta-hover);
 }
 
 .t-desktop-table .t-tx__pill {
   display: inline-block;
   padding: 4px 10px;
-  border: 1px solid rgba(41, 45, 41, 0.12);
+  border: 1px solid rgba(30, 28, 28, 0.12);
   border-radius: 999px;
   background: var(--yellow);
   font-size: 0.6875rem;
