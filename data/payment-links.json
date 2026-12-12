@@ -3,15 +3,15 @@
   "description": "Public activity names for PayU payment links. Use labels for udf1 slugs or payment-link invoice ids (lowercase). fallback_by_date applies when PayU reporting does not yet include link metadata.",
   "labels": {
     "general": "General community fund",
-    "secret-santa-2026": "Just A Drop Secret Santa Event",
-    "inv90023a9d086449d9aa93faca42e8c902": "Just A Drop Secret Santa Event"
+    "secret-santa-2026": "justadrop Secret Santa Event",
+    "inv90023a9d086449d9aa93faca42e8c902": "justadrop Secret Santa Event"
   },
   "default_income_activity": "Community contribution",
   "fallback_by_date": [
     {
       "from": "2026-12-13",
       "to": "2027-12-05",
-      "activity": "Just A Drop Secret Santa Event",
+      "activity": "justadrop Secret Santa Event",
       "sources": ["PayU"]
     }
   ]

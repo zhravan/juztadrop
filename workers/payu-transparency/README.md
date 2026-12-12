@@ -1,6 +1,6 @@
 # PayU transparency Worker
 
-This directory contains the Cloudflare Worker used by the Just A Drop public ledger.
+This directory contains the Cloudflare Worker used by the justadrop public ledger.
 
 ## Runtime contract
 

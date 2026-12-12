@@ -1,4 +1,4 @@
-name: Deploy Juzt A Drop to GitHub Pages
+name: Deploy justadrop to GitHub Pages
 
 on:
   push:

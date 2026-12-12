@@ -236,7 +236,7 @@
     }
   }
 
-  global.JuztaDropPayU = {
+  global.justadropPayU = {
     PAYU_API,
     PAYU_START_DATE,
     todayIST,

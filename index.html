@@ -7,9 +7,9 @@
     <link rel="icon" type="image/svg+xml" href="./assets/jad-favicon.svg" sizes="any" />
     <meta
       name="description"
-      content="Just a Drop of water might fill someone’s thirst. Save ₹1 a day and help someone in need."
+      content="justadrop — A drop of water might fill someone’s thirst. Save ₹1 a day and help someone in need."
     />
-    <title>Juzt A Drop | A little help, together</title>
+    <title>justadrop | A little help, together</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap"
@@ -431,7 +431,7 @@
         }
       }
     
-      /* Juzt A Drop · pastel neobrutalist system */
+      /* justadrop · pastel neobrutalist system */
       :root {
         color-scheme: light;
         --paper: #fffdf7;
@@ -1127,8 +1127,8 @@
   </head>
   <body>
     <header class="wrap top">
-      <a class="brand" href="./" aria-label="Juzt A Drop"
-        ><img src="./assets/justadrop-logo.svg" alt="Juzt A Drop" /></a
+      <a class="brand" href="./" aria-label="justadrop"
+        ><img src="./assets/justadrop-logo.svg" alt="justadrop" /></a
       ><button
         class="menu-toggle"
         id="menuToggle"
@@ -1147,7 +1147,7 @@
       <section class="hero">
         <div>
           <div class="eyebrow"><span class="dot"></span>A COMMUNITY INITIATIVE</div>
-          <h1>Just a drop of water might fill someone’s thirst.</h1>
+          <h1>A drop of water might fill someone’s thirst.</h1>
           <p>Save ₹1 a day. Give your time. Help someone in need.</p>
           <div class="hero-actions">
             <a class="button" href="./contribute.html">Get involved <span aria-hidden="true">↗</span></a>
@@ -1288,7 +1288,7 @@
 
     </main>
     <footer class="wrap footer">
-      <a class="footer-brand" href="./">Juzt A Drop</a>
+      <a class="footer-brand" href="./">justadrop</a>
       <nav class="footlinks" aria-label="Footer navigation">
         <a href="./story.html">Our story</a><a href="./transparency.html">Transparency</a
         ><a href="./contribute.html">Volunteer</a
@@ -1297,7 +1297,7 @@
           >Open source ↗</a
         >
       </nav>
-      <span class="copyright">© Juzt A Drop</span>
+      <span class="copyright">© justadrop</span>
     </footer>
     <script src="./assets/payu-transparency.js"></script>
     <script>
@@ -1333,7 +1333,7 @@
         let payuIncome = 0;
 
         try {
-          const PayU = window.JuztaDropPayU;
+          const PayU = window.justadropPayU;
           const today = PayU.todayIST();
           const data = await PayU.fetchPublicTransactions(PayU.PAYU_START_DATE, today);
           const existingRefs = new Set(

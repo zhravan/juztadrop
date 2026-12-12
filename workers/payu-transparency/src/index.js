@@ -233,7 +233,7 @@ function looksLikePrivateActivityText(value) {
   return /@/.test(text) || /\bhttps?:\/\//i.test(text) || /\b\+?\d[\d\s().-]{8,}\d\b/.test(text);
 }
 function isGenericActivityLabel(value) {
-  return /^(community contribution|donation|contribution|payment|payu|order|product( info)?|just a drop)$/i.test(
+  return /^(community contribution|donation|contribution|payment|payu|order|product( info)?|justadrop)$/i.test(
     String(value || "").trim()
   );
 }

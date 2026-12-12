@@ -3,1772 +3,255 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#fffaf7" />
+    <meta name="theme-color" content="#fff6e8" />
     <link rel="icon" type="image/svg+xml" href="./assets/jad-favicon.svg" sizes="any" />
-    <meta name="description" content="Juzt A Drop community initiative." />
-    <title>Transparency | Juzt A Drop</title>
+    <meta
+      name="description"
+      content="justadrop — transparent community ledger of contributions and verified expenses."
+    />
+    <title>Transparency | justadrop</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap"
       rel="stylesheet"
     />
-    <style>
-      :root {
-        --paper: #fffaf7;
-        --ink: #352b31;
-        --muted: #766b70;
-        --line: #eee2e7;
-        --red: #bd1e68;
-        --green: #52745e;
-        --soft: #fff2f7;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: var(--paper);
-        color: var(--ink);
-        font:
-          16px/1.65 'Nunito Sans',
-          sans-serif;
-      }
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-      .wrap {
-        width: min(100% - 40px, 1040px);
-        margin: auto;
-      }
-      .top {
-        min-height: 82px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        position: relative;
-      }
-      .brand img {
-        width: 180px;
-      }
-      .nav {
-        display: flex;
-        align-items: center;
-        gap: 26px;
-        font-size: 14px;
-        font-weight: 700;
-      }
-      .nav a:hover {
-        color: var(--red);
-      }
-      .nav a.cta:hover {
-        background: #6d294b;
-        color: #fff;
-      }
-      .nav .cta,
-      .button {
-        background: var(--red);
-        color: #fff;
-        padding: 11px 18px;
-        border-radius: 5px;
-        font-weight: 800;
-      }
-      .menu-toggle {
-        display: none;
-      }
-      .page {
-        padding: 62px 0 82px;
-        max-width: 850px;
-      }
-      .eyebrow {
-        font-size: 11px;
-        letter-spacing: 0.09em;
-        font-weight: 800;
-        color: var(--red);
-        text-transform: uppercase;
-      }
-      .page h1 {
-        font-size: clamp(36px, 6vw, 56px);
-        line-height: 1.12;
-        letter-spacing: -0.04em;
-        margin: 14px 0 12px;
-      }
-      .lead {
-        font-size: 18px;
-        color: var(--muted);
-        max-width: 620px;
-        margin: 0;
-      }
-      .history-note {
-        margin: 24px 0 0;
-        padding: 15px 17px;
-        border: 1px solid var(--line);
-        border-left: 3px solid var(--red);
-        border-radius: 6px;
-        background: #fff;
-        color: var(--muted);
-        font-size: 13px;
-      }
-      .history-note strong {
-        color: var(--ink);
-      }
-      .summary {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-        margin: 34px 0 38px;
-      }
-      .summary-card {
-        padding: 17px 19px;
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-      }
-      .summary-card span {
-        display: block;
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 0.07em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-      .summary-card strong {
-        display: block;
-        font-size: 25px;
-        line-height: 1.3;
-        margin-top: 5px;
-        color: var(--ink);
-      }
-      .summary-card:first-child strong {
-        color: var(--red);
-      }
-      .ledger-panel {
-        border-top: 1px solid var(--line);
-        padding-top: 27px;
-      }
-      .ledger-heading {
-        display: flex;
-        align-items: end;
-        justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 17px;
-      }
-      .ledger-heading h2 {
-        font-size: 21px;
-        margin: 0;
-      }
-      .ledger-heading p {
-        font-size: 12px;
-        color: var(--muted);
-        margin: 3px 0 0;
-      }
-      .filters {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin-bottom: 15px;
-      }
-      .tabs {
-        display: flex;
-        gap: 4px;
-        padding: 4px;
-        background: #f5edf1;
-        border-radius: 7px;
-      }
-      .tab {
-        border: 0;
-        border-radius: 5px;
-        background: transparent;
-        padding: 8px 13px;
-        color: var(--muted);
-        font:
-          700 12px 'Nunito Sans',
-          sans-serif;
-        cursor: pointer;
-      }
-      .tab.active {
-        background: #fff;
-        color: var(--red);
-        box-shadow: 0 1px 4px #4b203012;
-      }
-      .filter-tools {
-        display: flex;
-        gap: 8px;
-        flex: 1;
-        justify-content: flex-end;
-      }
-      .search,
-      .month-filter {
-        height: 44px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: #fff;
-        padding: 0 14px;
-        color: var(--ink);
-        font:
-          13px 'Nunito Sans',
-          sans-serif;
-        min-width: 0;
-      }
-      .search {
-        width: min(230px, 100%);
-      }
-      .month-filter {
-        min-width: 190px;
-        appearance: none;
-        -webkit-appearance: none;
-        padding-right: 42px;
-        cursor: pointer;
-        background-color: #fff;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23BD1E68' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-        background-repeat: no-repeat;
-        background-position: right 14px center;
-        font-weight: 700;
-      }
-      .month-filter option {
-        background: #fffaf7;
-        color: #352b31;
-        padding: 10px;
-      }
-      .search:focus,
-      .month-filter:focus {
-        outline: 3px solid #f2c5d9;
-        outline-offset: 2px;
-        border-color: var(--red);
-      }
-      .month-filter:hover {
-        border-color: #dca1bb;
-        background-color: #fffafd;
-      }
-      .filter-tools {
-        display: grid;
-        grid-template-columns: minmax(125px, 1fr) 112px 112px auto auto;
-        gap: 8px;
-        flex: 1;
-        align-items: end;
-      }
-      .date-input {
-        display: grid;
-        gap: 4px;
-        min-width: 0;
-        color: var(--muted);
-        font-size: 10px;
-        font-weight: 700;
-      }
-      .date-input input {
-        width: 100%;
-        height: 44px;
-        min-width: 0;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: #fff;
-        padding: 0 8px;
-        color: var(--ink);
-        font:
-          12px 'Nunito Sans',
-          sans-serif;
-      }
-      .filter-action,
-      .filter-reset {
-        height: 44px;
-        border-radius: 8px;
-        padding: 0 12px;
-        font:
-          700 12px 'Nunito Sans',
-          sans-serif;
-        white-space: nowrap;
-        cursor: pointer;
-      }
-      .filter-action {
-        border: 1px solid var(--red);
-        background: var(--red);
-        color: #fff;
-      }
-      .filter-reset {
-        border: 1px solid var(--line);
-        background: #fff;
-        color: var(--muted);
-      }
-      .filter-action:hover {
-        background: #6d294b;
-        border-color: #6d294b;
-      }
-      .filter-reset:hover {
-        border-color: #dca1bb;
-        color: var(--red);
-      }
-      .payu-status {
-        margin: -2px 0 16px;
-        padding: 11px 14px;
-        border: 1px solid #dcebe0;
-        border-radius: 7px;
-        background: #f2f8f3;
-        color: #416d4e;
-        font-size: 12px;
-      }
-      .payu-status.warning {
-        border-color: #f0dfbd;
-        background: #fff9ed;
-        color: #795d2f;
-      }
-      .payu-status[hidden] {
-        display: none;
-      }
-      .period-note {
-        font-size: 11px;
-        color: var(--muted);
-        margin: 0 0 9px;
-      }
-      .activity-list {
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        overflow: hidden;
-      }
-      .activity {
-        padding: 15px 17px;
-        border-bottom: 1px solid var(--line);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-      }
-      .activity:last-child {
-        border-bottom: 0;
-      }
-      .activity-info {
-        min-width: 0;
-      }
-      .activity strong {
-        display: block;
-        font-size: 14px;
-        overflow-wrap: anywhere;
-      }
-      .activity small {
-        display: block;
-        color: var(--muted);
-        font-size: 11px;
-        margin-top: 3px;
-      }
-      .activity small a {
-        color: var(--red);
-        font-weight: 700;
-      }
-      .amount {
-        font-weight: 800;
-        font-size: 14px;
-        white-space: nowrap;
-      }
-      .received {
-        color: var(--green);
-      }
-      .spent {
-        color: var(--red);
-      }
-      .empty {
-        padding: 34px 18px;
-        text-align: center;
-        color: var(--muted);
-        font-size: 13px;
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-      }
-      .privacy-note {
-        font-size: 12px;
-        color: var(--muted);
-        margin-top: 20px;
-      }
-      .footer {
-        border-top: 1px solid var(--line);
-        padding: 20px 0 24px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 18px;
-        flex-wrap: wrap;
-        color: var(--muted);
-        font-size: 12px;
-      }
-      .footer-brand {
-        font-size: 14px;
-        font-weight: 800;
-        color: var(--ink);
-      }
-      .footlinks {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        flex-wrap: wrap;
-      }
-      .footlinks a:hover {
-        color: var(--red);
-      }
-      .copyright {
-        font-size: 11px;
-        color: #9a8d94;
-        white-space: nowrap;
-      }
-      @media (max-width: 700px) {
-        .top {
-          min-height: 70px;
-        }
-        .brand img {
-          width: 150px;
-        }
-        .menu-toggle {
-          display: flex;
-          width: 42px;
-          height: 42px;
-          flex-direction: column;
-          justify-content: center;
-          align-items: center;
-          gap: 5px;
-          border: 1px solid var(--line);
-          border-radius: 6px;
-          background: #fff;
-        }
-        .menu-toggle span {
-          width: 18px;
-          height: 2px;
-          background: var(--ink);
-        }
-        .nav {
-          display: none;
-          position: absolute;
-          z-index: 10;
-          top: 100%;
-          left: -20px;
-          right: -20px;
-          padding: 12px 20px 18px;
-          background: var(--paper);
-          border-bottom: 1px solid var(--line);
-          flex-direction: column;
-          align-items: stretch;
-          gap: 0;
-        }
-        .nav.open {
-          display: flex;
-        }
-        .nav a {
-          padding: 12px 0;
-          border-bottom: 1px solid var(--line);
-        }
-        .nav .cta {
-          margin-top: 12px;
-          text-align: center;
-        }
-        .page {
-          padding: 42px 0 58px;
-        }
-        .lead {
-          font-size: 16px;
-        }
-        .summary {
-          gap: 8px;
-          margin: 25px 0 30px;
-        }
-        .summary-card {
-          padding: 13px 11px;
-        }
-        .summary-card strong {
-          font-size: 20px;
-        }
-        .summary-card span {
-          font-size: 9px;
-        }
-        .ledger-heading {
-          display: block;
-        }
-        .filters {
-          align-items: stretch;
-          flex-direction: column;
-        }
-        .tabs {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-        }
-        .tab {
-          padding: 10px 5px;
-          font-size: 11px;
-        }
-        .filter-tools {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-        }
-        .search {
-          grid-column: 1 / -1;
-          width: 100%;
-          min-width: 0;
-          height: 44px;
-          font-size: 12px;
-        }
-        .date-input input {
-          width: 100%;
-          min-width: 0;
-          font-size: 11px;
-        }
-        .filter-action,
-        .filter-reset {
-          width: 100%;
-        }
-        .activity {
-          padding: 13px 11px;
-          gap: 9px;
-        }
-        .activity strong {
-          font-size: 13px;
-        }
-        .activity small {
-          font-size: 10px;
-        }
-        .amount {
-          font-size: 12px;
-        }
-        .footer {
-          align-items: flex-start;
-          flex-direction: column;
-          gap: 13px;
-        }
-        .footlinks {
-          gap: 10px 17px;
-        }
-      }
-      @media (max-width: 360px) {
-        .summary-card strong {
-          font-size: 18px;
-        }
-        .summary-card {
-          padding: 12px 8px;
-        }
-        .filter-tools {
-          grid-template-columns: 1fr;
-        }
-        .activity {
-          align-items: flex-start;
-        }
-        .amount {
-          padding-top: 2px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        * {
-          scroll-behavior: auto !important;
-          transition: none !important;
-        }
-      }
-
-      /* Shared site chrome */
-      .wrap {
-        width: min(100% - 40px, 1080px);
-        margin-left: auto;
-        margin-right: auto;
-      }
-      .top {
-        height: 82px;
-        min-height: 82px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        position: relative;
-      }
-      .brand img {
-        display: block;
-        width: 180px;
-        height: auto;
-      }
-      .nav {
-        display: flex;
-        align-items: center;
-        gap: 26px;
-        font-size: 14px;
-        font-weight: 700;
-      }
-      .nav a {
-        transition: color 0.15s ease;
-      }
-      .nav a:hover,
-      .nav a.active {
-        color: var(--red);
-      }
-      .nav .cta {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--red);
-        color: #fff;
-        padding: 11px 18px;
-        border-radius: 5px;
-        font-weight: 800;
-      }
-      .nav .cta:hover,
-      .nav .cta.active {
-        background: #6d294b;
-        color: #fff;
-      }
-      .menu-toggle {
-        display: none;
-      }
-      .footer {
-        min-height: 70px;
-        border-top: 1px solid var(--line);
-        padding: 20px 0 24px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 18px;
-        flex-wrap: wrap;
-        color: var(--muted);
-        font-size: 12px;
-      }
-      .footer-brand {
-        font-size: 14px;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        color: var(--ink);
-      }
-      .footlinks {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        flex-wrap: wrap;
-      }
-      .footlinks a:hover {
-        color: var(--red);
-      }
-      .copyright {
-        font-size: 11px;
-        color: #9a8d94;
-        white-space: nowrap;
-      }
-      @media (max-width: 700px) {
-        .top {
-          height: 70px;
-          min-height: 70px;
-        }
-        .brand img {
-          width: 150px;
-        }
-        .menu-toggle {
-          display: flex;
-          width: 42px;
-          height: 42px;
-          flex-direction: column;
-          justify-content: center;
-          align-items: center;
-          gap: 5px;
-          border: 1px solid var(--line);
-          border-radius: 6px;
-          background: #fff;
-        }
-        .menu-toggle span {
-          width: 18px;
-          height: 2px;
-          background: var(--ink);
-        }
-        .nav {
-          display: none;
-          position: absolute;
-          z-index: 10;
-          top: 100%;
-          left: -20px;
-          right: -20px;
-          padding: 12px 20px 18px;
-          background: var(--paper);
-          border-bottom: 1px solid var(--line);
-          flex-direction: column;
-          align-items: stretch;
-          gap: 0;
-        }
-        .nav.open {
-          display: flex;
-        }
-        .nav a {
-          padding: 12px 0;
-          border-bottom: 1px solid var(--line);
-        }
-        .nav .cta {
-          margin-top: 12px;
-          text-align: center;
-        }
-        .footer {
-          min-height: 0;
-          align-items: flex-start;
-          flex-direction: column;
-          gap: 13px;
-        }
-        .footlinks {
-          gap: 10px 17px;
-        }
-        .copyright {
-          margin-top: 1px;
-        }
-      }
-
-      /* Contribution ledger: compact, scannable rows and clear pagination */
-      .ledger-results-bar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        padding: 11px 15px;
-        background: #fff;
-        border: 1px solid var(--line);
-        border-bottom: 0;
-        border-radius: 8px 8px 0 0;
-        color: var(--muted);
-        font-size: 12px;
-      }
-      .ledger-results-bar strong {
-        color: var(--ink);
-        font-weight: 800;
-      }
-      .activity-list {
-        border-radius: 0 0 8px 8px;
-      }
-      .activity {
-        min-height: 76px;
-        padding: 14px 16px;
-        gap: 16px;
-      }
-      .activity-main {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        min-width: 0;
-      }
-      .activity-mark {
-        width: 38px;
-        height: 38px;
-        flex: 0 0 38px;
-        display: grid;
-        place-items: center;
-        border-radius: 50%;
-        background: #fff2f7;
-        color: var(--red);
-        font-size: 12px;
-        font-weight: 800;
-      }
-      .activity-mark.expense-mark {
-        background: #f5f0f2;
-        color: #766b70;
-      }
-      .activity-copy {
-        min-width: 0;
-      }
-      .activity-copy strong {
-        font-size: 14px;
-        line-height: 1.35;
-      }
-      .activity-meta {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 4px 8px;
-        margin-top: 4px;
-        color: var(--muted);
-        font-size: 11px;
-      }
-      .activity-meta .method-pill {
-        display: inline-flex;
-        align-items: center;
-        padding: 1px 7px;
-        border-radius: 20px;
-        background: #f8f1f4;
-        color: #765d69;
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 0.02em;
-      }
-      .activity-meta a {
-        color: var(--red);
-        font-weight: 800;
-      }
-      .activity-value {
-        flex: 0 0 auto;
-        text-align: right;
-      }
-      .activity-value small {
-        display: block;
-        margin-bottom: 2px;
-        color: var(--muted);
-        font-size: 10px;
-        font-weight: 700;
-      }
-      .amount {
-        font-size: 15px;
-        font-weight: 800;
-        font-variant-numeric: tabular-nums;
-      }
-      .pagination {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 13px 15px;
-        border: 1px solid var(--line);
-        border-top: 0;
-        border-radius: 0 0 8px 8px;
-        background: #fff;
-        color: var(--muted);
-        font-size: 11px;
-      }
-      .pagination.single-page {
-        justify-content: flex-start;
-      }
-      .pagination-controls {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-      }
-      .page-button {
-        min-width: 34px;
-        height: 32px;
-        padding: 0 10px;
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        background: #fff;
-        color: var(--ink);
-        font:
-          700 11px 'Nunito Sans',
-          sans-serif;
-        cursor: pointer;
-      }
-      .page-button:hover:not(:disabled) {
-        border-color: #dca1bb;
-        color: var(--red);
-      }
-      .page-button:disabled {
-        opacity: 0.4;
-        cursor: not-allowed;
-      }
-      .page-indicator {
-        min-width: 66px;
-        text-align: center;
-        font-weight: 800;
-      }
-      @media (max-width: 700px) {
-        .ledger-results-bar {
-          padding: 10px 12px;
-        }
-        .activity {
-          padding: 12px 11px;
-          gap: 8px;
-        }
-        .activity-mark {
-          width: 34px;
-          height: 34px;
-          flex-basis: 34px;
-        }
-        .activity-copy strong {
-          font-size: 12px;
-        }
-        .activity-meta {
-          gap: 3px 6px;
-          font-size: 10px;
-        }
-        .activity-value small {
-          font-size: 9px;
-        }
-        .amount {
-          font-size: 13px;
-        }
-        .pagination {
-          padding: 11px;
-        }
-      }
-      @media (max-width: 360px) {
-        .activity-main {
-          gap: 8px;
-        }
-        .activity-mark {
-          display: none;
-        }
-        .page-button {
-          min-width: 30px;
-          padding: 0 7px;
-        }
-      }
-    
-      /* Juzt A Drop · pastel neobrutalist system */
-      :root {
-        color-scheme: light;
-        --paper: #fffdf7;
-        --ink: #25232b;
-        --muted: #625e69;
-        --line: #292631;
-        --red: #a94d71;
-        --green: #416d58;
-        --yellow: #f7e9a9;
-        --deep: #373044;
-        --pink: #f7cbd8;
-        --lavender: #ddd4f5;
-        --mint: #cfe9d8;
-        --blue: #cce5f3;
-        --shadow: 5px 5px 0 #292631;
-        --shadow-sm: 3px 3px 0 #292631;
-      }
-      html { scroll-behavior: smooth; background: var(--paper); }
-      body {
-        background-color: var(--paper);
-        background-image: radial-gradient(#292631 0.65px, transparent 0.65px);
-        background-size: 17px 17px;
-        color: var(--ink);
-        font-family: 'Nunito Sans', sans-serif;
-        letter-spacing: -0.01em;
-      }
-      ::selection { background: var(--yellow); color: var(--ink); }
-      a { text-underline-offset: 3px; }
-      .wrap { width: min(100% - 44px, 1080px); }
-      .top {
-        margin-top: 18px;
-        min-height: 76px;
-        height: 76px;
-        padding: 0 20px;
-        border: 2px solid var(--ink);
-        border-radius: 14px;
-        background: #fffdf7;
-        box-shadow: var(--shadow-sm);
-        z-index: 20;
-      }
-      .brand img { width: 164px; }
-      .nav { gap: 8px; font-size: 13px; }
-      .nav a {
-        padding: 9px 13px;
-        border: 2px solid transparent;
-        border-radius: 8px;
-        font-weight: 800;
-        transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
-      }
-      .nav a:hover, .nav a.active {
-        color: var(--ink);
-        background: var(--lavender);
-        border-color: var(--ink);
-        box-shadow: 2px 2px 0 var(--ink);
-        transform: translate(-1px,-1px);
-      }
-      .nav .cta, .button {
-        color: var(--ink) !important;
-        background: var(--yellow) !important;
-        border: 2px solid var(--ink) !important;
-        border-radius: 9px !important;
-        box-shadow: 3px 3px 0 var(--ink);
-        font-weight: 900;
-        transition: transform .15s ease, box-shadow .15s ease;
-      }
-      .nav .cta:hover, .button:hover {
-        color: var(--ink) !important;
-        background: var(--pink) !important;
-        transform: translate(2px,2px);
-        box-shadow: 1px 1px 0 var(--ink);
-      }
-      .eyebrow {
-        color: #7c3d62;
-        font-size: 11px;
-        font-weight: 900;
-        letter-spacing: .12em;
-      }
-      .dot { background: #86b99a; border: 1px solid var(--ink); }
-      h1, h2, h3 { color: var(--ink); font-weight: 900; }
-      h1 { letter-spacing: -.055em !important; }
-      .hero { gap: 46px; padding-top: 58px; }
-      .hero h1 { max-width: 620px; }
-      .hero p, .lead { color: var(--muted); }
-      .visual {
-        border: 2px solid var(--ink) !important;
-        border-radius: 16px !important;
-        background-color: var(--pink) !important;
-        box-shadow: 7px 7px 0 var(--ink);
-        min-height: 350px;
-      }
-      .impact {
-        margin-top: 10px;
-        padding: 22px 24px;
-        border: 2px solid var(--ink);
-        border-radius: 13px;
-        background: var(--mint);
-        box-shadow: var(--shadow);
-      }
-      .impact strong, .stat strong { color: #315c46; }
-      .impact a, .more a { font-weight: 900; }
-      .more {
-        margin-top: 40px;
-        padding: 28px 30px;
-        border: 2px solid var(--ink);
-        border-radius: 13px;
-        background: var(--lavender);
-        box-shadow: var(--shadow);
-      }
-      .page { max-width: 900px; padding-top: 62px; }
-      .page h1 { max-width: 820px; }
-      .lead { font-size: 18px; }
-      .history-note, .privacy-note {
-        border: 2px solid var(--ink);
-        border-radius: 10px;
-        background: var(--yellow);
-        box-shadow: var(--shadow-sm);
-        padding: 14px 17px;
-        color: var(--ink);
-      }
-      .summary { gap: 14px; }
-      .summary-card {
-        border: 2px solid var(--ink) !important;
-        border-radius: 12px !important;
-        background: var(--pink) !important;
-        box-shadow: var(--shadow-sm);
-        padding: 20px !important;
-      }
-      .summary-card:nth-child(2) { background: var(--mint) !important; }
-      .summary-card:nth-child(3) { background: var(--blue) !important; }
-      .summary-card span { color: var(--ink) !important; font-weight: 900; }
-      .summary-card strong { color: var(--ink) !important; font-weight: 900; }
-      .ledger-panel, .content, .faq-section {
-        border-color: var(--ink);
-      }
-      .ledger-panel {
-        border: 2px solid var(--ink);
-        border-radius: 14px;
-        background: #fffdf7;
-        box-shadow: var(--shadow);
-        padding: 22px;
-      }
-      .ledger-heading { border-bottom: 2px solid var(--ink); }
-      .filters { gap: 14px; }
-      .tabs {
-        padding: 5px;
-        border: 2px solid var(--ink);
-        border-radius: 10px;
-        background: var(--lavender);
-      }
-      .tab {
-        border: 1px solid transparent !important;
-        border-radius: 7px !important;
-        color: var(--ink) !important;
-        font-weight: 900 !important;
-        background: transparent !important;
-      }
-      .tab.active {
-        border: 2px solid var(--ink) !important;
-        background: var(--yellow) !important;
-        box-shadow: 2px 2px 0 var(--ink);
-      }
-      .search, .date-input input, .filter-tools input {
-        border: 2px solid var(--ink) !important;
-        border-radius: 8px !important;
-        background: #fff !important;
-        color: var(--ink) !important;
-        outline-offset: 3px;
-      }
-      .filter-action, .filter-reset, .page-button {
-        border: 2px solid var(--ink) !important;
-        border-radius: 8px !important;
-        background: var(--yellow) !important;
-        color: var(--ink) !important;
-        box-shadow: 2px 2px 0 var(--ink);
-        font-weight: 900 !important;
-      }
-      .filter-reset { background: var(--blue) !important; }
-      .filter-action:hover, .filter-reset:hover, .page-button:hover:not(:disabled) {
-        transform: translate(1px,1px);
-        box-shadow: 1px 1px 0 var(--ink);
-        color: var(--ink) !important;
-      }
-      .activity-list, .ledger-results-bar, .pagination, .empty {
-        border-color: var(--ink) !important;
-        background: #fffdf7 !important;
-      }
-      .ledger-results-bar, .pagination { border-width: 2px; }
-      .activity { border-color: #c9c2ca !important; }
-      .activity-mark {
-        border: 1.5px solid var(--ink);
-        border-radius: 9px !important;
-        background: var(--mint) !important;
-        color: var(--ink) !important;
-      }
-      .activity-mark.expense-mark { background: var(--pink) !important; }
-      .method-pill { border: 1px solid var(--ink); background: var(--yellow) !important; color: var(--ink) !important; }
-      .amount.received, .received { color: #315c46 !important; }
-      .amount.spent, .spent { color: #9b4566 !important; }
-      .activity-meta a, .footlinks a:hover { color: #8f3e65 !important; }
-      .payu-status {
-        border: 2px solid var(--ink) !important;
-        border-radius: 9px !important;
-        background: var(--mint) !important;
-        color: var(--ink) !important;
-      }
-      .payu-status.warning { background: var(--yellow) !important; }
-      .faq-item { border-color: #bdb5c0; }
-      .faq-item summary::after { color: #8f3e65; }
-      .item {
-        margin: 12px 0;
-        padding: 18px 20px;
-        border: 2px solid var(--ink);
-        border-radius: 11px;
-        background: var(--blue);
-        box-shadow: var(--shadow-sm);
-      }
-      .item:nth-child(even) { background: var(--pink); }
-      .footer {
-        margin-top: 60px;
-        border-top: 2px solid var(--ink);
-        padding-top: 24px;
-      }
-      .footer-brand { font-weight: 900; }
-      .menu-toggle {
-        border: 2px solid var(--ink) !important;
-        border-radius: 8px !important;
-        background: var(--yellow) !important;
-        box-shadow: 2px 2px 0 var(--ink);
-      }
-      .menu-toggle span { background: var(--ink) !important; }
-      button, input, summary { font-family: inherit; }
-      :focus-visible { outline: 3px solid #8668bd; outline-offset: 3px; }
-      @media (max-width: 700px) {
-        .wrap { width: min(100% - 30px, 1080px); }
-        .top {
-          margin-top: 12px;
-          height: 68px;
-          min-height: 68px;
-          padding: 0 13px;
-        }
-        .brand img { width: 145px; }
-        .nav {
-          top: calc(100% + 9px);
-          left: -2px;
-          right: -2px;
-          padding: 12px;
-          border: 2px solid var(--ink);
-          border-radius: 11px;
-          background: var(--paper);
-          box-shadow: var(--shadow);
-          gap: 4px;
-        }
-        .nav a { border-bottom: 0 !important; }
-        .nav .cta { margin-top: 5px; text-align: center; }
-        .hero { padding: 42px 0 34px; gap: 25px; }
-        .visual { min-height: clamp(190px, 58vw, 290px); }
-        .impact { align-items: flex-start; flex-direction: column; gap: 8px; padding: 18px; }
-        .more { align-items: flex-start; flex-direction: column; padding: 22px; }
-        .page { padding: 42px 0 55px; }
-        .ledger-panel { padding: 14px; }
-        .summary-card { box-shadow: 2px 2px 0 var(--ink); }
-        .footer { margin-top: 40px; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-        *, *::before, *::after { transition-duration: .01ms !important; }
-      }
- 
-    
-      /* Sticky site navigation: opaque surface masks scrolling content */
-      .top {
-        position: sticky !important;
-        top: 0 !important;
-        z-index: 1000 !important;
-        margin-top: 0 !important;
-        isolation: isolate;
-        background: #fffdf7 !important;
-        border-top: 0 !important;
-        border-radius: 0 0 14px 14px !important;
-        box-shadow: 0 5px 0 #25232b, 0 9px 18px rgba(37,35,43,.08) !important;
-      }
-      @media (max-width: 700px) {
-        .top {
-          top: 0 !important;
-          border-radius: 0 0 12px 12px !important;
-        }
-      }
-
-    
-      /* Keep the navigation in normal flow, then let it stick with breathing room */
-      .top {
-        position: sticky !important;
-        top: 18px !important;
-        margin-top: 18px !important;
-        border-top: 2px solid #25232b !important;
-        border-radius: 14px !important;
-      }
-      @media (max-width: 700px) {
-        .top {
-          top: 10px !important;
-          margin-top: 10px !important;
-          border-top: 2px solid #25232b !important;
-          border-radius: 12px !important;
-        }
-      }
-
-    
-      /* Transparency ledger controls: compact hierarchy and intentional spacing */
-      .ledger-panel {
-        padding: 25px !important;
-        border: 2px solid var(--ink) !important;
-        border-radius: 16px !important;
-        background: #fffdf7 !important;
-        box-shadow: 6px 6px 0 var(--ink) !important;
-      }
-      .ledger-heading {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        padding: 0 0 17px !important;
-        margin: 0 0 20px !important;
-        border-bottom: 2px solid var(--ink) !important;
-      }
-      .ledger-heading h2 {
-        font-size: 23px !important;
-        letter-spacing: -.04em;
-      }
-      .ledger-heading p {
-        margin-top: 4px !important;
-        font-size: 13px !important;
-      }
-      .filters {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: stretch !important;
-        gap: 16px !important;
-        margin-bottom: 12px !important;
-      }
-      .tabs {
-        align-self: flex-start;
-        display: inline-flex !important;
-        width: auto !important;
-        max-width: 100%;
-        gap: 5px !important;
-        padding: 5px !important;
-        border: 2px solid var(--ink) !important;
-        border-radius: 10px !important;
-        background: var(--lavender) !important;
-      }
-      .tab {
-        min-width: 96px;
-        padding: 9px 15px !important;
-        font-size: 13px !important;
-        white-space: nowrap;
-      }
-      .filter-tools {
-        display: grid !important;
-        width: 100%;
-        grid-template-columns: minmax(190px, 1.35fr) minmax(145px, .85fr) minmax(145px, .85fr) auto auto !important;
-        align-items: end !important;
-        gap: 10px !important;
-      }
-      .search, .date-input input {
-        height: 46px !important;
-        border: 2px solid var(--ink) !important;
-        border-radius: 9px !important;
-        padding: 0 13px !important;
-        font-size: 13px !important;
-        box-shadow: 2px 2px 0 rgba(37,35,43,.10);
-      }
-      .search { width: 100% !important; min-width: 0 !important; }
-      .date-input {
-        gap: 6px !important;
-        font-size: 11px !important;
-        font-weight: 900 !important;
-        color: var(--ink) !important;
-      }
-      .date-input input { min-width: 0 !important; }
-      .filter-action, .filter-reset {
-        height: 46px !important;
-        padding: 0 17px !important;
-        border: 2px solid var(--ink) !important;
-        border-radius: 9px !important;
-        font-size: 13px !important;
-        font-weight: 900 !important;
-        box-shadow: 3px 3px 0 var(--ink) !important;
-        transition: transform .15s ease, box-shadow .15s ease !important;
-      }
-      .filter-action { background: var(--yellow) !important; color: var(--ink) !important; }
-      .filter-reset { background: var(--blue) !important; color: var(--ink) !important; }
-      .filter-action:hover, .filter-reset:hover {
-        transform: translate(2px,2px);
-        box-shadow: 1px 1px 0 var(--ink) !important;
-      }
-      .period-note {
-        display: inline-flex;
-        align-items: center;
-        margin: 2px 0 15px !important;
-        padding: 7px 11px;
-        border-radius: 7px;
-        background: #f2edf9;
-        color: #51465f !important;
-        font-size: 11px !important;
-        font-weight: 800;
-      }
-      .ledger-results-bar, .pagination {
-        padding: 13px 16px !important;
-      }
-      @media (max-width: 1120px) {
-        .filter-tools {
-          grid-template-columns: minmax(180px,1fr) minmax(130px,.8fr) minmax(130px,.8fr) auto auto !important;
-        }
-        .filter-action, .filter-reset { padding: 0 12px !important; }
-      }
-      @media (max-width: 850px) {
-        .filter-tools {
-          grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
-        }
-        .search { grid-column: 1 / -1; }
-        .filter-action, .filter-reset { width: 100%; }
-      }
-      @media (max-width: 700px) {
-        .ledger-panel { padding: 15px !important; }
-        .ledger-heading { margin-bottom: 15px !important; }
-        .ledger-heading h2 { font-size: 20px !important; }
-        .tabs { width: 100% !important; display: grid !important; grid-template-columns: repeat(3,minmax(0,1fr)); }
-        .tab { min-width: 0; padding: 9px 5px !important; font-size: 11px !important; }
-        .filter-tools { grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important; gap: 9px !important; }
-        .search { grid-column: 1 / -1; }
-        .date-input input { font-size: 11px !important; padding: 0 7px !important; }
-        .filter-action, .filter-reset { width: 100%; padding: 0 8px !important; }
-        .period-note { line-height: 1.5; }
-      }
-
-    
-      /* Subtle glass layer on the sticky navigation */
-      .top {
-        background: rgba(255, 253, 247, .82) !important;
-        -webkit-backdrop-filter: blur(12px) saturate(1.12);
-        backdrop-filter: blur(12px) saturate(1.12);
-        border-color: rgba(37, 35, 43, .92) !important;
-        box-shadow:
-          0 5px 0 rgba(37, 35, 43, .96),
-          0 9px 22px rgba(37, 35, 43, .09) !important;
-      }
-      @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-        .top { background: rgba(255, 253, 247, .96) !important; }
-      }
-
-    
-      /* Stronger, visibly translucent glass on sticky navigation */
-      .top {
-        background: rgba(255, 253, 247, .48) !important;
-        -webkit-backdrop-filter: blur(22px) saturate(1.45) !important;
-        backdrop-filter: blur(22px) saturate(1.45) !important;
-        border-color: rgba(37, 35, 43, .88) !important;
-        box-shadow:
-          0 5px 0 rgba(37, 35, 43, .94),
-          0 12px 28px rgba(37, 35, 43, .13) !important;
-      }
-      @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-        .top { background: rgba(255, 253, 247, .88) !important; }
-      }
-
-    
-      /* Extend the glass surface into the breathing space above the sticky bar */
-      .top {
-        position: sticky !important;
-        isolation: isolate;
-      }
-      .top::before {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        left: 0;
-        right: 0;
-        top: -22px;
-        height: 22px;
-        background: rgba(255, 253, 247, .48);
-        -webkit-backdrop-filter: blur(22px) saturate(1.45);
-        backdrop-filter: blur(22px) saturate(1.45);
-        pointer-events: none;
-      }
-      @media (max-width: 700px) {
-        .top::before {
-          top: -12px;
-          height: 12px;
-        }
-      }
-
-    
-      /* Site typography: Darker Grotesque */
-      @import url('https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@400;500;600;700;800;900&display=swap');
-      :root {
-        --font-ui: 'Darker Grotesque', sans-serif;
-      }
-      html, body, button, input, select, textarea {
-        font-family: 'Darker Grotesque', sans-serif !important;
-      }
-      body { font-size:19px; line-height:1.45; }
-      h1, h2, h3, h4, .eyebrow, .button, .nav, button, strong, .brand {
-        font-family:'Darker Grotesque',sans-serif !important;
-      }
-      h1 { font-weight:900; line-height:.98; letter-spacing:-.045em !important; }
-      h2 { font-weight:800; letter-spacing:-.035em; }
-      h3 { font-weight:800; letter-spacing:-.025em; }
-      p, li, label, input, .lead { font-weight:500; }
-      .eyebrow { font-weight:900; letter-spacing:.12em; }
-      .nav { font-weight:800; }
-      .button, button { font-weight:800; }
-      .way-card p, .impact p, .footer, .period-note { font-size:17px; }
-      @media(max-width:700px) {
-        body { font-size:18px; }
-        .way-card p, .impact p, .footer, .period-note { font-size:16px; }
-      }
-
-    
-      /* Let the transparency dashboard use the available page width */
-      main.wrap {
-        width: min(calc(100% - 48px), 1600px) !important;
-      }
-      main.wrap > .page {
-        width: 100% !important;
-        max-width: none !important;
-      }
-      .summary, .ledger-panel, .history-note, .privacy-note {
-        width: 100%;
-      }
-      @media (max-width: 700px) {
-        main.wrap {
-          width: min(calc(100% - 30px), 1600px) !important;
-        }
-      }
-
-    
-      /* Neo-brutalist filter workbench */
-      .filters { display:flex !important; flex-direction:column !important; gap:14px !important; margin-bottom:14px !important; }
-      .filter-topline { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
-      .filter-hint { display:flex; align-items:center; gap:8px; color:#7b4263; font-size:11px; font-weight:900; letter-spacing:.13em; }
-      .filter-hint b { display:grid; place-items:center; width:24px; height:24px; border:1.5px solid var(--ink); border-radius:6px; background:var(--yellow); box-shadow:2px 2px 0 var(--ink); color:var(--ink); font-size:15px; }
-      .filter-workbench { padding:17px; border:2px solid var(--ink); border-radius:13px; background:#eee8fb; box-shadow:4px 4px 0 var(--ink); }
-      .date-presets { display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding-bottom:14px; margin-bottom:14px; border-bottom:1.5px dashed rgba(37,35,43,.38); }
-      .filter-kicker { display:block; color:#6e536f; font-size:10px; line-height:1.2; font-weight:900; letter-spacing:.13em; }
-      .preset-options { display:flex; flex-wrap:wrap; gap:7px; }
-      .date-preset { min-height:34px; padding:5px 13px; border:1.5px solid var(--ink); border-radius:7px; background:#fffdf7; color:var(--ink); box-shadow:2px 2px 0 var(--ink); font:800 13px 'Darker Grotesque',sans-serif; cursor:pointer; transition:transform .15s ease,box-shadow .15s ease; }
-      .date-preset:hover { transform:translate(1px,1px); box-shadow:1px 1px 0 var(--ink); }
-      .date-preset.active { background:var(--yellow); box-shadow:inset 0 0 0 1px var(--ink),3px 3px 0 var(--ink); transform:translate(-1px,-1px); }
-      .filter-tools { display:grid !important; width:100%; grid-template-columns:minmax(180px,1.35fr) minmax(155px,1fr) minmax(130px,.8fr) minmax(130px,.8fr) auto auto !important; align-items:end !important; gap:10px !important; }
-      .filter-field { display:flex; min-width:0; flex-direction:column; gap:6px; }
-      .filter-field input, .filter-field select { width:100%; min-width:0; height:44px; padding:0 11px; border:2px solid var(--ink); border-radius:8px; background:#fffdf7; color:var(--ink); box-shadow:2px 2px 0 rgba(37,35,43,.14); font:600 15px 'Darker Grotesque',sans-serif; }
-      .filter-field input:focus, .filter-field select:focus { outline:3px solid #b9a8e8; outline-offset:2px; }
-      .filter-action, .filter-reset { align-self:end; height:44px !important; white-space:nowrap; }
-      .filter-action span { margin-left:6px; }
-      .filter-reset { background:#fffdf7 !important; }
-      .period-note { margin-top:4px !important; }
-      @media(max-width:1100px) {
-        .filter-tools { grid-template-columns:repeat(4,minmax(0,1fr)) !important; }
-        .search-field { grid-column:span 2; }
-        .name-field { grid-column:span 2; }
-        .filter-action,.filter-reset { width:100%; }
-      }
-      @media(max-width:700px) {
-        .filter-workbench { padding:12px; }
-        .filter-topline { align-items:flex-start; }
-        .date-presets { align-items:flex-start; flex-direction:column; gap:8px; }
-        .preset-options { width:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
-        .date-preset { padding:5px 4px; font-size:12px; }
-        .filter-tools { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:9px !important; }
-        .search-field,.name-field { grid-column:1/-1; }
-        .filter-field input,.filter-field select { font-size:14px; }
-        .filter-action,.filter-reset { width:100%; padding:0 8px !important; }
-      }
-
-    
-      /* Match the transparency content column to the site navigation width */
-      main.wrap {
-        width: min(calc(100% - 48px), 1080px) !important;
-        max-width: 1080px !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-      }
-      main.wrap > .page {
-        width: 100% !important;
-        max-width: 100% !important;
-      }
-      .summary,
-      .ledger-panel,
-      .history-note,
-      .privacy-note {
-        width: 100%;
-        box-sizing: border-box;
-      }
-      @media (max-width: 700px) {
-        main.wrap {
-          width: calc(100% - 30px) !important;
-        }
-      }
-
-    
-      /* Custom contributor picker. Avoid platform-native dark select popups. */
-      .name-field { position:relative; }
-      .contributor-select { position:relative; width:100%; }
-      .contributor-trigger {
-        display:flex;align-items:center;justify-content:space-between;gap:12px;
-        width:100%;height:44px;padding:0 13px;
-        border:2px solid var(--ink);border-radius:9px;
-        background:#fffdf7;color:var(--ink);
-        box-shadow:3px 3px 0 var(--ink);
-        font:700 16px 'Darker Grotesque',sans-serif;
-        text-align:left;cursor:pointer;
-        transition:transform .14s ease,box-shadow .14s ease;
-      }
-      .contributor-trigger:hover { transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink); }
-      .contributor-trigger:focus-visible { outline:3px solid #b9a8e8;outline-offset:3px; }
-      .contributor-chevron { display:grid;place-items:center;width:23px;height:23px;border:1.5px solid var(--ink);border-radius:6px;background:#eee8fb;font-size:17px;line-height:1;transition:transform .18s ease; }
-      .contributor-select.is-open .contributor-chevron { transform:rotate(180deg); }
-      .contributor-menu {
-        position:absolute;z-index:80;top:calc(100% + 9px);left:0;right:0;
-        max-height:250px;overflow:auto;padding:6px;
-        border:2px solid var(--ink);border-radius:11px;
-        background:#fffdf7;box-shadow:5px 5px 0 var(--ink),0 12px 25px rgba(37,35,43,.15);
-      }
-      .contributor-menu[hidden] { display:none; }
-      .contributor-option {
-        display:flex;align-items:center;justify-content:space-between;gap:12px;
-        width:100%;min-height:40px;padding:8px 10px;
-        border:1.5px solid transparent;border-radius:7px;
-        background:transparent;color:var(--ink);
-        font:700 16px 'Darker Grotesque',sans-serif;text-align:left;cursor:pointer;
-      }
-      .contributor-option:hover,.contributor-option:focus-visible { outline:none;border-color:var(--ink);background:#eee8fb; }
-      .contributor-option.is-selected { background:#f7e9a9;border-color:var(--ink);box-shadow:2px 2px 0 var(--ink); }
-      .option-check { opacity:0;font-weight:900; }
-      .contributor-option.is-selected .option-check { opacity:1; }
-      @media(max-width:700px) {
-        .contributor-menu { max-height:210px; }
-        .contributor-option { min-height:42px;font-size:16px; }
-      }
-
-    
-      /* Clean, accessible ledger table */
-      .ledger-table-wrap {
-        width:100%;
-        overflow-x:auto;
-        border:1.5px solid var(--ink);
-        border-radius:0 0 10px 10px;
-        background:#fffdf7;
-        -webkit-overflow-scrolling:touch;
-      }
-      .ledger-table {
-        width:100%;
-        min-width:700px;
-        border-collapse:collapse;
-        table-layout:auto;
-        color:var(--ink);
-        font-size:15px;
-      }
-      .ledger-table thead { background:#eee8fb; }
-      .ledger-table th {
-        padding:13px 15px;
-        border-bottom:2px solid var(--ink);
-        color:#66556f;
-        font-size:11px;
-        font-weight:900;
-        letter-spacing:.09em;
-        text-align:left;
-        text-transform:uppercase;
-        white-space:nowrap;
-      }
-      .ledger-table td {
-        padding:15px;
-        border-bottom:1px solid rgba(37,35,43,.17);
-        vertical-align:middle;
-      }
-      .ledger-table tbody tr:last-child td { border-bottom:0; }
-      .ledger-table tbody tr:hover { background:#fff9e7; }
-      .ledger-table .table-date { width:130px;white-space:nowrap;color:#625e69; }
-      .table-activity strong { display:block;font-size:15px;font-weight:800; }
-      .table-subtitle { display:block;margin-top:3px;color:#706b76;font-size:13px; }
-      .ledger-table .method-pill { display:inline-flex;align-items:center;padding:4px 9px;border:1px solid var(--ink);border-radius:999px;background:#f7e9a9;color:var(--ink);font-size:11px;font-weight:900;white-space:nowrap; }
-      .table-reference { color:#625e69;font-size:13px;white-space:nowrap; }
-      .table-muted { color:#aaa3ad; }
-      .receipt-link { margin-left:7px;color:#59477c;font-weight:800;text-decoration:none; }
-      .receipt-link:hover { text-decoration:underline; }
-      .ledger-table .table-amount { text-align:right;white-space:nowrap;font-weight:900; }
-      .ledger-table .amount { font-size:16px;font-weight:900; }
-      .ledger-table .amount.received { color:#32664e; }
-      .ledger-table .amount.spent { color:var(--red); }
-      .ledger-table .amount-heading { text-align:right; }
-      @media(max-width:700px) {
-        .ledger-table { font-size:14px; }
-        .ledger-table th,.ledger-table td { padding:12px 11px; }
-      }
-
-    
-      /* Static presentation: disable all motion site-wide */
-      html, body { scroll-behavior:auto !important; }
-      *, *::before, *::after {
-        animation:none !important;
-        transition:none !important;
-        scroll-behavior:auto !important;
-        caret-color:auto;
-      }
-      @media (prefers-reduced-motion: no-preference) {
-        *, *::before, *::after {
-          animation-duration:0s !important;
-          animation-delay:0s !important;
-          transition-duration:0s !important;
-          transition-delay:0s !important;
-        }
-      }
-
-    </style>
+    <link rel="stylesheet" href="./assets/transparency.css" />
   </head>
   <body>
     <header class="wrap top">
-      <a class="brand" href="./" aria-label="Juzt A Drop home"
-        ><img src="./assets/justadrop-logo.svg" alt="Juzt A Drop" /></a
-      ><button
-        class="menu-toggle"
-        id="menuToggle"
-        aria-label="Open navigation"
-        aria-expanded="false"
-      >
+      <a class="brand" href="./" aria-label="justadrop home"
+        ><img src="./assets/justadrop-logo.svg" alt="justadrop"
+      /></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
       <nav class="nav" id="siteNav">
-        <a href="./">Home</a><a href="./story.html">Our story</a
-        ><a href="./transparency.html" class="active" aria-current="page">Transparency</a
-        ><a href="./contribute.html" class="cta">Volunteer</a>
+        <a href="./">Home</a>
+        <a href="./story.html">Our story</a>
+        <a href="./transparency.html" class="active" aria-current="page">Transparency</a>
+        <a href="./contribute.html" class="cta">Volunteer</a>
       </nav>
     </header>
-    <main class="wrap">
-      <section class="page">
-        <div class="eyebrow">TRANSPARENCY</div>
-        <h1>Every contribution, accounted for.</h1>
-        <p class="lead">
-          A clear record of community contributions and verified expenses. Contributions are shown
-          anonymously.
-        </p>
-        <p class="history-note">
-          <strong>A note on historical records:</strong> The integrated payment and transparency
-          system is being introduced in December 2026. Before then, contributions and expenses were
-          recorded manually, without an integrated system. This online ledger covers records
-          published through the new system and may not include earlier manual entries.
-        </p>
-        <div class="summary">
-          <div class="summary-card">
-            <span>Available balance</span><strong id="balance">₹0</strong>
-          </div>
-          <div class="summary-card">
-            <span>Total received</span><strong id="received">₹0</strong>
-          </div>
-          <div class="summary-card"><span>Total spent</span><strong id="spent">₹0</strong></div>
+
+    <main class="wrap transparency">
+      <section class="t-hero" aria-labelledby="heroTitle">
+        <div class="t-hero__copy">
+          <p class="t-eyebrow">Community transparency</p>
+          <h1 id="heroTitle">Every drop counts.<br />Every rupee matters.</h1>
+          <p class="t-lead">
+            See how our community contributions come together and where every rupee goes — verified
+            activity, shown clearly.
+          </p>
         </div>
-        <section class="ledger-panel" aria-labelledby="ledgerTitle">
-          <div class="ledger-heading">
-            <div>
-              <h2 id="ledgerTitle">Community ledger</h2>
-              <p>Verified activity, in date order.</p>
-            </div>
+        <aside class="t-hero__stamp" aria-label="Our promise">
+          <p>Open records. Real impact. Names shown only when permission is given.</p>
+          <strong>Trust, by design.</strong>
+        </aside>
+      </section>
+
+      <section class="t-flow" aria-label="How community funds move">
+        <div class="t-flow__step">
+          <span class="t-flow__label">Step 1</span>
+          <span class="t-flow__title">Community contributions</span>
+        </div>
+        <div class="t-flow__step">
+          <span class="t-flow__label">Step 2</span>
+          <span class="t-flow__title">Funds available</span>
+        </div>
+        <div class="t-flow__step">
+          <span class="t-flow__label">Step 3</span>
+          <span class="t-flow__title">Community impact</span>
+        </div>
+      </section>
+
+      <section class="t-summary" aria-label="Financial overview">
+        <article class="t-metric t-metric--balance is-loading" id="metricBalance">
+          <span class="t-metric__label"><span class="t-metric__dot" aria-hidden="true"></span> Available balance</span>
+          <p class="t-metric__value" id="balance" aria-live="polite">—</p>
+          <p class="t-metric__hint">Received minus verified expenses (all published records)</p>
+        </article>
+        <article class="t-metric t-metric--received is-loading" id="metricReceived">
+          <span class="t-metric__label"><span class="t-metric__dot" aria-hidden="true"></span> Total received</span>
+          <p class="t-metric__value" id="received" aria-live="polite">—</p>
+          <p class="t-metric__hint">Captured contributions &amp; verified income</p>
+        </article>
+        <article class="t-metric t-metric--spent is-loading" id="metricSpent">
+          <span class="t-metric__label"><span class="t-metric__dot" aria-hidden="true"></span> Total spent</span>
+          <p class="t-metric__value" id="spent" aria-live="polite">—</p>
+          <p class="t-metric__hint">Verified community expenses</p>
+        </article>
+      </section>
+
+      <section class="t-ledger" aria-labelledby="ledgerTitle">
+        <header class="t-ledger__head">
+          <div>
+            <h2 id="ledgerTitle">Community ledger</h2>
+            <p>Activity, donor or purpose, and amount — newest first.</p>
           </div>
-          <div class="filters">
-            <div class="filter-topline">
-              <div class="tabs" role="group" aria-label="Filter by activity">
-                <button class="tab active" type="button" data-type="all">All activity</button
-                ><button class="tab" type="button" data-type="income">Received</button
-                ><button class="tab" type="button" data-type="expense">Spent</button>
+        </header>
+
+        <div class="t-filters">
+          <div class="t-tabs" role="group" aria-label="Filter by activity type">
+            <button class="t-tab active" type="button" data-type="all">All activity</button>
+            <button class="t-tab" type="button" data-type="income">Received</button>
+            <button class="t-tab" type="button" data-type="expense">Spent</button>
+          </div>
+
+          <div class="t-filter-panel">
+            <div class="t-presets">
+              <span class="t-kicker">Date range</span>
+              <div class="preset-options" role="group" aria-label="Quick date range">
+                <button type="button" class="t-preset date-preset" data-days="7">7 days</button>
+                <button type="button" class="t-preset date-preset active" data-days="30">30 days</button>
+                <button type="button" class="t-preset date-preset" data-days="90">90 days</button>
+                <button type="button" class="t-preset date-preset" data-days="all">All time</button>
               </div>
-              <span class="filter-hint">FILTER THE LEDGER <b aria-hidden="true">✳</b></span>
             </div>
-            <div class="filter-workbench">
-              <div class="date-presets">
-                <span class="filter-kicker">DATE RANGE</span>
-                <div class="preset-options" role="group" aria-label="Quick date range">
-                  <button type="button" class="date-preset" data-days="7">7 days</button>
-                  <button type="button" class="date-preset active" data-days="30">30 days</button>
-                  <button type="button" class="date-preset" data-days="90">90 days</button>
-                  <button type="button" class="date-preset" data-days="all">All time</button>
-                </div>
-              </div>
-              <div class="filter-tools">
-                <label class="filter-field search-field" for="search">
-                  <span class="filter-kicker">SEARCH</span>
-                  <input class="search" id="search" type="search" placeholder="Search activity, reference..." aria-label="Search ledger" />
-                </label>
-                <div class="filter-field name-field">
-                  <span class="filter-kicker" id="contributorLabel">CONTRIBUTOR</span>
-                  <div class="contributor-select" id="contributorSelect">
-                    <button class="contributor-trigger" id="contributorTrigger" type="button" aria-labelledby="contributorLabel contributorValue" aria-haspopup="listbox" aria-expanded="false">
-                      <span id="contributorValue">All contributors</span>
-                      <span class="contributor-chevron" aria-hidden="true">⌄</span>
+            <div class="t-filter-grid">
+              <label class="t-field t-field--search" for="search">
+                <span class="t-kicker">Search</span>
+                <input id="search" type="search" placeholder="Activity, reference…" aria-label="Search ledger" />
+              </label>
+              <div class="t-field t-field--contributor">
+                <span class="t-kicker" id="contributorLabel">Contributor</span>
+                <div class="t-contributor" id="contributorSelect">
+                  <button
+                    class="t-contributor-trigger"
+                    id="contributorTrigger"
+                    type="button"
+                    aria-labelledby="contributorLabel contributorValue"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                  >
+                    <span id="contributorValue">All contributors</span>
+                    <span aria-hidden="true">⌄</span>
+                  </button>
+                  <div class="t-contributor-menu" id="contributorMenu" role="listbox" aria-labelledby="contributorLabel" hidden>
+                    <button
+                      class="t-contributor-option contributor-option is-selected"
+                      type="button"
+                      role="option"
+                      aria-selected="true"
+                      data-value="all"
+                    >
+                      <span>All contributors</span>
                     </button>
-                    <div class="contributor-menu" id="contributorMenu" role="listbox" aria-labelledby="contributorLabel" hidden>
-                      <button class="contributor-option is-selected" type="button" role="option" aria-selected="true" data-value="all">
-                        <span>All contributors</span><span class="option-check" aria-hidden="true">✓</span>
-                      </button>
-                    </div>
                   </div>
                 </div>
-                <label class="filter-field date-input" for="fromDate">
-                  <span class="filter-kicker">FROM</span>
-                  <input id="fromDate" type="date" aria-label="From date" />
-                </label>
-                <label class="filter-field date-input" for="toDate">
-                  <span class="filter-kicker">TO</span>
-                  <input id="toDate" type="date" aria-label="To date" />
-                </label>
-                <button class="filter-action" id="applyFilters" type="button">Apply filters <span aria-hidden="true">↗</span></button>
-                <button class="filter-reset" id="allDates" type="button" aria-label="Reset filters">Reset</button>
               </div>
+              <label class="t-field" for="fromDate">
+                <span class="t-kicker">From</span>
+                <input id="fromDate" type="date" aria-label="From date" />
+              </label>
+              <label class="t-field" for="toDate">
+                <span class="t-kicker">To</span>
+                <input id="toDate" type="date" aria-label="To date" />
+              </label>
+              <button class="t-btn t-btn--primary" id="applyFilters" type="button">Apply</button>
+              <button class="t-btn t-btn--ghost" id="allDates" type="button" aria-label="Reset filters">Reset</button>
             </div>
           </div>
-          <p class="period-note" id="periodNote">Showing verified activity in the last 30 days.</p>
-          <div class="payu-status" id="payuStatus" role="status" aria-live="polite" hidden></div>
-          <div id="ledger"><p class="empty">Loading verified records…</p></div>
-        </section>
+        </div>
 
+        <p class="t-period" id="periodNote">Loading verified activity…</p>
+        <div class="payu-status" id="payuStatus" role="status" aria-live="polite" hidden></div>
+        <div id="ledger" class="t-ledger-body">
+          <div class="t-skeleton-block" aria-hidden="true">
+            <div class="t-skeleton-row"></div>
+            <div class="t-skeleton-row"></div>
+            <div class="t-skeleton-row"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="t-trust" aria-labelledby="trustTitle">
+        <h2 id="trustTitle">How we keep records honest</h2>
+        <details>
+          <summary>How contributions are recorded</summary>
+          <div class="t-trust__body">
+            <p>
+              Verified income appears from the published ledger and from captured PayU payments (read-only
+              via our secure Worker). Each row is checked before it is shown here.
+            </p>
+          </div>
+        </details>
+        <details>
+          <summary>How expenses are accounted for</summary>
+          <div class="t-trust__body">
+            <p>
+              Expenses are added to the public ledger after verification, with a clear description and
+              receipt where available.
+            </p>
+          </div>
+        </details>
+        <details>
+          <summary>Refunds &amp; adjustments</summary>
+          <div class="t-trust__body">
+            <p>
+              Successful PayU refunds are deducted before totals are published. Ledger entries may also be
+              marked refunded when applicable.
+            </p>
+          </div>
+        </details>
+        <details>
+          <summary>Historical records</summary>
+          <div class="t-trust__body">
+            <p>
+              Integrated reporting began in December 2026. Earlier manual records may not appear online.
+              We note that limit openly so nothing feels hidden.
+            </p>
+          </div>
+        </details>
+        <details>
+          <summary>Contributor privacy</summary>
+          <div class="t-trust__body">
+            <p>
+              We show shortened donor names only when permission is given; otherwise
+              &ldquo;Anonymous contributor.&rdquo; We never publish emails, phone numbers, UPI IDs, or bank
+              details.
+            </p>
+          </div>
+        </details>
       </section>
     </main>
+
     <footer class="wrap footer">
-      <a class="footer-brand" href="./">Juzt A Drop</a>
+      <a class="footer-brand" href="./">justadrop</a>
       <nav class="footlinks" aria-label="Footer navigation">
-        <a href="./story.html">Our story</a><a href="./transparency.html">Transparency</a
-        ><a href="./contribute.html">Volunteer</a
-        ><a href="mailto:justadrop2020@gmail.com">Contact</a
-        ><a href="https://github.com/zhravan/juztadrop" target="_blank" rel="noopener"
-          >Open source ↗</a
-        >
+        <a href="./story.html">Our story</a>
+        <a href="./transparency.html">Transparency</a>
+        <a href="./contribute.html">Volunteer</a>
+        <a href="mailto:justadrop2020@gmail.com">Contact</a>
+        <a href="https://github.com/zhravan/juztadrop" target="_blank" rel="noopener">Open source ↗</a>
       </nav>
-      <span class="copyright">© Juzt A Drop</span>
+      <span class="copyright">© justadrop</span>
     </footer>
+
     <script>
-      const b = document.querySelector('#menuToggle'),
-        n = document.querySelector('#siteNav');
-      b.addEventListener('click', () => {
-        const o = n.classList.toggle('open');
-        b.setAttribute('aria-expanded', String(o));
-        b.setAttribute('aria-label', o ? 'Close navigation' : 'Open navigation');
-      });
-      n.querySelectorAll('a').forEach((a) =>
-        a.addEventListener('click', () => {
-          n.classList.remove('open');
-          b.setAttribute('aria-expanded', 'false');
-        }),
-      );
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          n.classList.remove('open');
-          b.setAttribute('aria-expanded', 'false');
-        }
-      });
-    </script>
-    <script src="./assets/payu-transparency.js"></script>
-    <script>
-      const menuButton = document.querySelector('#menuToggle'),
-        siteNav = document.querySelector('#siteNav');
-      menuButton.addEventListener('click', () => {
+      const menuToggle = document.querySelector('#menuToggle');
+      const siteNav = document.querySelector('#siteNav');
+      menuToggle.addEventListener('click', () => {
         const open = siteNav.classList.toggle('open');
-        menuButton.setAttribute('aria-expanded', String(open));
-        menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
       });
-      siteNav.querySelectorAll('a').forEach((a) =>
-        a.addEventListener('click', () => {
+      siteNav.querySelectorAll('a').forEach((link) =>
+        link.addEventListener('click', () => {
           siteNav.classList.remove('open');
-          menuButton.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-expanded', 'false');
         }),
       );
       document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
           siteNav.classList.remove('open');
-          menuButton.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-expanded', 'false');
         }
       });
-
-      const PayU = window.JuztaDropPayU;
+    </script>
+    <script src="./assets/payu-transparency.js"></script>
+    <script>
+      const PayU = window.justadropPayU;
       const PAYU_START_DATE = PayU.PAYU_START_DATE;
       const money = (value) =>
         new Intl.NumberFormat('en-IN', {
@@ -1831,13 +314,11 @@
       const fromInput = document.querySelector('#fromDate');
       const toInput = document.querySelector('#toDate');
       const payuStatus = document.querySelector('#payuStatus');
-
       const normalisedReference = PayU.referenceSuffix;
 
       function labelForActivityKey(key) {
         if (!key) return '';
-        const normalized = String(key).trim().toLowerCase();
-        return activityLabels[normalized] || '';
+        return activityLabels[String(key).trim().toLowerCase()] || '';
       }
 
       function resolveActivityName(entry) {
@@ -1845,19 +326,14 @@
           return entry.activity || entry.description || entry.project || 'Community expense';
         }
         const keyed =
-          labelForActivityKey(entry.activityKey) ||
-          labelForActivityKey(entry.paymentLinkInvoice);
+          labelForActivityKey(entry.activityKey) || labelForActivityKey(entry.paymentLinkInvoice);
         if (keyed) return keyed;
-        if (entry.activity && entry.activity !== defaultIncomeActivity) {
-          return entry.activity;
-        }
+        if (entry.activity && entry.activity !== defaultIncomeActivity) return entry.activity;
         if (entry.source === 'PayU') {
           for (const rule of activityFallbacks) {
             const sources = Array.isArray(rule.sources) ? rule.sources : ['PayU'];
             if (!sources.includes('PayU')) continue;
-            if ((entry.date || '') >= rule.from && (entry.date || '') <= rule.to) {
-              return rule.activity;
-            }
+            if ((entry.date || '') >= rule.from && (entry.date || '') <= rule.to) return rule.activity;
           }
         }
         return (
@@ -1874,10 +350,90 @@
         payuStatus.hidden = false;
       }
 
+      function clearMetricLoading() {
+        document.querySelectorAll('.t-metric').forEach((card) => card.classList.remove('is-loading'));
+      }
+
+      function showLedgerSkeleton() {
+        document.querySelector('#ledger').innerHTML =
+          '<div class="t-skeleton-block" aria-busy="true" aria-label="Loading transactions">' +
+          '<div class="t-skeleton-row"></div><div class="t-skeleton-row"></div><div class="t-skeleton-row"></div>' +
+          '</div>';
+      }
+
       const PAGE_SIZE = 8;
       let currentPage = 1;
 
+      function buildTransactionMarkup(entry) {
+        const isExpense = entry.type === 'expense';
+        const title = resolveActivityName(entry);
+        const subtitle = isExpense
+          ? entry.project || entry.contributor || 'Verified expense'
+          : entry.contributor || 'Anonymous contributor';
+        const method = entry.paymentMode || '—';
+        const reference = entry.reference ? esc(entry.reference) : '—';
+        const receipt = entry.proof_url
+          ? '<a href="' + safeUrl(entry.proof_url) + '" target="_blank" rel="noopener">Receipt ↗</a>'
+          : '';
+        const typeClass = isExpense ? 'expense' : 'income';
+        const sign = isExpense ? '−' : '+';
+        const amountClass = isExpense ? 't-tx__amount--out' : 't-tx__amount--in';
+        const badge = isExpense ? 'OUT' : 'IN';
+        return {
+          card:
+            '<article class="t-tx t-tx--' +
+            typeClass +
+            '">' +
+            '<div class="t-tx__badge" aria-hidden="true">' +
+            badge +
+            '</div>' +
+            '<div><h3 class="t-tx__title">' +
+            esc(title) +
+            '</h3><p class="t-tx__subtitle">' +
+            esc(subtitle) +
+            '</p><div class="t-tx__meta"><span class="t-tx__pill">' +
+            esc(method) +
+            '</span><span>' +
+            reference +
+            '</span>' +
+            receipt +
+            '</div></div>' +
+            '<div class="t-tx__amount ' +
+            amountClass +
+            '">' +
+            sign +
+            money(Number(entry.amount)) +
+            '</div></article>',
+          row:
+            '<tr class="t-tx--' +
+            typeClass +
+            '">' +
+            '<td class="mono">' +
+            formatDate(entry.date) +
+            '</td>' +
+            '<td><strong>' +
+            esc(title) +
+            '</strong><br /><span class="mono">' +
+            esc(subtitle) +
+            '</span></td>' +
+            '<td><span class="t-tx__pill">' +
+            esc(method) +
+            '</span></td>' +
+            '<td class="mono">' +
+            reference +
+            (receipt ? ' ' + receipt : '') +
+            '</td>' +
+            '<td class="amt ' +
+            (isExpense ? 't-tx__amount--out' : 't-tx__amount--in') +
+            '">' +
+            sign +
+            money(Number(entry.amount)) +
+            '</td></tr>',
+        };
+      }
+
       function render() {
+        clearMetricLoading();
         const income = entries.filter((entry) => entry.type === 'income');
         const expenses = entries.filter((entry) => entry.type === 'expense');
         const received = income.reduce((sum, entry) => sum + Number(entry.amount || 0), 0);
@@ -1923,7 +479,7 @@
         const root = document.querySelector('#ledger');
         if (!filtered.length) {
           root.innerHTML =
-            '<div class="empty">' +
+            '<div class="t-empty">' +
             (entries.length
               ? 'No matching activity for this period. Try another date range or filter.'
               : 'No verified transactions have been published yet.') +
@@ -1937,86 +493,59 @@
         const pageItems = filtered.slice(startIndex, startIndex + PAGE_SIZE);
         const endIndex = Math.min(startIndex + PAGE_SIZE, filtered.length);
 
-        const rows = pageItems
-          .map((entry) => {
-            const isExpense = entry.type === 'expense';
-            const title = resolveActivityName(entry);
-            const contributorName = isExpense
-              ? entry.project || entry.contributor || 'Verified expense'
-              : entry.contributor || 'Anonymous contributor';
-            const method = entry.paymentMode || '—';
-            const reference = entry.reference
-              ? esc(entry.reference)
-              : '<span class="table-muted">—</span>';
-            const receipt = entry.proof_url
-              ? ' <a class="receipt-link" href="' + safeUrl(entry.proof_url) + '" target="_blank" rel="noopener">Receipt ↗</a>'
-              : '';
-            return (
-              '<tr>' +
-                '<td class="table-date">' + formatDate(entry.date) + '</td>' +
-                '<td class="table-activity"><strong>' + esc(title) + '</strong>' +
-                  '<span class="table-subtitle">' + esc(contributorName) + '</span></td>' +
-                '<td><span class="method-pill">' + esc(method) + '</span></td>' +
-                '<td class="table-reference">' + reference + receipt + '</td>' +
-                '<td class="table-amount"><span class="amount ' + (isExpense ? 'spent' : 'received') + '">' +
-                  (isExpense ? '−' : '+') + money(Number(entry.amount)) +
-                '</span></td>' +
-              '</tr>'
-            );
-          })
-          .join('');
+        const groups = new Map();
+        for (const entry of pageItems) {
+          const day = entry.date || 'unknown';
+          if (!groups.has(day)) groups.set(day, []);
+          groups.get(day).push(entry);
+        }
+
+        let cardsHtml = '<div class="t-tx-list">';
+        let tableRows = '';
+        for (const [day, items] of groups) {
+          cardsHtml += '<section class="t-day-group"><h3 class="t-day-group__title">' + formatDate(day) + '</h3>';
+          for (const entry of items) {
+            const parts = buildTransactionMarkup(entry);
+            cardsHtml += parts.card;
+            tableRows += parts.row;
+          }
+          cardsHtml += '</section>';
+        }
+        cardsHtml += '</div>';
 
         const pager =
           pageCount > 1
-            ? '<nav class="pagination" aria-label="Contribution pages"><span>Showing ' +
+            ? '<nav class="t-pagination" aria-label="Ledger pages"><span>Showing ' +
               (startIndex + 1) +
               '–' +
               endIndex +
               ' of ' +
               filtered.length +
-              ' entries</span><div class="pagination-controls"><button class="page-button" id="previousPage" type="button" ' +
+              '</span><div><button class="page-button" id="previousPage" type="button" ' +
               (currentPage === 1 ? 'disabled' : '') +
-              ' aria-label="Previous page">Previous</button><span class="page-indicator">Page ' +
+              '>Previous</button> <span>Page ' +
               currentPage +
-              ' of ' +
+              ' / ' +
               pageCount +
-              '</span><button class="page-button" id="nextPage" type="button" ' +
+              '</span> <button class="page-button" id="nextPage" type="button" ' +
               (currentPage === pageCount ? 'disabled' : '') +
-              ' aria-label="Next page">Next</button></div></nav>'
-            : '<div class="pagination single-page">Showing all ' +
-              filtered.length +
-              ' ' +
-              (filtered.length === 1 ? 'entry' : 'entries') +
-              '</div>';
+              '>Next</button></div></nav>'
+            : '<div class="t-pagination"><span>Showing all ' + filtered.length + ' entries</span></div>';
 
         root.innerHTML =
-          '<div class="ledger-results-bar"><span><strong>' +
+          '<div class="t-ledger-meta"><span><strong>' +
           filtered.length +
-          '</strong> verified ' +
-          (filtered.length === 1 ? 'entry' : 'entries') +
-          '</span><span>Newest first</span></div>' +
-          '<div class="ledger-table-wrap"><table class="ledger-table">' +
-            '<thead><tr><th scope="col">Date</th><th scope="col">Activity</th>' +
-            '<th scope="col">Method</th><th scope="col">Reference</th>' +
-            '<th scope="col" class="amount-heading">Amount</th></tr></thead>' +
-            '<tbody>' + rows + '</tbody>' +
-          '</table></div>' +
+          '</strong> verified entries</span><span>Newest first</span></div>' +
+          cardsHtml +
+          '<table class="t-desktop-table"><thead><tr><th>Date</th><th>Activity</th><th>Method</th><th>Reference</th><th style="text-align:right">Amount</th></tr></thead><tbody>' +
+          tableRows +
+          '</tbody></table>' +
           pager;
 
         const previous = root.querySelector('#previousPage');
         const next = root.querySelector('#nextPage');
-        if (previous) {
-          previous.addEventListener('click', () => {
-            currentPage -= 1;
-            render();
-          });
-        }
-        if (next) {
-          next.addEventListener('click', () => {
-            currentPage += 1;
-            render();
-          });
-        }
+        if (previous) previous.addEventListener('click', () => { currentPage -= 1; render(); });
+        if (next) next.addEventListener('click', () => { currentPage += 1; render(); });
       }
 
       function setRange(start, end, preset = 'custom') {
@@ -2032,7 +561,6 @@
       function closeContributorMenu(returnFocus = false) {
         contributorMenu.hidden = true;
         contributorTrigger.setAttribute('aria-expanded', 'false');
-        contributorSelect.classList.remove('is-open');
         if (returnFocus) contributorTrigger.focus();
       }
 
@@ -2050,28 +578,32 @@
       }
 
       function populateContributors() {
-        const names = [...new Set(entries.map((entry) => entry.contributor || 'Anonymous contributor'))]
-          .sort((a, b) => a.localeCompare(b));
+        const names = [...new Set(entries.map((entry) => entry.contributor || 'Anonymous contributor'))].sort(
+          (a, b) => a.localeCompare(b),
+        );
         const options = [{ value: 'all', label: 'All contributors' }, ...names.map((name) => ({ value: name, label: name }))];
-        contributorMenu.innerHTML = options.map(({ value, label }) =>
-          '<button class="contributor-option' + (value === selectedContributor ? ' is-selected' : '') +
-          '" type="button" role="option" aria-selected="' + String(value === selectedContributor) +
-          '" data-value="' + esc(value) + '"><span>' + esc(label) +
-          '</span><span class="option-check" aria-hidden="true">✓</span></button>'
-        ).join('');
-        const selected = options.find((option) => option.value === selectedContributor) || options[0];
-        contributorValue.textContent = selected.label;
+        contributorMenu.innerHTML = options
+          .map(
+            ({ value, label }) =>
+              '<button class="t-contributor-option contributor-option' +
+              (value === selectedContributor ? ' is-selected' : '') +
+              '" type="button" role="option" aria-selected="' +
+              String(value === selectedContributor) +
+              '" data-value="' +
+              esc(value) +
+              '"><span>' +
+              esc(label) +
+              '</span></button>',
+          )
+          .join('');
+        contributorValue.textContent =
+          (options.find((option) => option.value === selectedContributor) || options[0]).label;
       }
 
       contributorTrigger.addEventListener('click', () => {
         const opening = contributorMenu.hidden;
         contributorMenu.hidden = !opening;
         contributorTrigger.setAttribute('aria-expanded', String(opening));
-        contributorSelect.classList.toggle('is-open', opening);
-        if (opening) {
-          const selected = contributorMenu.querySelector('.contributor-option.is-selected');
-          if (selected) selected.focus();
-        }
       });
 
       contributorMenu.addEventListener('click', (event) => {
@@ -2099,20 +631,20 @@
         });
       });
 
-      document.querySelectorAll('.tab').forEach((button) =>
+      document.querySelectorAll('.t-tab').forEach((button) =>
         button.addEventListener('click', () => {
-          document
-            .querySelectorAll('.tab')
-            .forEach((item) => item.classList.toggle('active', item === button));
+          document.querySelectorAll('.t-tab').forEach((item) => item.classList.toggle('active', item === button));
           activeType = button.dataset.type;
           currentPage = 1;
           render();
         }),
       );
+
       searchInput.addEventListener('input', () => {
         currentPage = 1;
         render();
       });
+
       document.querySelector('#applyFilters').addEventListener('click', () => {
         if (!fromInput.value || !toInput.value || fromInput.value > toInput.value) {
           setPayUStatus('Choose a valid date range.', true);
@@ -2121,21 +653,19 @@
         currentPage = 1;
         render();
       });
+
       document.querySelector('#allDates').addEventListener('click', () => {
         searchInput.value = '';
         chooseContributor('all', 'All contributors');
         activeType = 'all';
-        document.querySelectorAll('.tab').forEach((item) => item.classList.toggle('active', item.dataset.type === 'all'));
+        document.querySelectorAll('.t-tab').forEach((item) => item.classList.toggle('active', item.dataset.type === 'all'));
         const firstDate =
-          entries
-            .map((entry) => entry.date)
-            .filter(Boolean)
-            .sort()[0] || PAYU_START_DATE;
+          entries.map((entry) => entry.date).filter(Boolean).sort()[0] || PAYU_START_DATE;
         setRange(firstDate, todayIST(), 'all');
       });
 
       async function load() {
-        const root = document.querySelector('#ledger');
+        showLedgerSkeleton();
         const today = todayIST();
         fromInput.value = shiftDate(today, -29);
         toInput.value = today;
@@ -2144,8 +674,7 @@
           const linksResponse = await fetch('./data/payment-links.json', { cache: 'no-store' });
           if (linksResponse.ok) {
             const links = await linksResponse.json();
-            activityLabels =
-              links && links.labels && typeof links.labels === 'object' ? links.labels : {};
+            activityLabels = links?.labels && typeof links.labels === 'object' ? links.labels : {};
             activityFallbacks = Array.isArray(links.fallback_by_date) ? links.fallback_by_date : [];
             if (typeof links.default_income_activity === 'string' && links.default_income_activity.trim()) {
               defaultIncomeActivity = links.default_income_activity.trim();
@@ -2173,8 +702,9 @@
         let payuEntries = [];
         if (today >= PAYU_START_DATE) {
           try {
+            setPayUStatus('Loading live PayU contributions…', false);
             const data = await PayU.fetchPublicTransactions(PAYU_START_DATE, today);
-
+            payuStatus.hidden = true;
             const ledgerReferences = new Set(
               ledgerEntries.map((entry) => normalisedReference(entry.reference)).filter(Boolean),
             );
