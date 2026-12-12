@@ -191,8 +191,22 @@
   background: var(--ink);
 }
 
-.scene-pause {
+.scene-count {
+  font-size: 0.625rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
   margin-left: auto;
+}
+
+.scene-pause:not([hidden]) {
+  margin-left: auto;
+}
+
+.scene-pause:not([hidden]) + .scene-count {
+  margin-left: 0;
+}
+
+.scene-pause {
   min-height: 32px;
   padding: 0 12px;
   border: 2px solid var(--ink);
@@ -215,37 +229,6 @@
 
 .scene-pause[hidden] {
   display: none;
-}
-
-.scene-count {
-  font-size: 0.625rem;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .art-scene {
-    transition: none;
-  }
-}
-
-/* Funds strip */
-.home-impact {
-  display: grid;
-  grid-template-columns: 1.2fr minmax(0, 0.7fr) auto;
-  align-items: center;
-  gap: 1rem 1.25rem;
-  margin-bottom: 0.5rem;
-  padding: 1.15rem 1.25rem;
-  border: 2px solid var(--ink);
-  border-radius: var(--radius);
-  background: var(--paper-2);
-  box-shadow: var(--shadow-sm);
-}
-
-.home-impact p {
-  margin: 6px 0 0;
-  font-size: 0.875rem;
   font-weight: 600;
   color: var(--muted);
 }
