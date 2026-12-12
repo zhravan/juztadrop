@@ -1,37 +1,53 @@
-/* Home page — editorial layout */
+/* Home · editorial hero */
 
 .home-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(2rem, 5vw, 3.5rem);
   align-items: center;
-  padding: 2rem 0 2.75rem;
-  border-bottom: none;
+  padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.5rem, 6vw, 4rem);
+}
+
+.home-hero__copy .eyebrow {
+  margin-bottom: 16px;
 }
 
 .home-hero__copy h1 {
-  font-size: clamp(2.25rem, 5.2vw, 3.5rem);
-  font-weight: 600;
-  max-width: 11em;
-  margin: 0 0 14px;
+  font-size: clamp(2.25rem, 5.5vw, 3.35rem);
+  margin: 0 0 18px;
+  max-width: 14ch;
   line-height: 1.08;
 }
 
 .home-hero__copy .lead {
   max-width: 32rem;
+  font-size: 1.125rem;
 }
 
 .hero-visual {
   position: relative;
 }
 
+.hero-visual::before {
+  content: '';
+  position: absolute;
+  inset: -8% -6% auto auto;
+  width: 55%;
+  height: 45%;
+  background: radial-gradient(circle at 30% 30%, var(--sage-soft), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
 .story-visual {
   position: relative;
+  z-index: 1;
   overflow: hidden;
-  height: clamp(280px, 34vw, 400px);
-  border: var(--border-strong);
+  height: clamp(280px, 32vw, 380px);
+  border: var(--border);
   border-radius: var(--radius-lg);
-  background: var(--mint);
+  background: var(--white);
+  box-shadow: var(--shadow-md);
 }
 
 .scene-track,
@@ -48,120 +64,113 @@
   padding: 2rem 1rem 3rem;
   opacity: 0;
   visibility: hidden;
-  transform: translateX(8px);
-  transition: opacity 0.4s ease, transform 0.45s ease, visibility 0.4s;
+  transform: translateY(6px);
+  transition: opacity 0.45s ease, transform 0.5s ease, visibility 0.45s;
 }
 
 .art-scene.is-active {
   opacity: 1;
   visibility: visible;
-  transform: translateX(0);
+  transform: translateY(0);
 }
 
 .scene-water {
-  background: var(--mint);
+  background: linear-gradient(160deg, var(--sage-soft), var(--ivory));
 }
 
 .scene-hands {
-  background: #e8e4f7;
+  background: linear-gradient(160deg, var(--clay-soft), var(--sand));
 }
 
 .scene-community {
-  background: var(--coral-soft);
+  background: linear-gradient(160deg, var(--sand), var(--sage-soft));
 }
 
 .scene-care {
-  background: #dce8ff;
-}
-
-.scene-kicker,
-.art-sticker,
-.scene-caption {
-  font-family: var(--font-body);
+  background: linear-gradient(160deg, #eef2eb, var(--ivory));
 }
 
 .scene-kicker {
   position: absolute;
-  top: 14px;
-  left: 14px;
+  top: 16px;
+  left: 16px;
   font-size: 0.625rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 .scene-art {
   width: 100%;
-  max-height: min(50vw, 260px);
+  max-height: min(48vw, 240px);
   height: auto;
 }
 
 .art-sticker {
   position: absolute;
-  right: 12px;
-  top: 44px;
-  padding: 8px 10px;
-  border: var(--border-strong);
-  border-radius: 6px;
-  background: var(--yellow);
+  right: 14px;
+  top: 48px;
+  padding: 8px 12px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
   font-size: 0.5625rem;
   font-weight: 700;
-  line-height: 1.2;
-  transform: rotate(4deg);
+  line-height: 1.25;
+  color: var(--forest);
+  box-shadow: var(--shadow-sm);
 }
 
 .scene-caption {
   position: absolute;
-  bottom: 48px;
+  bottom: 52px;
   left: 1rem;
   right: 1rem;
   text-align: center;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .scene-controls {
   position: absolute;
-  bottom: 10px;
-  left: 10px;
-  right: 10px;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.scene-dots {
-  display: flex;
-  gap: 6px;
-}
-
 .scene-dot {
-  width: 20px;
-  height: 6px;
+  width: 22px;
+  height: 5px;
   padding: 0;
-  border: var(--border-strong);
-  border-radius: 10px;
-  background: var(--paper-2);
+  border: none;
+  border-radius: 999px;
+  background: var(--sand);
   cursor: pointer;
+  transition: background var(--motion), width var(--motion);
 }
 
 .scene-dot.active {
   width: 32px;
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--forest);
 }
 
 .scene-pause {
   margin-left: auto;
-  min-height: 30px;
-  padding: 0 10px;
+  min-height: 32px;
+  padding: 0 12px;
   font-size: 0.625rem;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  border: var(--border-strong);
-  border-radius: 6px;
-  background: var(--paper-2);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--charcoal);
   cursor: pointer;
 }
 
@@ -172,26 +181,25 @@
 .scene-count {
   font-family: var(--font-mono);
   font-size: 0.625rem;
-  margin-left: auto;
+  color: var(--muted);
 }
 
-.scene-pause:not([hidden]) + .scene-count {
-  margin-left: 0;
+.home-hero + .section {
+  border-top: var(--border);
+  padding-top: clamp(2.5rem, 6vw, 3.5rem);
 }
 
 .ways-section .way-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   min-height: 100%;
-  border: var(--border-strong);
-  background: var(--paper-2);
-  box-shadow: none;
 }
 
 .ways-section .way-card h3 {
   margin: 0;
-  font-size: 1.125rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
 }
 
 .ways-section .way-card p {
@@ -200,41 +208,18 @@
 }
 
 .ways-section .way-card a {
-  margin-top: 0.5rem;
+  margin-top: 4px;
+  font-weight: 600;
   text-decoration: none;
 }
 
-.ways-section .way-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
-}
-
-.way-volunteer {
-  background: var(--paper-2);
-}
-
-.way-contribute {
-  background: var(--mint);
-}
-
-.way-share {
-  background: var(--coral-soft);
-}
-
-.ways-section .way-card a {
-  color: var(--blue);
-  font-weight: 600;
-}
-
-.home-hero + .section {
-  padding-top: 2rem;
-  border-top: 1px solid var(--line);
+.ways-section .way-card a:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 860px) {
   .home-hero {
     grid-template-columns: 1fr;
-    padding: 1.5rem 0 2rem;
   }
 
   .home-hero__copy h1 {

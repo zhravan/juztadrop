@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#fff8eb" />
+    <meta name="theme-color" content="#faf8f2" />
     <link rel="icon" type="image/png" href="./assets/justadrop-favicon-32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="./assets/justadrop-favicon.png" sizes="48x48" />
     <link rel="apple-touch-icon" href="./assets/justadrop-apple-touch-icon.png" />
@@ -36,7 +36,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./assets/site.css" />
@@ -64,31 +64,34 @@
     <main class="wrap transparency">
       <section class="t-hero" aria-labelledby="heroTitle">
         <div class="t-hero__copy">
-          <p class="t-eyebrow">Community transparency</p>
-          <h1 id="heroTitle">Every drop counts.<br />Every rupee accounted for.</h1>
-          <p class="t-lead">Published contributions and verified expenses in one place.</p>
+          <p class="t-eyebrow">Openness is our foundation</p>
+          <h1 id="heroTitle">Every contribution matters.<br />Every rupee accounted for.</h1>
+          <p class="t-lead">
+            Explore our community's financial activity, understand how contributions are used and follow shared resources.
+          </p>
         </div>
         <aside class="t-hero__stamp" aria-label="Trust statement">
-          <p>Open records. Privacy respected.</p>
+          <p>Open records. Real accountability.</p>
         </aside>
       </section>
 
       <section class="t-flow" aria-label="The journey of a contribution">
         <div class="t-flow__step">
           <span class="t-flow__label">01</span>
-          <span class="t-flow__title">Contributions come together</span>
+          <span class="t-flow__title">Contributions are received</span>
         </div>
         <div class="t-flow__step">
           <span class="t-flow__label">02</span>
-          <span class="t-flow__title">Funds are accounted for</span>
+          <span class="t-flow__title">Transactions are reconciled</span>
         </div>
         <div class="t-flow__step">
           <span class="t-flow__label">03</span>
-          <span class="t-flow__title">Support reaches initiatives</span>
+          <span class="t-flow__title">Verified expenses are recorded</span>
         </div>
       </section>
 
-      <p class="stat-meta" id="fundsUpdated" style="margin: 0 0 1rem">Loading totals…</p>
+      <h2 class="section-title" style="margin-top: 2rem">The community fund, at a glance.</h2>
+      <p class="stat-meta" id="fundsUpdated" style="margin: 0.5rem 0 1rem">Loading totals…</p>
 
       <section class="t-summary" aria-label="Financial overview">
         <article class="t-metric t-metric--balance is-loading" id="metricBalance">
@@ -111,8 +114,8 @@
       <section class="t-ledger" aria-labelledby="ledgerTitle">
         <header class="t-ledger__head">
           <div>
-            <h2 id="ledgerTitle">Community ledger</h2>
-            <p>Contributions and expenses, newest first.</p>
+            <h2 id="ledgerTitle">An open record of community activity.</h2>
+            <p>Browse contributions and expenses, and explore individual records.</p>
           </div>
         </header>
 
@@ -198,46 +201,51 @@
       </section>
 
       <section class="t-trust" aria-labelledby="trustTitle">
-        <h2 id="trustTitle">How we keep records honest</h2>
+        <h2 id="trustTitle">Our accountability principles</h2>
         <details>
           <summary>How contributions are recorded</summary>
           <div class="t-trust__body">
-            <p>From the published ledger and captured PayU payments (read-only). Checked before publication.</p>
+            <p>Contributions are reconciled against available payment records before publication.</p>
           </div>
         </details>
         <details>
-          <summary>How expenses are accounted for</summary>
+          <summary>How expenses are recorded</summary>
           <div class="t-trust__body">
-            <p>Added after verification, with a description and receipt when we have one.</p>
+            <p>
+              Expenses are published after verification, with relevant descriptions and supporting receipts wherever
+              available.
+            </p>
           </div>
         </details>
         <details>
           <summary>Refunds &amp; adjustments</summary>
           <div class="t-trust__body">
-            <p>PayU refunds are counted before totals go live. Ledger rows may be marked refunded.</p>
+            <p>Successful refunds and applicable adjustments are reflected in the published financial records.</p>
           </div>
         </details>
         <details>
           <summary>Historical records</summary>
           <div class="t-trust__body">
-            <p>Online reporting from December 2026. Older manual records may not be listed here.</p>
+            <p>
+              Integrated online reporting began in December 2026. Earlier manually maintained records may not be
+              available in the online ledger.
+            </p>
           </div>
         </details>
       </section>
 
       <section class="section section--tight" aria-labelledby="privacyTitle" style="border-bottom: 0; padding-top: 2rem">
-        <h2 class="section-title" id="privacyTitle">Contributor privacy</h2>
+        <h2 class="section-title" id="privacyTitle">Open records. Protected identities.</h2>
         <p class="lead">
-          Names appear shortened only with permission; otherwise &ldquo;Anonymous contributor.&rdquo; We never publish
-          email, phone, UPI, or bank details.
+          We believe in transparency without compromising personal privacy. Sensitive contributor details such as phone
+          numbers, email addresses, UPI IDs and bank information are never published.
         </p>
       </section>
 
       <section class="section section--tight" aria-labelledby="tCloseTitle">
-        <h2 class="section-title" id="tCloseTitle">Want to take part?</h2>
+        <h2 class="section-title" id="tCloseTitle">Trust grows when things are open.</h2>
         <div class="btn-group">
-          <a class="btn btn--primary" href="./contribute.html">Get involved</a>
-          <a class="btn btn--secondary" href="./contribute.html">Volunteer with us</a>
+          <a class="btn btn--primary" href="./contribute.html">Explore the community</a>
         </div>
       </section>
     </main>
@@ -245,8 +253,8 @@
     <footer class="wrap site-footer">
       <div class="site-footer__grid">
         <div>
-          <a class="site-footer__brand" href="./">JUST A DROP</a>
-          <p class="site-footer__tagline">Small acts. Shared kindness.</p>
+          <a class="site-footer__brand" href="./">just a drop.</a>
+          <p class="site-footer__tagline">Small acts. Shared kindness. A little more good in the world.</p>
         </div>
         <div>
           <h3>Explore</h3>
@@ -477,6 +485,7 @@
           ? '<a href="' + safeUrl(entry.proof_url) + '" target="_blank" rel="noopener">Receipt ↗</a>'
           : '';
         const typeClass = isExpense ? 'expense' : 'income';
+        const typeLabel = isExpense ? 'Spent' : 'Received';
         const sign = isExpense ? '−' : '+';
         const amountClass = isExpense ? 't-tx__amount--out' : 't-tx__amount--in';
         const badge = isExpense ? 'OUT' : 'IN';
@@ -519,6 +528,11 @@
             '<td class="t-td-contributor">' +
             esc(subtitle) +
             '</td>' +
+            '<td class="t-td-type"><span class="t-type-pill t-type-pill--' +
+            typeClass +
+            '">' +
+            typeLabel +
+            '</span></td>' +
             '<td class="t-td-method"><span class="t-tx__pill">' +
             esc(method) +
             '</span></td>' +
@@ -652,7 +666,7 @@
             : '';
 
         const tableHtml =
-          '<div class="t-table-wrap"><table class="t-desktop-table"><colgroup><col class="col-date" /><col class="col-activity" /><col class="col-contributor" /><col class="col-method" /><col class="col-reference" /><col class="col-amt" /></colgroup><thead><tr><th>Date</th><th>Activity</th><th>Contributor</th><th>Method</th><th>Reference</th><th class="t-th-amt">Amount</th></tr></thead><tbody>' +
+          '<div class="t-table-wrap"><table class="t-desktop-table"><colgroup><col class="col-date" /><col class="col-activity" /><col class="col-contributor" /><col class="col-type" /><col class="col-method" /><col class="col-reference" /><col class="col-amt" /></colgroup><thead><tr><th>Date</th><th>Description</th><th>Contributor</th><th>Type</th><th>Method</th><th>Reference</th><th class="t-th-amt">Amount</th></tr></thead><tbody>' +
           tableRows +
           '</tbody></table></div>';
         const useTableLayout = window.matchMedia('(min-width: 900px)').matches;

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#fff8eb" />
+    <meta name="theme-color" content="#faf8f2" />
     <link rel="icon" type="image/png" href="./assets/justadrop-favicon-32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="./assets/justadrop-favicon.png" sizes="48x48" />
     <link rel="apple-touch-icon" href="./assets/justadrop-apple-touch-icon.png" />
@@ -33,7 +33,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./assets/site.css" />
@@ -65,13 +65,17 @@
     </header>
 
     <main class="wrap page--wide">
-      <section class="section section--tight" aria-labelledby="volHeroTitle">
+      <section class="section section--tight page-hero" aria-labelledby="volHeroTitle">
+        <p class="eyebrow">Be part of something good</p>
         <h1 class="section-title" id="volHeroTitle" style="font-size: clamp(2rem, 4.5vw, 2.75rem); max-width: 16ch">
-          Give a little time.
+          Your time can mean more than you think.
         </h1>
-        <p class="lead">No special qualifications needed. Just willingness to help.</p>
+        <p class="lead">
+          You don't need special qualifications or a grand plan. If you're willing to help, there's a place for you here.
+        </p>
         <div class="btn-group">
-          <a class="btn btn--primary" href="https://bit.ly/3oUz4lp" target="_blank" rel="noopener">Join on WhatsApp</a>
+          <a class="btn btn--primary" href="https://bit.ly/3oUz4lp" target="_blank" rel="noopener">Join the community</a>
+          <a class="btn btn--secondary" href="#waysTitle">See how you can help</a>
         </div>
       </section>
 
@@ -79,31 +83,30 @@
         <h2 class="section-title" id="waysVolTitle">Ways to volunteer</h2>
         <div class="editorial-grid editorial-grid--4">
           <article class="editorial-card">
-            <span class="editorial-card__num">01</span>
             <h3>Organise locally</h3>
-            <p>Help coordinate community initiatives in your city, hometown or neighbourhood.</p>
+            <p>Bring people together in your city or neighbourhood and help coordinate community initiatives.</p>
           </article>
           <article class="editorial-card">
-            <span class="editorial-card__num">02</span>
-            <h3>Be there on the ground</h3>
-            <p>Join distribution drives and other community activities.</p>
+            <h3>On-ground volunteering</h3>
+            <p>Participate in distribution drives and other community activities.</p>
           </article>
           <article class="editorial-card">
-            <span class="editorial-card__num">03</span>
-            <h3>Bring your skills</h3>
-            <p>Design, comms, tech, logistics, fundraising, or coordination.</p>
+            <h3>Share your skills</h3>
+            <p>Contribute through design, technology, communication, logistics or coordination.</p>
           </article>
           <article class="editorial-card">
-            <span class="editorial-card__num">04</span>
             <h3>Connect people</h3>
-            <p>Introduce us to people, communities and organisations that may need support.</p>
+            <p>Help us reach people, communities and organisations who may benefit from support.</p>
           </article>
         </div>
       </section>
 
-      <section class="section section--mint" aria-labelledby="localTitle">
-        <h2 class="section-title" id="localTitle">Organise in your area</h2>
-        <p class="lead">Want to coordinate volunteers locally? We'd love to hear from you.</p>
+      <section class="section section--sage" aria-labelledby="localTitle">
+        <h2 class="section-title" id="localTitle">Good things can begin in your neighbourhood.</h2>
+        <p class="lead">
+          We welcome people who want to take the initiative in their own cities and hometowns. Help bring volunteers together
+          and make local community support possible.
+        </p>
         <div class="btn-group">
           <a class="btn btn--secondary" href="mailto:justadrop2020@gmail.com?subject=Local%20organising%20with%20Just%20A%20Drop"
             >Email us</a
@@ -111,9 +114,22 @@
         </div>
       </section>
 
+      <section class="section">
+        <h2 class="section-title">Getting started</h2>
+        <div class="editorial-grid editorial-grid--4">
+          <article class="editorial-card"><span class="editorial-card__num">01</span><p>Reach out.</p></article>
+          <article class="editorial-card"><span class="editorial-card__num">02</span><p>Connect with the community.</p></article>
+          <article class="editorial-card"><span class="editorial-card__num">03</span><p>Participate in an initiative.</p></article>
+          <article class="editorial-card"><span class="editorial-card__num">04</span><p>Help more people get involved.</p></article>
+        </div>
+      </section>
+
       <section class="section" id="give-financial" aria-labelledby="financialTitle">
-        <h2 class="section-title" id="financialTitle">Support financially</h2>
-        <p class="lead">Voluntary contributions only. Give what feels right.</p>
+        <h2 class="section-title" id="financialTitle">Want to support financially?</h2>
+        <p class="lead">
+          Every contribution is voluntary. Give what you're comfortable with. Small contributions, when brought together,
+          can help move meaningful initiatives forward.
+        </p>
         <article class="editorial-card item--money" style="margin-top: 1.25rem; max-width: 28rem">
           <p style="margin: 0; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">
             UPI ID
@@ -135,38 +151,31 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary>Who can volunteer?</summary>
-            <p>Anyone with time and care to give. No organisation membership required.</p>
+            <p>Anyone willing to contribute time and effort can get involved.</p>
           </details>
           <details class="faq-item">
-            <summary>Do I need prior experience?</summary>
-            <p>Usually not. We'll say upfront if something needs specialist skills.</p>
+            <summary>Do I need experience?</summary>
+            <p>No. Most activities welcome people who are willing to learn and participate.</p>
           </details>
           <details class="faq-item">
-            <summary>Can I volunteer on weekends?</summary>
-            <p>Often yes. It depends on the activity and who's coordinating.</p>
+            <summary>Can I volunteer in my hometown?</summary>
+            <p>Yes. We welcome people who want to coordinate local initiatives.</p>
           </details>
           <details class="faq-item">
             <summary>Can I help without contributing money?</summary>
-            <p>Yes. Time, skills, and spreading the word all count.</p>
+            <p>Absolutely. Time, skills and ideas are valuable contributions too.</p>
           </details>
           <details class="faq-item">
-            <summary>How are initiatives reviewed?</summary>
-            <p>We review details and speak with coordinators before sharing anything widely.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Where can I see how contributions are used?</summary>
-            <p>
-              On the <a href="./transparency.html">Transparency</a> page. Online reporting runs from December 2026;
-              older manual records may not appear there.
-            </p>
+            <summary>Where can I see the financial records?</summary>
+            <p>Visit the <a href="./transparency.html">Transparency</a> page to explore published financial activity.</p>
           </details>
         </div>
       </section>
 
       <section class="section section--tight" aria-labelledby="volCloseTitle">
-        <h2 class="section-title" id="volCloseTitle">Come as you are.</h2>
+        <h2 class="section-title" id="volCloseTitle">Come as you are. There's a place for you.</h2>
         <div class="btn-group">
-          <a class="btn btn--primary" href="https://bit.ly/3oUz4lp" target="_blank" rel="noopener">Join the community</a>
+          <a class="btn btn--primary" href="https://bit.ly/3oUz4lp" target="_blank" rel="noopener">Join us</a>
         </div>
       </section>
     </main>
@@ -174,8 +183,8 @@
     <footer class="wrap site-footer">
       <div class="site-footer__grid">
         <div>
-          <a class="site-footer__brand" href="./">JUST A DROP</a>
-          <p class="site-footer__tagline">Small acts. Shared kindness.</p>
+          <a class="site-footer__brand" href="./">just a drop.</a>
+          <p class="site-footer__tagline">Small acts. Shared kindness. A little more good in the world.</p>
         </div>
         <div>
           <h3>Explore</h3>
@@ -184,7 +193,6 @@
             <li><a href="./story.html">Our story</a></li>
             <li><a href="./transparency.html">Transparency</a></li>
             <li><a href="./contribute.html">Volunteer</a></li>
-            <li><a href="./updates.html">Community updates</a></li>
           </ul>
         </div>
         <div>
