@@ -57,7 +57,7 @@ The GitHub Actions validation workflow runs on pushes and pull requests. The Pag
 
 ## Public-data and privacy rules
 
-This repository is public, and GitHub Pages publishes the website files—including `data/ledger.json`—to everyone.
+This repository is public, and GitHub Pages publishes the website files, including `data/ledger.json`, to everyone.
 
 - Never commit PayU merchant keys or salts, Cloudflare API tokens, passwords, private keys, `.env` files or real `.dev.vars` files.
 - Never put secrets in HTML, JavaScript, JSON, workflow files, issue comments, screenshots or commit messages.

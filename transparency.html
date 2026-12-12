@@ -9,7 +9,7 @@
     <link rel="apple-touch-icon" href="./assets/justadrop-apple-touch-icon.png" />
     <meta
       name="description"
-      content="justadrop — transparent community ledger of contributions and verified expenses."
+      content="justadrop transparent community ledger of contributions and verified expenses."
     />
     <title>Transparency | justadrop</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,7 +43,7 @@
           <p class="t-eyebrow">Community transparency</p>
           <h1 id="heroTitle">Every drop counts.<br />Every rupee matters.</h1>
           <p class="t-lead">
-            See how our community contributions come together and where every rupee goes — verified
+            See how our community contributions come together and where every rupee goes: verified
             activity, shown clearly.
           </p>
         </div>
@@ -71,17 +71,17 @@
       <section class="t-summary" aria-label="Financial overview">
         <article class="t-metric t-metric--balance is-loading" id="metricBalance">
           <span class="t-metric__label"><span class="t-metric__dot" aria-hidden="true"></span> Available balance</span>
-          <p class="t-metric__value" id="balance" aria-live="polite">—</p>
+          <p class="t-metric__value" id="balance" aria-live="polite">…</p>
           <p class="t-metric__hint">Received minus verified expenses (all published records)</p>
         </article>
         <article class="t-metric t-metric--received is-loading" id="metricReceived">
           <span class="t-metric__label"><span class="t-metric__dot" aria-hidden="true"></span> Total received</span>
-          <p class="t-metric__value" id="received" aria-live="polite">—</p>
+          <p class="t-metric__value" id="received" aria-live="polite">…</p>
           <p class="t-metric__hint">Captured contributions &amp; verified income</p>
         </article>
         <article class="t-metric t-metric--spent is-loading" id="metricSpent">
           <span class="t-metric__label"><span class="t-metric__dot" aria-hidden="true"></span> Total spent</span>
-          <p class="t-metric__value" id="spent" aria-live="polite">—</p>
+          <p class="t-metric__value" id="spent" aria-live="polite">…</p>
           <p class="t-metric__hint">Verified community expenses</p>
         </article>
       </section>
@@ -90,7 +90,7 @@
         <header class="t-ledger__head">
           <div>
             <h2 id="ledgerTitle">Community ledger</h2>
-            <p>Activity, donor or purpose, and amount — newest first.</p>
+            <p>Activity, donor or purpose, and amount, newest first.</p>
           </div>
         </header>
 
@@ -373,8 +373,8 @@
         const subtitle = isExpense
           ? entry.project || entry.contributor || 'Verified expense'
           : entry.contributor || 'Anonymous contributor';
-        const method = entry.paymentMode || '—';
-        const reference = entry.reference ? esc(entry.reference) : '—';
+        const method = entry.paymentMode || '-';
+        const reference = entry.reference ? esc(entry.reference) : '-';
         const receipt = entry.proof_url
           ? '<a href="' + safeUrl(entry.proof_url) + '" target="_blank" rel="noopener">Receipt ↗</a>'
           : '';
