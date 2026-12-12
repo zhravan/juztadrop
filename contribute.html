@@ -66,10 +66,14 @@
       </div>
     </header>
 
-    <main class="wrap page--wide" id="main-content">
+    <main class="wrap contribute-page" id="main-content">
       <header class="page-head section section--tight" aria-labelledby="volHeroTitle">
-        <h1 id="volHeroTitle">Volunteer</h1>
-        <p class="lead">WhatsApp for asks. Email to organise in your city. UPI below if you want.</p>
+        <p class="eyebrow">Volunteer</p>
+        <h1 id="volHeroTitle">Together we can</h1>
+        <p class="lead">Your savings and your time can make someone&rsquo;s life better.</p>
+        <p class="prose">
+          Join our WhatsApp circle, start &ldquo;Just A Drop&rdquo; locally, or contribute via UPI when you want.
+        </p>
         <div class="btn-group">
           <a class="btn btn--primary" href="https://bit.ly/3oUz4lp" target="_blank" rel="noopener">WhatsApp</a>
           <a class="btn btn--secondary" href="mailto:justadrop2020@gmail.com">Email</a>
@@ -78,46 +82,61 @@
 
       <section class="section" id="give-financial" aria-labelledby="financialTitle">
         <h2 class="section-title" id="financialTitle">UPI</h2>
-        <p class="lead lead--compact">Optional. Shows on the <a href="./transparency.html">ledger</a> after we reconcile.</p>
+        <p class="lead lead--compact">
+          Optional support. Entries show on the <a href="./transparency.html">ledger</a> after we reconcile.
+        </p>
         <form class="upi-form card card--narrow" id="upiContributeForm" novalidate>
-          <div class="form-field">
-            <label for="upiAmount">Amount <span class="form-optional">(optional)</span></label>
-            <p class="form-hint" id="upiAmountHint">Leave blank to pick in your app.</p>
+          <div class="upi-payee">
+            <p class="eyebrow upi-payee__label">Just A Drop</p>
+            <div class="upi-payee__id-row">
+              <code class="upi-payee__id" id="upiIdDisplay" translate="no">justadrop@ybl</code>
+              <button
+                class="btn btn--secondary btn--sm"
+                type="button"
+                id="copyUpiId"
+                data-label-copy="Copy ID"
+                data-label-copied="Copied"
+              >
+                Copy ID
+              </button>
+            </div>
+          </div>
+
+          <fieldset class="upi-amount-fieldset">
+            <legend class="upi-amount-legend">Amount <span class="form-optional">optional</span></legend>
+            <p class="form-hint" id="upiAmountHint">Pick a suggestion or leave blank and choose in your UPI app.</p>
+            <div class="upi-amount-presets" role="group" aria-label="Suggested amounts in rupees">
+              <button class="upi-amount-preset" type="button" data-amount="1" aria-pressed="false">₹1</button>
+              <button class="upi-amount-preset" type="button" data-amount="30" aria-pressed="false">₹30</button>
+              <button class="upi-amount-preset" type="button" data-amount="100" aria-pressed="false">₹100</button>
+              <button class="upi-amount-preset" type="button" data-preset="any" aria-pressed="true">Any amount</button>
+            </div>
+            <button class="upi-amount-custom-toggle" type="button" id="upiCustomAmountToggle" aria-expanded="false">
+              Enter a different amount
+            </button>
+            <label class="visually-hidden" for="upiAmount">Custom amount in rupees</label>
             <input
-              class="form-input"
+              class="form-input upi-amount-input"
               type="text"
               id="upiAmount"
               name="amount"
               inputmode="decimal"
               autocomplete="off"
               enterkeyhint="go"
-              placeholder="e.g. 30"
+              placeholder="e.g. 250"
               aria-describedby="upiAmountHint upiAmountError"
+              hidden
             />
             <p class="form-error" id="upiAmountError" role="alert" hidden></p>
-          </div>
+          </fieldset>
 
-          <div class="form-field">
-            <label for="upiIdDisplay">UPI ID</label>
-            <p class="form-hint" id="upiIdHint">Confirm <strong>justadrop@ybl</strong> with organisers before paying.</p>
-            <div class="form-input-row">
-              <input
-                class="form-input"
-                type="text"
-                id="upiIdDisplay"
-                value="justadrop@ybl"
-                readonly
-                aria-readonly="true"
-                aria-describedby="upiIdHint"
-              />
-              <button class="btn btn--secondary" type="button" id="copyUpiId">Copy</button>
-            </div>
-          </div>
-
-          <div class="form-actions">
-            <button class="btn btn--primary" type="submit">Open UPI app</button>
+          <div class="form-actions form-actions--stack">
+            <button class="btn btn--primary btn--block" type="submit" id="upiPayBtn">Pay with UPI</button>
           </div>
           <p class="form-status" id="upiFormStatus" role="status" aria-live="polite"></p>
+          <p class="upi-fallback" id="upiFallbackHint">
+            On laptop? Copy the ID and pay in Google Pay, PhonePe, or your bank app.
+          </p>
         </form>
       </section>
 
@@ -125,8 +144,11 @@
         <h2 class="section-title" id="faqTitle">FAQ</h2>
         <div class="faq-list">
           <details class="faq-item">
-            <summary>Money required?</summary>
-            <p>No. Many people only volunteer.</p>
+            <summary>Is money required?</summary>
+            <p>
+              No. Many people only volunteer. If you do save ₹1 a day, about ₹30 a month is a typical share. Give
+              what feels right.
+            </p>
           </details>
           <details class="faq-item">
             <summary>Where are the records?</summary>
@@ -140,7 +162,7 @@
       <div class="site-footer__grid">
         <div>
           <a class="site-footer__brand" href="./">just a drop.</a>
-          <p class="site-footer__tagline">Volunteer-run community. Public ledger.</p>
+          <p class="site-footer__tagline">Together we can: small savings, shared impact, public ledger.</p>
         </div>
         <div>
           <h3>Explore</h3>

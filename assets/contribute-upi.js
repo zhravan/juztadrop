@@ -9,6 +9,11 @@
   const amountError = form.querySelector('#upiAmountError');
   const statusEl = form.querySelector('#upiFormStatus');
   const copyBtn = form.querySelector('#copyUpiId');
+  const payBtn = form.querySelector('#upiPayBtn');
+  const customToggle = form.querySelector('#upiCustomAmountToggle');
+  const presetButtons = Array.from(form.querySelectorAll('.upi-amount-preset'));
+
+  let selectedPresetAmount = null;
 
   function setStatus(message, tone) {
     if (!statusEl) return;
@@ -22,7 +27,7 @@
     if (!trimmed) return { ok: true, value: null };
     const normalised = trimmed.replace(/,/g, '');
     if (!/^\d+(\.\d{1,2})?$/.test(normalised)) {
-      return { ok: false, message: 'Enter a number in rupees, up to two decimal places (example: 30 or 99.50).' };
+      return { ok: false, message: 'Enter rupees only, up to two decimals (e.g. 30 or 99.50).' };
     }
     const value = Number(normalised);
     if (!Number.isFinite(value) || value <= 0) {
@@ -39,7 +44,9 @@
     if (message) {
       amountError.textContent = message;
       amountError.hidden = false;
+      amountInput.removeAttribute('hidden');
       amountInput.setAttribute('aria-invalid', 'true');
+      customToggle?.setAttribute('aria-expanded', 'true');
     } else {
       amountError.textContent = '';
       amountError.hidden = true;
@@ -47,14 +54,77 @@
     }
   }
 
-  function validateAmount() {
-    const result = parseAmount(amountInput?.value);
-    if (!result.ok) {
-      showAmountError(result.message);
-      return null;
+  function isCustomAmountVisible() {
+    return amountInput && !amountInput.hasAttribute('hidden');
+  }
+
+  function setCustomAmountVisible(visible) {
+    if (!amountInput || !customToggle) return;
+    if (visible) {
+      amountInput.removeAttribute('hidden');
+      customToggle.setAttribute('aria-expanded', 'true');
+      customToggle.textContent = 'Hide custom amount';
+    } else {
+      amountInput.setAttribute('hidden', '');
+      amountInput.value = '';
+      customToggle.setAttribute('aria-expanded', 'false');
+      customToggle.textContent = 'Enter a different amount';
+      showAmountError('');
     }
-    showAmountError('');
-    return result.value;
+  }
+
+  function setPresetSelection(button) {
+    presetButtons.forEach((btn) => {
+      const isActive = btn === button;
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+
+    if (button?.dataset.preset === 'any') {
+      selectedPresetAmount = null;
+      setCustomAmountVisible(false);
+      return;
+    }
+
+    const amount = button?.dataset.amount;
+    selectedPresetAmount = amount != null && amount !== '' ? Number(amount) : null;
+    setCustomAmountVisible(false);
+  }
+
+  function resolveAmountForPay() {
+    if (isCustomAmountVisible()) {
+      const result = parseAmount(amountInput?.value);
+      if (!result.ok) {
+        showAmountError(result.message);
+        return { ok: false };
+      }
+      showAmountError('');
+      return { ok: true, value: result.value };
+    }
+
+    if (selectedPresetAmount != null) {
+      return { ok: true, value: selectedPresetAmount };
+    }
+
+    return { ok: true, value: null };
+  }
+
+  function peekAmount() {
+    if (isCustomAmountVisible()) {
+      const result = parseAmount(amountInput?.value);
+      return result.ok ? result.value : null;
+    }
+    return selectedPresetAmount;
+  }
+
+  function updatePayButtonLabel() {
+    if (!payBtn) return;
+    const value = peekAmount();
+    if (value != null) {
+      const labelAmount = value % 1 === 0 ? value.toFixed(0) : value.toFixed(2);
+      payBtn.textContent = `Pay ₹${labelAmount} with UPI`;
+    } else {
+      payBtn.textContent = 'Pay with UPI';
+    }
   }
 
   function buildUpiUri(amount) {
@@ -67,22 +137,74 @@
     return `upi://pay?${params.toString()}`;
   }
 
+  function openUpiApp(uri) {
+    const link = document.createElement('a');
+    link.href = uri;
+    link.rel = 'noopener noreferrer';
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  }
+
+  let copyResetTimer;
+
   async function copyUpiId() {
     try {
       await navigator.clipboard.writeText(UPI_VPA);
-      setStatus('UPI ID copied. Paste it in your UPI app if you pay manually.', 'success');
+      if (copyBtn) {
+        const copiedLabel = copyBtn.dataset.labelCopied || 'Copied';
+        copyBtn.textContent = copiedLabel;
+        copyBtn.classList.add('is-copied');
+        window.clearTimeout(copyResetTimer);
+        copyResetTimer = window.setTimeout(() => {
+          copyBtn.textContent = copyBtn.dataset.labelCopy || 'Copy ID';
+          copyBtn.classList.remove('is-copied');
+        }, 2000);
+      }
+      setStatus('UPI ID copied.', 'success');
       return true;
     } catch (error) {
-      setStatus(`Copy failed. UPI ID is ${UPI_VPA}.`, 'error');
+      setStatus(`Could not copy automatically. ID: ${UPI_VPA}`, 'error');
       return false;
     }
   }
 
-  amountInput?.addEventListener('input', () => {
-    if (amountInput.getAttribute('aria-invalid') === 'true') validateAmount();
+  presetButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      setPresetSelection(button);
+      updatePayButtonLabel();
+      setStatus('');
+    });
   });
 
-  amountInput?.addEventListener('blur', validateAmount);
+  customToggle?.addEventListener('click', () => {
+    const willShow = !isCustomAmountVisible();
+    setCustomAmountVisible(willShow);
+    presetButtons.forEach((btn) => btn.setAttribute('aria-pressed', 'false'));
+    selectedPresetAmount = null;
+    if (willShow) {
+      amountInput?.focus();
+    }
+    updatePayButtonLabel();
+    setStatus('');
+  });
+
+  amountInput?.addEventListener('input', () => {
+    if (amountInput.getAttribute('aria-invalid') === 'true') {
+      resolveAmountForPay();
+      showAmountError('');
+    }
+    updatePayButtonLabel();
+  });
+
+  amountInput?.addEventListener('blur', () => {
+    if (!isCustomAmountVisible()) return;
+    const result = parseAmount(amountInput.value);
+    if (!result.ok) showAmountError(result.message);
+    else showAmountError('');
+    updatePayButtonLabel();
+  });
 
   copyBtn?.addEventListener('click', () => {
     copyUpiId();
@@ -90,28 +212,26 @@
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const amount = validateAmount();
-    if (amountInput?.getAttribute('aria-invalid') === 'true') {
-      setStatus('Fix the amount field before continuing.', 'error');
+    const resolved = resolveAmountForPay();
+    if (!resolved.ok) {
+      setStatus('Check the amount and try again.', 'error');
       amountInput?.focus();
       return;
     }
 
-    const uri = buildUpiUri(amount);
-    setStatus('Opening your UPI app… If nothing happens, use Copy UPI ID and pay manually.', 'success');
+    const uri = buildUpiUri(resolved.value);
+    openUpiApp(uri);
 
-    const opened = window.open(uri, '_blank', 'noopener,noreferrer');
-    if (!opened) {
-      window.location.href = uri;
-    }
+    setStatus('Opening your UPI app…', 'success');
 
     window.setTimeout(() => {
       if (document.visibilityState === 'visible') {
-        setStatus(
-          'If your UPI app did not open, tap Copy UPI ID and enter the amount yourself.',
-          'error',
-        );
+        setStatus('App did not open? Copy the ID and pay manually.', 'error');
       }
-    }, 1200);
+    }, 2500);
   });
+
+  const defaultAny = presetButtons.find((btn) => btn.dataset.preset === 'any');
+  if (defaultAny) setPresetSelection(defaultAny);
+  updatePayButtonLabel();
 })();

@@ -12,3 +12,85 @@
 .story-list li + li {
   margin-top: var(--space-2);
 }
+
+.story-split {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .story-split {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: var(--space-8);
+    align-items: center;
+  }
+}
+
+.story-split__media {
+  margin: 0;
+  overflow: hidden;
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.story-split__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1920 / 1875;
+  object-fit: cover;
+}
+
+.story-steps {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story-steps li {
+  padding: var(--space-4);
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.story-steps h3 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.story-steps p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.section--center .editorial-grid--3 {
+  text-align: left;
+}
+
+.section-title + .lead + .story-split,
+.section-title + .lead + .editorial-grid {
+  margin-top: var(--space-6);
+}
+
+.story-split .prose + .story-steps {
+  margin-top: var(--space-6);
+}
+
+.home-initiative .section-title {
+  max-width: 28ch;
+}
+
+.home-about-teaser .prose {
+  margin-top: var(--space-4);
+}

@@ -1,7 +1,150 @@
 /* Volunteer page */
 
+.contribute-page {
+  padding-bottom: var(--space-4);
+}
+
 .upi-form {
   margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.upi-payee {
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--sage-soft);
+  border: 1px solid rgba(34, 57, 151, 0.12);
+}
+
+.upi-payee__label {
+  margin-bottom: var(--space-2);
+}
+
+.upi-payee__id-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.upi-payee__id {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 3.5vw, 1.125rem);
+  font-weight: 600;
+  color: var(--forest);
+  word-break: break-all;
+}
+
+.upi-amount-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.upi-amount-legend {
+  display: block;
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.upi-amount-fieldset .form-hint {
+  margin-bottom: var(--space-4);
+}
+
+.upi-amount-presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (min-width: 420px) {
+  .upi-amount-presets {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.upi-amount-preset {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  cursor: pointer;
+  transition: background var(--motion), border-color var(--motion), color var(--motion);
+}
+
+.upi-amount-preset:hover {
+  border-color: var(--brand-blue-mid);
+  background: var(--sage-soft);
+}
+
+.upi-amount-preset[aria-pressed='true'] {
+  border-color: var(--forest);
+  background: var(--sage-soft);
+  color: var(--forest);
+  box-shadow: inset 0 0 0 1px var(--forest);
+}
+
+.upi-amount-preset:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+.upi-amount-custom-toggle {
+  display: inline-block;
+  margin-top: var(--space-4);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.upi-amount-custom-toggle:hover {
+  color: var(--forest-hover);
+}
+
+.upi-amount-custom-toggle:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+.upi-amount-input {
+  margin-top: var(--space-2);
+}
+
+.upi-amount-input[hidden] {
+  display: none;
+}
+
+.upi-form .form-status {
+  margin-top: 0;
+}
+
+.upi-fallback {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 .faq-list {

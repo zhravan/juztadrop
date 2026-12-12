@@ -139,6 +139,14 @@
   margin-top: var(--space-6);
 }
 
+.form-actions--stack {
+  margin-top: 0;
+}
+
+.form-actions--stack .btn--block {
+  flex: 1 1 auto;
+}
+
 .form-actions .btn {
   flex: 1 1 auto;
 }

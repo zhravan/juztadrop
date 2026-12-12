@@ -68,3 +68,12 @@
 .home-hero + .section {
   border-top: var(--border);
 }
+
+.home-initiative .text-link {
+  display: inline-block;
+  margin-top: var(--space-4);
+}
+
+.home-hero__copy .prose {
+  margin-top: var(--space-4);
+}

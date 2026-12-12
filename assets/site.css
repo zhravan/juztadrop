@@ -370,6 +370,22 @@ h4 {
   color: var(--forest-hover) !important;
 }
 
+.btn--sm {
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  font-size: 0.875rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn.is-copied {
+  border-color: var(--forest);
+  color: var(--forest);
+  background: var(--white);
+}
+
 .btn-group {
   display: flex;
   flex-wrap: wrap;
@@ -460,6 +476,10 @@ h4 {
 }
 
 .page-head .lead {
+  margin-top: var(--space-4);
+}
+
+.page-head .prose {
   margin-top: var(--space-4);
 }
 
