@@ -1,0 +1,14 @@
+/* Our Story */
+
+.story-page {
+  padding-bottom: var(--space-4);
+}
+
+.story-list {
+  margin: var(--space-4) 0 0;
+  padding-left: 1.25rem;
+}
+
+.story-list li + li {
+  margin-top: var(--space-2);
+}

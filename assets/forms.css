@@ -1,0 +1,166 @@
+/* Shared form patterns */
+
+.form-intro {
+  margin: 0 0 var(--space-4);
+  font-size: 0.9375rem;
+  color: var(--muted);
+  max-width: var(--max-read);
+}
+
+.form-field {
+  margin-bottom: var(--space-4);
+}
+
+.form-field:last-child {
+  margin-bottom: 0;
+}
+
+.form-label,
+.form-field > label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.form-optional {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.form-required {
+  font-weight: 600;
+  color: var(--brand-magenta);
+}
+
+.form-hint {
+  margin: 0 0 var(--space-2);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.form-error {
+  margin: var(--space-2) 0 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #9a1b1b;
+}
+
+.form-error[hidden] {
+  display: none;
+}
+
+.form-status {
+  margin: var(--space-4) 0 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--muted);
+  min-height: 1.25em;
+}
+
+.form-status.is-success {
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.form-status.is-error {
+  color: #9a1b1b;
+  font-weight: 600;
+}
+
+.form-input,
+.form-field input:not([type='checkbox']):not([type='radio']),
+.t-field input:not([type='checkbox']):not([type='radio']),
+.t-contributor-trigger,
+.form-field select,
+.form-field textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--charcoal);
+  line-height: 1.4;
+}
+
+.form-field textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.form-input::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+.form-input:read-only,
+.form-input[readonly] {
+  background: var(--sand);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.form-input[aria-invalid='true'],
+.form-field input[aria-invalid='true'] {
+  border-color: #c44;
+  background: #fff8f8;
+}
+
+.form-input:focus,
+.form-field input:focus,
+.t-field input:focus,
+.t-contributor-trigger:focus-visible,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+.form-input[aria-invalid='true'],
+.form-field input[aria-invalid='true'],
+.t-field input[aria-invalid='true'] {
+  border-color: #c44;
+  background: var(--color-error-bg);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.form-actions .btn {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 480px) {
+  .form-actions .btn {
+    flex: 0 1 auto;
+  }
+}
+
+.form-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: stretch;
+}
+
+.form-input-row .form-input {
+  flex: 1 1 12rem;
+}
+
+.form-input-row .btn {
+  flex: 0 0 auto;
+  min-width: 44px;
+}

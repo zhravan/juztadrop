@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" href="./assets/justadrop-favicon-32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="./assets/justadrop-favicon.png" sizes="48x48" />
     <link rel="apple-touch-icon" href="./assets/justadrop-apple-touch-icon.png" />
-    <meta name="description" content="Volunteer with Just A Drop. Join the community, help locally, or contribute what you can." />
+    <meta name="description" content="WhatsApp, email, and optional UPI for Just A Drop." />
     <title>Volunteer | Just A Drop</title>
     <link rel="canonical" href="https://zhravan.github.io/juztadrop/contribute.html" />
     <meta property="og:site_name" content="Just A Drop" />
@@ -37,13 +37,15 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./assets/site.css" />
+    <link rel="stylesheet" href="./assets/forms.css" />
     <link rel="stylesheet" href="./assets/contribute.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="top">
       <div class="wrap top__inner">
         <a class="brand" href="./" aria-label="Just A Drop home">
-          <img src="./assets/justadrop-logo.png" alt="Just A Drop" />
+          <img src="./assets/justadrop-logo.png" alt="Just A Drop" width="51" height="40" decoding="async" />
         </a>
         <button
           class="menu-toggle"
@@ -54,9 +56,9 @@
         >
           <span></span><span></span><span></span>
         </button>
-        <nav class="nav" id="siteNav">
+        <nav class="nav" id="siteNav" aria-label="Primary">
           <a href="./">Home</a>
-          <a href="./story.html">Our story</a>
+          <a href="./story.html">Our Story</a>
           <a href="./transparency.html">Transparency</a>
           <a href="./contribute.html" class="active" aria-current="page">Volunteer</a>
           <a href="./contribute.html#give-financial" class="nav-cta">Contribute</a>
@@ -64,118 +66,72 @@
       </div>
     </header>
 
-    <main class="wrap page--wide">
-      <section class="section section--tight page-hero" aria-labelledby="volHeroTitle">
-        <p class="eyebrow">Be part of something good</p>
-        <h1 class="section-title" id="volHeroTitle" style="font-size: clamp(2rem, 4.5vw, 2.75rem); max-width: 16ch">
-          Your time can mean more than you think.
-        </h1>
-        <p class="lead">
-          You don't need special qualifications or a grand plan. If you're willing to help, there's a place for you here.
-        </p>
+    <main class="wrap page--wide" id="main-content">
+      <header class="page-head section section--tight" aria-labelledby="volHeroTitle">
+        <h1 id="volHeroTitle">Volunteer</h1>
+        <p class="lead">WhatsApp for asks. Email to organise in your city. UPI below if you want.</p>
         <div class="btn-group">
-          <a class="btn btn--primary" href="https://bit.ly/3oUz4lp" target="_blank" rel="noopener">Join the community</a>
-          <a class="btn btn--secondary" href="#waysTitle">See how you can help</a>
+          <a class="btn btn--primary" href="https://bit.ly/3oUz4lp" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn--secondary" href="mailto:justadrop2020@gmail.com">Email</a>
         </div>
-      </section>
-
-      <section class="section" id="waysTitle" aria-labelledby="waysVolTitle">
-        <h2 class="section-title" id="waysVolTitle">Ways to volunteer</h2>
-        <div class="editorial-grid editorial-grid--4">
-          <article class="editorial-card">
-            <h3>Organise locally</h3>
-            <p>Bring people together in your city or neighbourhood and help coordinate community initiatives.</p>
-          </article>
-          <article class="editorial-card">
-            <h3>On-ground volunteering</h3>
-            <p>Participate in distribution drives and other community activities.</p>
-          </article>
-          <article class="editorial-card">
-            <h3>Share your skills</h3>
-            <p>Contribute through design, technology, communication, logistics or coordination.</p>
-          </article>
-          <article class="editorial-card">
-            <h3>Connect people</h3>
-            <p>Help us reach people, communities and organisations who may benefit from support.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section section--sage" aria-labelledby="localTitle">
-        <h2 class="section-title" id="localTitle">Good things can begin in your neighbourhood.</h2>
-        <p class="lead">
-          We welcome people who want to take the initiative in their own cities and hometowns. Help bring volunteers together
-          and make local community support possible.
-        </p>
-        <div class="btn-group">
-          <a class="btn btn--secondary" href="mailto:justadrop2020@gmail.com?subject=Local%20organising%20with%20Just%20A%20Drop"
-            >Email us</a
-          >
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">Getting started</h2>
-        <div class="editorial-grid editorial-grid--4">
-          <article class="editorial-card"><span class="editorial-card__num">01</span><p>Reach out.</p></article>
-          <article class="editorial-card"><span class="editorial-card__num">02</span><p>Connect with the community.</p></article>
-          <article class="editorial-card"><span class="editorial-card__num">03</span><p>Participate in an initiative.</p></article>
-          <article class="editorial-card"><span class="editorial-card__num">04</span><p>Help more people get involved.</p></article>
-        </div>
-      </section>
+      </header>
 
       <section class="section" id="give-financial" aria-labelledby="financialTitle">
-        <h2 class="section-title" id="financialTitle">Want to support financially?</h2>
-        <p class="lead">
-          Every contribution is voluntary. Give what you're comfortable with. Small contributions, when brought together,
-          can help move meaningful initiatives forward.
-        </p>
-        <article class="editorial-card item--money" style="margin-top: 1.25rem; max-width: 28rem">
-          <p style="margin: 0; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">
-            UPI ID
-          </p>
-          <p class="upi-chip" style="margin: 8px 0 0; font-family: var(--font-mono); font-size: 1.25rem; font-weight: 600">
-            justadrop@ybl
-          </p>
-          <p class="is-note" style="margin: 12px 0 0; font-size: 0.875rem; color: var(--muted)">
-            Confirm details with organisers before you pay.
-          </p>
-        </article>
-        <div class="btn-group">
-          <a class="btn btn--secondary" href="./transparency.html">View transparency</a>
-        </div>
+        <h2 class="section-title" id="financialTitle">UPI</h2>
+        <p class="lead lead--compact">Optional. Shows on the <a href="./transparency.html">ledger</a> after we reconcile.</p>
+        <form class="upi-form card card--narrow" id="upiContributeForm" novalidate>
+          <div class="form-field">
+            <label for="upiAmount">Amount <span class="form-optional">(optional)</span></label>
+            <p class="form-hint" id="upiAmountHint">Leave blank to pick in your app.</p>
+            <input
+              class="form-input"
+              type="text"
+              id="upiAmount"
+              name="amount"
+              inputmode="decimal"
+              autocomplete="off"
+              enterkeyhint="go"
+              placeholder="e.g. 30"
+              aria-describedby="upiAmountHint upiAmountError"
+            />
+            <p class="form-error" id="upiAmountError" role="alert" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label for="upiIdDisplay">UPI ID</label>
+            <p class="form-hint" id="upiIdHint">Confirm <strong>justadrop@ybl</strong> with organisers before paying.</p>
+            <div class="form-input-row">
+              <input
+                class="form-input"
+                type="text"
+                id="upiIdDisplay"
+                value="justadrop@ybl"
+                readonly
+                aria-readonly="true"
+                aria-describedby="upiIdHint"
+              />
+              <button class="btn btn--secondary" type="button" id="copyUpiId">Copy</button>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">Open UPI app</button>
+          </div>
+          <p class="form-status" id="upiFormStatus" role="status" aria-live="polite"></p>
+        </form>
       </section>
 
-      <section class="section faq-section" aria-labelledby="faqTitle">
-        <h2 class="section-title" id="faqTitle">Frequently asked questions</h2>
+      <section class="section faq-section section--tight" aria-labelledby="faqTitle">
+        <h2 class="section-title" id="faqTitle">FAQ</h2>
         <div class="faq-list">
           <details class="faq-item">
-            <summary>Who can volunteer?</summary>
-            <p>Anyone willing to contribute time and effort can get involved.</p>
+            <summary>Money required?</summary>
+            <p>No. Many people only volunteer.</p>
           </details>
           <details class="faq-item">
-            <summary>Do I need experience?</summary>
-            <p>No. Most activities welcome people who are willing to learn and participate.</p>
+            <summary>Where are the records?</summary>
+            <p><a href="./transparency.html">Transparency</a> page.</p>
           </details>
-          <details class="faq-item">
-            <summary>Can I volunteer in my hometown?</summary>
-            <p>Yes. We welcome people who want to coordinate local initiatives.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Can I help without contributing money?</summary>
-            <p>Absolutely. Time, skills and ideas are valuable contributions too.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Where can I see the financial records?</summary>
-            <p>Visit the <a href="./transparency.html">Transparency</a> page to explore published financial activity.</p>
-          </details>
-        </div>
-      </section>
-
-      <section class="section section--tight" aria-labelledby="volCloseTitle">
-        <h2 class="section-title" id="volCloseTitle">Come as you are. There's a place for you.</h2>
-        <div class="btn-group">
-          <a class="btn btn--primary" href="https://bit.ly/3oUz4lp" target="_blank" rel="noopener">Join us</a>
         </div>
       </section>
     </main>
@@ -184,13 +140,13 @@
       <div class="site-footer__grid">
         <div>
           <a class="site-footer__brand" href="./">just a drop.</a>
-          <p class="site-footer__tagline">Small acts. Shared kindness. A little more good in the world.</p>
+          <p class="site-footer__tagline">Volunteer-run community. Public ledger.</p>
         </div>
         <div>
           <h3>Explore</h3>
           <ul>
             <li><a href="./">Home</a></li>
-            <li><a href="./story.html">Our story</a></li>
+            <li><a href="./story.html">Our Story</a></li>
             <li><a href="./transparency.html">Transparency</a></li>
             <li><a href="./contribute.html">Volunteer</a></li>
           </ul>
@@ -228,8 +184,9 @@
           </ul>
         </div>
       </div>
-      <p class="site-footer__closing">Made possible by people who care. · © Just A Drop. A community initiative.</p>
+      <p class="site-footer__closing">© Just A Drop.</p>
     </footer>
-    <script src="./assets/site-nav.js"></script>
+    <script src="./assets/contribute-upi.js" defer></script>
+    <script src="./assets/site-nav.js" defer></script>
   </body>
 </html>

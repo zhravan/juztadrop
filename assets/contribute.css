@@ -1,5 +1,9 @@
 /* Volunteer page */
 
+.upi-form {
+  margin-top: var(--space-6);
+}
+
 .faq-list {
   display: flex;
   flex-direction: column;
@@ -9,9 +13,8 @@
 
 .faq-item {
   border: var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   background: var(--white);
-  box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
 
@@ -19,9 +22,11 @@
   list-style: none;
   cursor: pointer;
   padding: 1.1rem 2.5rem 1.1rem 1.25rem;
+  min-height: 44px;
   position: relative;
-  font-family: var(--font-serif);
-  font-size: 1.0625rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
   line-height: 1.35;
 }
 

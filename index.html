@@ -9,9 +9,9 @@
     <link rel="apple-touch-icon" href="./assets/justadrop-apple-touch-icon.png" />
     <meta
       name="description"
-      content="Just A Drop: volunteer, contribute, and view the public community ledger."
+      content="Volunteer group with a public UPI ledger."
     />
-    <title>Just A Drop | Small acts, shared impact</title>
+    <title>Just A Drop</title>
     <link rel="canonical" href="https://zhravan.github.io/juztadrop/" />
     <meta property="og:site_name" content="Just A Drop" />
     <meta property="og:type" content="website" />
@@ -40,301 +40,112 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./assets/site.css" />
+    <link rel="stylesheet" href="./assets/forms.css" />
     <link rel="stylesheet" href="./assets/home.css" />
-</head>
+  </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="top">
       <div class="wrap top__inner">
         <a class="brand" href="./" aria-label="Just A Drop home">
-          <img src="./assets/justadrop-logo.png" alt="Just A Drop" />
+          <img
+            src="./assets/justadrop-logo.png"
+            alt="Just A Drop"
+            width="51"
+            height="40"
+            decoding="async"
+            fetchpriority="high"
+          />
         </a>
         <button
-          class="menu-toggle"
-          id="menuToggle"
+        class="menu-toggle"
+        id="menuToggle"
           type="button"
-          aria-label="Open navigation"
-          aria-expanded="false"
-        >
-          <span></span><span></span><span></span>
-        </button>
-        <nav class="nav" id="siteNav">
+        aria-label="Open navigation"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
+        <nav class="nav" id="siteNav" aria-label="Primary">
           <a href="./" class="active" aria-current="page">Home</a>
-          <a href="./story.html">Our story</a>
+          <a href="./story.html">Our Story</a>
           <a href="./transparency.html">Transparency</a>
           <a href="./contribute.html">Volunteer</a>
           <a href="./contribute.html#give-financial" class="nav-cta">Contribute</a>
-        </nav>
+      </nav>
       </div>
     </header>
-    <main class="wrap">
+    <main class="wrap" id="main-content">
       <section class="home-hero">
         <div class="home-hero__copy">
-          <p class="eyebrow">A community built on kindness</p>
-          <h1>Small acts can make a world of difference.</h1>
-          <p class="lead">
-            A little contribution. A little time. A little kindness. Together, we can make meaningful things happen.
-          </p>
+          <h1>Just A Drop</h1>
+          <p class="lead">Volunteer group. Small UPI gifts optional. Money in and out is public.</p>
           <div class="btn-group">
-            <a class="btn btn--primary" href="./contribute.html">Get involved</a>
-            <a class="btn btn--secondary" href="./story.html">Our story</a>
+            <a class="btn btn--primary" href="./contribute.html">Volunteer or UPI</a>
+            <a class="btn btn--secondary" href="./transparency.html">Ledger</a>
           </div>
         </div>
-        <div class="hero-visual">
-        <div
-          class="story-visual"
-          role="region"
-          aria-roledescription="carousel"
-          aria-labelledby="sceneCarouselLabel"
-        >
-          <h2 class="visually-hidden" id="sceneCarouselLabel">Community illustrations</h2>
-          <p class="visually-hidden" id="sceneLive" aria-live="polite" aria-atomic="true"></p>
-          <div class="scene-track" id="sceneTrack">
-            <article
-              class="art-scene scene-water is-active"
-              id="hero-scene-0"
-              data-scene="0"
-              aria-hidden="false"
-              aria-label="Slide 1 of 4"
-            >
-              <span class="scene-kicker" aria-hidden="true">01 · Every drop counts</span>
-              <span class="art-sticker sticker-one" aria-hidden="true">A LITTLE<br>GOES A LONG WAY</span>
-              <svg class="scene-art" viewBox="0 0 620 410" role="img" aria-label="A giant smiling water drop surrounded by ripples and tiny stars">
-                <path d="M306 47C306 47 190 181 190 253a116 116 0 0 0 232 0C422 181 306 47 306 47Z" fill="#D4DAF5" stroke="#1E1C1C" stroke-width="2.5" stroke-linejoin="round"/>
+        <figure class="story-visual story-visual--static">
+          <svg class="scene-art" viewBox="0 0 620 410" role="img" aria-labelledby="heroIllustrationTitle">
+            <title id="heroIllustrationTitle">Water drop illustration with ripples</title>
+            <path d="M306 47C306 47 190 181 190 253a116 116 0 0 0 232 0C422 181 306 47 306 47Z" fill="#D4DAF5" stroke="#1E1C1C" stroke-width="2.5" stroke-linejoin="round"/>
                 <path d="M250 245c0-24 19-43 43-43" fill="none" stroke="#fffdf7" stroke-width="13" stroke-linecap="round"/>
-                <path d="M269 274q13 15 26 0M326 274q13 15 26 0" fill="none" stroke="#1E1C1C" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M294 301q12 12 24 0" fill="none" stroke="#1E1C1C" stroke-width="2" stroke-linecap="round"/>
-                <path d="M111 330q195 62 390 0" fill="none" stroke="#1E1C1C" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M150 354q155 42 310 0" fill="none" stroke="#1E1C1C" stroke-width="1.75" stroke-linecap="round"/>
-                <path d="m113 118 13 26 28 4-21 19 5 28-25-14-25 14 5-28-21-19 28-4Z" fill="#EDE6F5" stroke="#1E1C1C" stroke-width="1.75" stroke-linejoin="round"/>
-                <path d="m487 119 9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3Z" fill="#FCE8F0" stroke="#1E1C1C" stroke-width="1.75" stroke-linejoin="round"/>
-                <circle cx="470" cy="287" r="12" fill="#E6EAF7" stroke="#1E1C1C" stroke-width="1.75"/>
-                <circle cx="147" cy="263" r="9" fill="#EDE6F5" stroke="#1E1C1C" stroke-width="1.75"/>
+            <path d="M269 274q13 15 26 0M326 274q13 15 26 0" fill="none" stroke="#1E1C1C" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M294 301q12 12 24 0" fill="none" stroke="#1E1C1C" stroke-width="2" stroke-linecap="round"/>
+            <path d="M111 330q195 62 390 0" fill="none" stroke="#1E1C1C" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M150 354q155 42 310 0" fill="none" stroke="#1E1C1C" stroke-width="1.75" stroke-linecap="round"/>
+            <path d="m113 118 13 26 28 4-21 19 5 28-25-14-25 14 5-28-21-19 28-4Z" fill="#EDE6F5" stroke="#1E1C1C" stroke-width="1.75" stroke-linejoin="round"/>
+            <path d="m487 119 9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3Z" fill="#FCE8F0" stroke="#1E1C1C" stroke-width="1.75" stroke-linejoin="round"/>
+            <circle cx="470" cy="287" r="12" fill="#E6EAF7" stroke="#1E1C1C" stroke-width="1.75"/>
+            <circle cx="147" cy="263" r="9" fill="#EDE6F5" stroke="#1E1C1C" stroke-width="1.75"/>
               </svg>
-              <span class="scene-caption" aria-hidden="true">One small act. A ripple of good.</span>
-            </article>
-            <article
-              class="art-scene scene-hands"
-              id="hero-scene-1"
-              data-scene="1"
-              aria-hidden="true"
-              aria-label="Slide 2 of 4"
-            >
-              <span class="scene-kicker" aria-hidden="true">02 · Share what you can</span>
-              <span class="art-sticker sticker-two" aria-hidden="true">GIVE A<br>HELPING HAND</span>
-              <svg class="scene-art" viewBox="0 0 620 410" role="img" aria-label="Two hands passing a heart-shaped gift">
-                <path d="M102 265c32-38 76-51 119-35l77 29 31-19c24-14 52-8 63 12 8 15 2 34-13 45l-84 61c-23 17-53 21-80 11l-93-34Z" fill="#FCE8F0" stroke="#1E1C1C" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="m518 265-62-40c-31-20-73-18-102 5l-64 50 47 43 75-28 45 34Z" fill="#E6EAF7" stroke="#1E1C1C" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M310 121c-32-37-91-13-81 34 6 28 81 80 81 80s75-52 81-80c10-47-49-71-81-34Z" fill="#DD0560" stroke="#1E1C1C" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M310 146c-12-13-32-8-35 8" fill="none" stroke="#fffdf7" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="m115 116 13 25 28 4-21 19 5 28-25-14-25 14 5-28-21-19 28-4Z" fill="#EDE6F5" stroke="#1E1C1C" stroke-width="1.75"/>
-                <circle cx="484" cy="132" r="14" fill="#E6EAF7" stroke="#1E1C1C" stroke-width="1.75"/>
-                <path d="M120 337q190 60 380 0" fill="none" stroke="#1E1C1C" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-              <span class="scene-caption" aria-hidden="true">You don't need a lot to make a difference.</span>
-            </article>
-            <article
-              class="art-scene scene-community"
-              id="hero-scene-2"
-              data-scene="2"
-              aria-hidden="true"
-              aria-label="Slide 3 of 4"
-            >
-              <span class="scene-kicker" aria-hidden="true">03 · Better together</span>
-              <span class="art-sticker sticker-three" aria-hidden="true">COMMUNITY<br>OVER EVERYTHING</span>
-              <svg class="scene-art" viewBox="0 0 620 410" role="img" aria-label="Three cheerful neighbours standing together around a growing plant">
-                <path d="M90 340h440" stroke="#1E1C1C" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M170 341v-84q0-43 43-43t43 43v84Z" fill="#FCE8F0" stroke="#1E1C1C" stroke-width="2"/>
-                <circle cx="213" cy="177" r="40" fill="#F06A9A" stroke="#1E1C1C" stroke-width="2"/>
-                <path d="M174 171q3-44 43-44 33 0 39 36-28-12-82 8Z" fill="#1E1C1C"/>
-                <path d="M195 183h1m34 0h1" stroke="#1E1C1C" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M202 201q11 10 22 0" fill="none" stroke="#1E1C1C" stroke-width="1.75" stroke-linecap="round"/>
-                <path d="M353 341v-96q0-43 43-43t43 43v96Z" fill="#E6EAF7" stroke="#1E1C1C" stroke-width="2"/>
-                <circle cx="396" cy="164" r="40" fill="#DD0560" stroke="#1E1C1C" stroke-width="2"/>
-                <path d="M357 160q5-42 43-42 33 0 39 35-28-11-82 7Z" fill="#1E1C1C"/>
-                <path d="M378 170h1m34 0h1" stroke="#1E1C1C" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M385 188q11 10 22 0" fill="none" stroke="#1E1C1C" stroke-width="1.75" stroke-linecap="round"/>
-                <path d="M268 341v-64q0-34 34-34t34 34v64Z" fill="#EDE6F5" stroke="#1E1C1C" stroke-width="2"/>
-                <circle cx="302" cy="212" r="32" fill="#F06A9A" stroke="#1E1C1C" stroke-width="2"/>
-                <path d="M272 207q5-35 34-35 25 0 29 28-22-10-63 7Z" fill="#1E1C1C"/>
-                <path d="M289 215h1m24 0h1" stroke="#1E1C1C" stroke-width="2" stroke-linecap="round"/>
-                <path d="M293 231q9 8 18 0" fill="none" stroke="#1E1C1C" stroke-width="1.5" stroke-linecap="round"/>
-                <path d="M302 116v-39m0 25q-43-45-67-9 25 33 67 9Zm0-9q33-48 68-18-22 39-68 18Z" fill="#A8B5E0" stroke="#1E1C1C" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M284 341h36l-8 28h-20Z" fill="#EDE6F5" stroke="#1E1C1C" stroke-width="2"/>
-              </svg>
-              <span class="scene-caption" aria-hidden="true">Small contributions. Stronger communities.</span>
-            </article>
-            <article
-              class="art-scene scene-care"
-              id="hero-scene-3"
-              data-scene="3"
-              aria-hidden="true"
-              aria-label="Slide 4 of 4"
-            >
-              <span class="scene-kicker" aria-hidden="true">04 · Care in action</span>
-              <span class="art-sticker sticker-four" aria-hidden="true">KINDNESS<br>IN MOTION</span>
-              <svg class="scene-art" viewBox="0 0 620 410" role="img" aria-label="A cheerful parcel of essentials with a heart and sparkles">
-                <path d="M180 183 310 117l130 66v151H180Z" fill="#EDE6F5" stroke="#1E1C1C" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="m180 183 130 70 130-70M310 253v81" fill="none" stroke="#1E1C1C" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M267 139h86v-34h-86Z" fill="#FCE8F0" stroke="#1E1C1C" stroke-width="2"/>
-                <path d="M310 139v-34" stroke="#1E1C1C" stroke-width="2"/>
-                <path d="M310 193c-20-25-59-9-53 23 4 19 53 54 53 54s49-35 53-54c6-32-33-48-53-23Z" fill="#DD0560" stroke="#1E1C1C" stroke-width="2"/>
-                <path d="m111 132 13 26 28 4-21 19 5 28-25-14-25 14 5-28-21-19 28-4Z" fill="#EDE6F5" stroke="#1E1C1C" stroke-width="1.75"/>
-                <path d="m486 111 10 20 22 3-16 16 4 22-20-11-20 11 4-22-16-16 22-3Z" fill="#E6EAF7" stroke="#1E1C1C" stroke-width="1.75"/>
-                <circle cx="480" cy="292" r="13" fill="#FCE8F0" stroke="#1E1C1C" stroke-width="1.75"/>
-                <circle cx="139" cy="293" r="10" fill="#E6EAF7" stroke="#1E1C1C" stroke-width="1.75"/>
-                <path d="M130 352h360" stroke="#1E1C1C" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-              <span class="scene-caption" aria-hidden="true">Real people. Practical help. Shared hope.</span>
-            </article>
-          </div>
-          <div class="scene-controls">
-            <div class="scene-dots" role="group" aria-label="Choose an illustration">
-              <button
-                class="scene-dot active"
-                type="button"
-                aria-label="Show water illustration"
-                aria-pressed="true"
-                aria-controls="hero-scene-0"
-                data-go="0"
-              ></button>
-              <button
-                class="scene-dot"
-                type="button"
-                aria-label="Show helping hands illustration"
-                aria-pressed="false"
-                aria-controls="hero-scene-1"
-                data-go="1"
-              ></button>
-              <button
-                class="scene-dot"
-                type="button"
-                aria-label="Show community illustration"
-                aria-pressed="false"
-                aria-controls="hero-scene-2"
-                data-go="2"
-              ></button>
-              <button
-                class="scene-dot"
-                type="button"
-                aria-label="Show care illustration"
-                aria-pressed="false"
-                aria-controls="hero-scene-3"
-                data-go="3"
-              ></button>
-            </div>
-            <button
-              class="scene-pause"
-              id="scenePause"
-              type="button"
-              aria-pressed="false"
-              aria-label="Pause automatic slideshow"
-            >
-              Pause
-            </button>
-            <span class="scene-count" id="sceneCount" aria-hidden="true">01 / 04</span>
-          </div>
-        </div>
-        </div>
-      </section>
-
-      <section class="section section--sand" aria-labelledby="beliefTitle">
-        <h2 class="section-title" id="beliefTitle">A little goes a long way.</h2>
-        <div class="prose">
-          <p>We believe everyone has something to give. And every little bit matters.</p>
-          <p>It could be a rupee, an hour, an idea or simply a helping hand. What matters is coming together.</p>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="ideaTitle">
-        <h2 class="section-title" id="ideaTitle">Small contributions. Shared impact.</h2>
-        <div class="editorial-grid editorial-grid--3">
-          <article class="editorial-card">
-            <span class="editorial-card__kicker">Give a little</span>
-            <p>Even ₹1 a day is a beginning. Contribute what you comfortably can.</p>
-          </article>
-          <article class="editorial-card">
-            <span class="editorial-card__kicker">Show up</span>
-            <p>Your time and willingness to help can make a difference too.</p>
-          </article>
-          <article class="editorial-card">
-            <span class="editorial-card__kicker">Make it happen</span>
-            <p>Bring people together and help meaningful community initiatives take shape.</p>
-          </article>
-        </div>
+        </figure>
       </section>
 
       <section class="section" aria-labelledby="fundsTitle">
-        <h2 class="section-title" id="fundsTitle">Every rupee has a story.</h2>
-        <p class="lead">
-          We keep contributions and expenses open to everyone. Explore the records and see how funds are accounted for.
+        <h2 class="section-title" id="fundsTitle">Totals</h2>
+        <p class="visually-hidden" id="totalsGlossary">
+          Total received, total spent, and available balance from the public ledger.
         </p>
-        <div class="stat-grid stat-grid--home">
+        <div
+          class="stat-grid stat-grid--home"
+          aria-labelledby="fundsTitle"
+          aria-describedby="totalsGlossary fundsMeta"
+          aria-busy="true"
+        >
           <article class="stat-card stat-card--focus">
             <span class="stat-card__label">Available balance</span>
-            <p class="stat-card__value" id="balance" aria-live="polite">…</p>
-          </article>
+            <p class="stat-card__value" id="balance">…</p>
+            </article>
           <article class="stat-card">
             <span class="stat-card__label">Total received</span>
-            <p class="stat-card__value" id="homeReceived" aria-live="polite">…</p>
-          </article>
+            <p class="stat-card__value" id="homeReceived">…</p>
+            </article>
           <article class="stat-card">
             <span class="stat-card__label">Total spent</span>
-            <p class="stat-card__value" id="homeSpent" aria-live="polite">…</p>
-          </article>
-        </div>
-        <p class="stat-meta" id="fundsMeta">Loading fund totals…</p>
-        <div class="btn-group">
-          <a class="btn btn--primary" href="./transparency.html">Explore transparency</a>
-        </div>
-      </section>
-
-      <section class="section ways-section" aria-labelledby="waysTitle">
-        <h2 class="section-title" id="waysTitle">There's a place for everyone.</h2>
-        <div class="ways-grid editorial-grid editorial-grid--3">
-          <article class="way-card editorial-card">
-            <h3>Volunteer</h3>
-            <p>Give your time, skills and energy to a community initiative.</p>
-            <a class="text-link" href="./contribute.html">Volunteer with us</a>
-          </article>
-          <article class="way-card editorial-card">
-            <h3>Contribute</h3>
-            <p>Support initiatives through small, voluntary financial contributions.</p>
-            <a class="text-link" href="./contribute.html#give-financial">Contribution details</a>
-          </article>
-          <article class="way-card editorial-card">
-            <h3>Spread the word</h3>
-            <p>Help connect people, share opportunities and grow the community.</p>
-            <a class="text-link" href="mailto:justadrop2020@gmail.com">Get in touch</a>
-          </article>
-        </div>
-      </section>
-
-      <section class="section section--sage section--center" aria-labelledby="closingTitle">
-        <h2 class="section-title" id="closingTitle">Let's make a little more good happen.</h2>
-        <p class="lead">You don't need to do something extraordinary. Start with something small.</p>
-        <div class="btn-group btn-group--center">
-          <a class="btn btn--primary" href="https://bit.ly/3oUz4lp" target="_blank" rel="noopener"
-            >Become part of the community</a
-          >
-        </div>
+            <p class="stat-card__value" id="homeSpent">…</p>
+            </article>
+          </div>
+        <p class="stat-meta" id="fundsMeta" role="status" aria-live="polite">Loading totals…</p>
+        <a class="text-link" href="./transparency.html">See every entry →</a>
       </section>
     </main>
     <footer class="wrap site-footer">
       <div class="site-footer__grid">
         <div>
           <a class="site-footer__brand" href="./">just a drop.</a>
-          <p class="site-footer__tagline">Small acts. Shared kindness. A little more good in the world.</p>
+          <p class="site-footer__tagline">Volunteer-run community. Public ledger.</p>
         </div>
         <div>
           <h3>Explore</h3>
           <ul>
             <li><a href="./">Home</a></li>
-            <li><a href="./story.html">Our story</a></li>
+            <li><a href="./story.html">Our Story</a></li>
             <li><a href="./transparency.html">Transparency</a></li>
             <li><a href="./contribute.html">Volunteer</a></li>
           </ul>
         </div>
-        <div>
+          <div>
           <h3>Get in touch</h3>
           <ul>
             <li>
@@ -366,260 +177,11 @@
             </li>
           </ul>
         </div>
-      </div>
-      <p class="site-footer__closing">Made possible by people who care. © Just A Drop. A community initiative.</p>
+        </div>
+      <p class="site-footer__closing">© Just A Drop.</p>
     </footer>
-    <script src="./assets/payu-transparency.js"></script>
-    <script src="./assets/site-nav.js"></script>
-    <script>
-      async function load() {
-        const balanceEl = document.querySelector('#balance');
-        const receivedEl = document.querySelector('#homeReceived');
-        const spentEl = document.querySelector('#homeSpent');
-        const metaEl = document.querySelector('#fundsMeta');
-        const money = (value) =>
-          new Intl.NumberFormat('en-IN', {
-            style: 'currency',
-            currency: 'INR',
-            maximumFractionDigits: 0,
-          }).format(Number(value) || 0);
-        const setError = (message) => {
-          [balanceEl, receivedEl, spentEl].forEach((el) => {
-            if (el) el.textContent = 'Unavailable';
-          });
-          if (metaEl) {
-            metaEl.textContent = message;
-            metaEl.classList.add('is-error');
-          }
-        };
-
-        let ledgerEntries = [];
-        let ledgerOk = false;
-        try {
-          const response = await fetch('./data/ledger.json', { cache: 'no-store' });
-          if (!response.ok) throw new Error('ledger');
-          const data = await response.json();
-          ledgerEntries = (Array.isArray(data.entries) ? data.entries : []).filter(
-            (entry) =>
-              ['income', 'expense'].includes(entry.type) &&
-              entry.status === 'verified' &&
-              Number.isFinite(Number(entry.amount)) &&
-              Number(entry.amount) >= 0 &&
-              /^\d{4}-\d{2}-\d{2}$/.test(entry.date || ''),
-          );
-          ledgerOk = true;
-        } catch (error) {}
-
-        const PayU = window.justadropPayU;
-        let payuEntries = [];
-        let payuOk = false;
-        try {
-          const today = PayU.todayIST();
-          if (today >= PayU.PAYU_START_DATE) {
-            const data = await PayU.fetchPublicTransactions(PayU.PAYU_START_DATE, today);
-            payuOk = true;
-            const ledgerRefs = new Set(
-              ledgerEntries.map((entry) => PayU.referenceSuffix(entry.reference)).filter(Boolean),
-            );
-            payuEntries = (data.transactions || [])
-              .filter((transaction) => {
-                const suffix = PayU.referenceSuffix(transaction.reference);
-                return !suffix || !ledgerRefs.has(suffix);
-              })
-              .map((transaction) => ({
-                type: 'income',
-                amount: Number(transaction.amount),
-              }))
-              .filter((entry) => Number.isFinite(entry.amount) && entry.amount > 0);
-          } else {
-            payuOk = true;
-          }
-        } catch (error) {}
-
-        if (!ledgerOk && !payuOk) {
-          setError('Fund totals could not be loaded. Try again or visit the transparency ledger.');
-          return;
-        }
-
-        const entries = [...ledgerEntries, ...payuEntries];
-        const received = entries
-          .filter((entry) => entry.type === 'income')
-          .reduce((sum, entry) => sum + Number(entry.amount || 0), 0);
-        const spent = entries
-          .filter((entry) => entry.type === 'expense')
-          .reduce((sum, entry) => sum + Number(entry.amount || 0), 0);
-
-        if (receivedEl) receivedEl.textContent = money(received);
-        if (spentEl) spentEl.textContent = money(spent);
-        balanceEl.removeAttribute('title');
-        balanceEl.textContent = money(received - spent);
-
-        if (metaEl) {
-          metaEl.classList.remove('is-error');
-          const updated = new Intl.DateTimeFormat('en-IN', {
-            dateStyle: 'medium',
-            timeStyle: 'short',
-            timeZone: 'Asia/Kolkata',
-          }).format(new Date());
-          const parts = [];
-          if (!ledgerOk) parts.push('Published ledger incomplete');
-          if (!payuOk) parts.push('live payment feed unavailable');
-          metaEl.textContent =
-            'Updated ' + updated + ' IST' + (parts.length ? ' · ' + parts.join('; ') : '');
-        }
-      }
-      load();
-    
-      const sceneRoot = document.querySelector('.story-visual');
-      const sceneCards = Array.from(document.querySelectorAll('.art-scene'));
-      const sceneDots = Array.from(document.querySelectorAll('.scene-dot'));
-      const sceneCount = document.querySelector('#sceneCount');
-      const sceneLive = document.querySelector('#sceneLive');
-      const scenePause = document.querySelector('#scenePause');
-      const SCENE_INTERVAL_MS = 5000;
-      const sceneTotal = sceneCards.length;
-      const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const prefersReducedMotion = () => motionQuery.matches;
-      let activeScene = 0;
-      let sceneTimer = null;
-      let hoverHold = false;
-      let interactionHold = false;
-      let autoplayAllowed = !prefersReducedMotion();
-
-      function slideCaption(scene) {
-        return scene?.querySelector('.scene-caption')?.textContent?.trim() || '';
-      }
-
-      function announceScene() {
-        if (!sceneLive) return;
-        const caption = slideCaption(sceneCards[activeScene]);
-        sceneLive.textContent =
-          'Slide ' +
-          (activeScene + 1) +
-          ' of ' +
-          sceneTotal +
-          (caption ? '. ' + caption : '');
-      }
-
-      function updatePauseControl() {
-        if (!scenePause) return;
-        scenePause.hidden = prefersReducedMotion();
-        scenePause.setAttribute('aria-pressed', String(!autoplayAllowed));
-        scenePause.textContent = autoplayAllowed ? 'Pause' : 'Play';
-        scenePause.setAttribute(
-          'aria-label',
-          autoplayAllowed ? 'Pause automatic slideshow' : 'Play automatic slideshow',
-        );
-      }
-
-      function showScene(index) {
-        activeScene = (index + sceneCards.length) % sceneCards.length;
-        sceneCards.forEach((scene, i) => {
-          const active = i === activeScene;
-          scene.classList.toggle('is-active', active);
-          scene.setAttribute('aria-hidden', String(!active));
-          scene.setAttribute('aria-label', 'Slide ' + (i + 1) + ' of ' + sceneTotal);
-          scene.querySelector('.scene-art')?.setAttribute('aria-hidden', 'true');
-        });
-        sceneDots.forEach((dot, i) => {
-          const active = i === activeScene;
-          dot.classList.toggle('active', active);
-          dot.setAttribute('aria-pressed', String(active));
-        });
-        sceneCount.textContent =
-          String(activeScene + 1).padStart(2, '0') + ' / ' + String(sceneTotal).padStart(2, '0');
-        announceScene();
-      }
-
-      function stopSceneAutoplay() {
-        if (sceneTimer !== null) {
-          clearInterval(sceneTimer);
-          sceneTimer = null;
-        }
-      }
-
-      function canAutoplay() {
-        return (
-          autoplayAllowed &&
-          !hoverHold &&
-          !interactionHold &&
-          !document.hidden &&
-          sceneTotal > 1 &&
-          !prefersReducedMotion()
-        );
-      }
-
-      function startSceneAutoplay() {
-        stopSceneAutoplay();
-        if (!canAutoplay()) return;
-        sceneTimer = window.setInterval(() => {
-          showScene(activeScene + 1);
-        }, SCENE_INTERVAL_MS);
-      }
-
-      function holdSceneAutoplayForInteraction() {
-        interactionHold = true;
-        stopSceneAutoplay();
-        window.setTimeout(() => {
-          interactionHold = false;
-          startSceneAutoplay();
-        }, SCENE_INTERVAL_MS * 2);
-      }
-
-      sceneDots.forEach((dot) =>
-        dot.addEventListener('click', () => {
-          showScene(Number(dot.dataset.go));
-          holdSceneAutoplayForInteraction();
-        }),
-      );
-
-      scenePause?.addEventListener('click', () => {
-        autoplayAllowed = !autoplayAllowed;
-        updatePauseControl();
-        if (autoplayAllowed) startSceneAutoplay();
-        else stopSceneAutoplay();
-      });
-
-      if (sceneRoot) {
-        sceneRoot.addEventListener('mouseenter', () => {
-          hoverHold = true;
-          stopSceneAutoplay();
-        });
-        sceneRoot.addEventListener('mouseleave', () => {
-          hoverHold = false;
-          startSceneAutoplay();
-        });
-        sceneRoot.addEventListener('focusin', () => {
-          hoverHold = true;
-          stopSceneAutoplay();
-        });
-        sceneRoot.addEventListener('focusout', (event) => {
-          if (!sceneRoot.contains(event.relatedTarget)) {
-            hoverHold = false;
-            startSceneAutoplay();
-          }
-        });
-      }
-
-      motionQuery.addEventListener('change', (event) => {
-        if (event.matches) {
-          autoplayAllowed = false;
-          stopSceneAutoplay();
-        } else if (autoplayAllowed) {
-          startSceneAutoplay();
-        }
-        updatePauseControl();
-      });
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) stopSceneAutoplay();
-        else startSceneAutoplay();
-      });
-
-      updatePauseControl();
-      showScene(0);
-      startSceneAutoplay();
-
-      </script>
+    <script src="./assets/payu-transparency.js" defer></script>
+    <script src="./assets/home-funds.js" defer></script>
+    <script src="./assets/site-nav.js" defer></script>
   </body>
 </html>

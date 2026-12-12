@@ -16,17 +16,18 @@
     <link rel="stylesheet" href="./assets/site.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="top">
       <div class="wrap top__inner">
         <a class="brand" href="./" aria-label="Just A Drop home">
-          <img src="./assets/justadrop-logo.png" alt="Just A Drop" />
+          <img src="./assets/justadrop-logo.png" alt="Just A Drop" width="51" height="40" decoding="async" />
         </a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
-        <nav class="nav" id="siteNav">
+        <nav class="nav" id="siteNav" aria-label="Primary">
           <a href="./">Home</a>
-          <a href="./story.html">Our story</a>
+          <a href="./story.html">Our Story</a>
           <a href="./transparency.html">Transparency</a>
           <a href="./contribute.html">Volunteer</a>
           <a href="./contribute.html#give-financial" class="nav-cta">Contribute</a>
@@ -34,22 +35,17 @@
       </div>
     </header>
 
-    <main class="wrap">
-      <section class="section page-hero section--tight">
-        <h1 class="section-title">Good things are happening around us.</h1>
-        <p class="lead">Explore community activities, local initiatives and the people making them happen.</p>
-      </section>
+    <main class="wrap" id="main-content">
+      <header class="page-head section section--tight">
+        <h1>Updates</h1>
+        <p class="lead">Blog-style posts later. Use WhatsApp or Instagram for now.</p>
+      </header>
 
       <section class="section">
-        <article class="editorial-card" style="max-width: 28rem">
-          <h2 style="margin: 0 0 8px; font-family: var(--font-serif); font-size: 1.25rem; font-weight: 400">
-            Something good is taking shape.
-          </h2>
-          <p style="margin: 0; color: var(--muted)">
-            We're working on bringing more community stories here. Join the community to hear about upcoming activities.
-          </p>
+        <article class="editorial-card card--narrow">
+          <p>Nothing here yet.</p>
           <div class="btn-group">
-            <a class="btn btn--primary" href="https://bit.ly/3oUz4lp" target="_blank" rel="noopener">Join the community</a>
+            <a class="btn btn--primary" href="https://bit.ly/3oUz4lp" target="_blank" rel="noopener">WhatsApp group</a>
           </div>
         </article>
       </section>
@@ -59,13 +55,13 @@
       <div class="site-footer__grid">
         <div>
           <a class="site-footer__brand" href="./">just a drop.</a>
-          <p class="site-footer__tagline">Small acts. Shared kindness. A little more good in the world.</p>
+          <p class="site-footer__tagline">Volunteer-run community. Public ledger.</p>
         </div>
         <div>
           <h3>Explore</h3>
           <ul>
             <li><a href="./">Home</a></li>
-            <li><a href="./story.html">Our story</a></li>
+            <li><a href="./story.html">Our Story</a></li>
             <li><a href="./transparency.html">Transparency</a></li>
             <li><a href="./contribute.html">Volunteer</a></li>
           </ul>
@@ -103,8 +99,8 @@
           </ul>
         </div>
       </div>
-      <p class="site-footer__closing">Made possible by people who care. © Just A Drop. A community initiative.</p>
+      <p class="site-footer__closing">© Just A Drop.</p>
     </footer>
-    <script src="./assets/site-nav.js"></script>
+    <script src="./assets/site-nav.js" defer></script>
   </body>
 </html>

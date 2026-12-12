@@ -19,7 +19,7 @@
     <meta property="og:title" content="Transparency | justadrop" />
     <meta
       property="og:description"
-      content="Every drop counts. See verified contributions and expenses in the public community ledger."
+      content="Verified total received, total spent, and available balance. Filter the public ledger."
     />
     <meta property="og:url" content="https://zhravan.github.io/juztadrop/transparency.html" />
     <meta property="og:image" content="https://zhravan.github.io/juztadrop/assets/justadrop-logo.png" />
@@ -30,7 +30,7 @@
     <meta name="twitter:title" content="Transparency | justadrop" />
     <meta
       name="twitter:description"
-      content="Every drop counts. See verified contributions and expenses in the public community ledger."
+      content="Verified total received, total spent, and available balance. Filter the public ledger."
     />
     <meta name="twitter:image" content="https://zhravan.github.io/juztadrop/assets/justadrop-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,92 +40,74 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./assets/site.css" />
+    <link rel="stylesheet" href="./assets/forms.css" />
     <link rel="stylesheet" href="./assets/transparency.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="top">
       <div class="wrap top__inner">
         <a class="brand" href="./" aria-label="Just A Drop home">
-          <img src="./assets/justadrop-logo.png" alt="Just A Drop" />
+          <img src="./assets/justadrop-logo.png" alt="Just A Drop" width="51" height="40" decoding="async" />
         </a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-        <nav class="nav" id="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+        <nav class="nav" id="siteNav" aria-label="Primary">
           <a href="./">Home</a>
-          <a href="./story.html">Our story</a>
+          <a href="./story.html">Our Story</a>
           <a href="./transparency.html" class="active" aria-current="page">Transparency</a>
           <a href="./contribute.html">Volunteer</a>
           <a href="./contribute.html#give-financial" class="nav-cta">Contribute</a>
-        </nav>
+      </nav>
       </div>
     </header>
 
-    <main class="wrap transparency">
+    <main class="wrap transparency" id="main-content">
       <section class="t-hero" aria-labelledby="heroTitle">
         <div class="t-hero__copy">
-          <p class="t-eyebrow">Openness is our foundation</p>
-          <h1 id="heroTitle">Every contribution matters.<br />Every rupee accounted for.</h1>
-          <p class="t-lead">
-            Explore our community's financial activity, understand how contributions are used and follow shared resources.
-          </p>
-        </div>
-        <aside class="t-hero__stamp" aria-label="Trust statement">
-          <p>Open records. Real accountability.</p>
-        </aside>
-      </section>
-
-      <section class="t-flow" aria-label="The journey of a contribution">
-        <div class="t-flow__step">
-          <span class="t-flow__label">01</span>
-          <span class="t-flow__title">Contributions are received</span>
-        </div>
-        <div class="t-flow__step">
-          <span class="t-flow__label">02</span>
-          <span class="t-flow__title">Transactions are reconciled</span>
-        </div>
-        <div class="t-flow__step">
-          <span class="t-flow__label">03</span>
-          <span class="t-flow__title">Verified expenses are recorded</span>
+          <h1 id="heroTitle">Transparency</h1>
+          <p class="t-lead">Verified contributions and expenses. Filter or search below.</p>
         </div>
       </section>
 
-      <h2 class="section-title" style="margin-top: 2rem">The community fund, at a glance.</h2>
-      <p class="stat-meta" id="fundsUpdated" style="margin: 0.5rem 0 1rem">Loading totals…</p>
+      <h2 class="section-title t-totals-heading" id="totalsHeading">Totals</h2>
+      <p class="form-hint" id="totalsGlossary">
+        <strong>Received</strong> in · <strong>Spent</strong> out · <strong>Balance</strong> = received minus spent.
+      </p>
+      <p class="stat-meta" id="fundsUpdated" role="status" aria-live="polite">
+        Loading totals…
+      </p>
 
-      <section class="t-summary" aria-label="Financial overview">
+      <section class="t-summary" aria-labelledby="totalsHeading" aria-describedby="totalsGlossary">
         <article class="t-metric t-metric--balance is-loading" id="metricBalance">
           <span class="t-metric__label"><span class="t-metric__dot" aria-hidden="true"></span> Available balance</span>
           <p class="t-metric__value" id="balance" aria-live="polite">…</p>
-          <p class="t-metric__hint">Received minus verified expenses</p>
         </article>
         <article class="t-metric t-metric--received is-loading" id="metricReceived">
           <span class="t-metric__label"><span class="t-metric__dot" aria-hidden="true"></span> Total received</span>
           <p class="t-metric__value" id="received" aria-live="polite">…</p>
-          <p class="t-metric__hint">Eligible contributions</p>
         </article>
         <article class="t-metric t-metric--spent is-loading" id="metricSpent">
           <span class="t-metric__label"><span class="t-metric__dot" aria-hidden="true"></span> Total spent</span>
           <p class="t-metric__value" id="spent" aria-live="polite">…</p>
-          <p class="t-metric__hint">Verified expenses</p>
         </article>
       </section>
 
       <section class="t-ledger" aria-labelledby="ledgerTitle">
         <header class="t-ledger__head">
-          <div>
-            <h2 id="ledgerTitle">An open record of community activity.</h2>
-            <p>Browse contributions and expenses, and explore individual records.</p>
-          </div>
+            <div>
+            <h2 id="ledgerTitle">Ledger</h2>
+            </div>
         </header>
 
-        <div class="t-filters">
+        <form class="t-filters" id="ledgerFilterForm" novalidate aria-label="Filter ledger">
           <div class="t-filters__row t-filters__row--primary">
             <div class="t-tabs" role="group" aria-label="Filter by activity type">
               <button class="t-tab active" type="button" data-type="all">All activity</button>
               <button class="t-tab" type="button" data-type="income">Received</button>
               <button class="t-tab" type="button" data-type="expense">Spent</button>
-            </div>
+          </div>
             <div class="t-presets" role="group" aria-label="Quick date range">
               <span class="t-kicker">Period</span>
               <div class="preset-options">
@@ -135,27 +117,37 @@
                 <button type="button" class="t-preset date-preset" data-days="all">All time</button>
               </div>
             </div>
-          </div>
+                </div>
 
           <div class="t-filters__row t-filters__row--secondary">
             <label class="t-field t-field--search" for="search">
               <span class="t-kicker">Search</span>
-              <input id="search" type="search" placeholder="Activity, reference, name…" aria-label="Search ledger" />
-            </label>
+              <input
+                id="search"
+                class="form-input"
+                type="search"
+                name="q"
+                placeholder="Example: Secret Santa or REF123"
+                autocomplete="off"
+                enterkeyhint="search"
+              />
+                </label>
             <div class="t-field t-field--contributor">
               <span class="t-kicker" id="contributorLabel">Contributor</span>
+              <span class="visually-hidden" id="contributorHint">Contributor filter</span>
               <div class="t-contributor" id="contributorSelect">
                 <button
                   class="t-contributor-trigger"
                   id="contributorTrigger"
                   type="button"
                   aria-labelledby="contributorLabel contributorValue"
+                  aria-describedby="contributorHint"
                   aria-haspopup="listbox"
                   aria-expanded="false"
                 >
-                  <span id="contributorValue">All contributors</span>
+                      <span id="contributorValue">All contributors</span>
                   <span class="t-chevron" aria-hidden="true">⌄</span>
-                </button>
+                    </button>
                 <div class="t-contributor-menu" id="contributorMenu" role="listbox" aria-labelledby="contributorLabel" hidden>
                   <button
                     class="t-contributor-option contributor-option is-selected"
@@ -165,32 +157,48 @@
                     data-value="all"
                   >
                     <span>All contributors</span>
-                  </button>
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
           </div>
           <div class="t-filters__row t-filters__row--dates">
             <details class="t-filter-custom" id="customDates">
               <summary>Custom date range</summary>
               <div class="t-filter-custom__grid">
                 <label class="t-field" for="fromDate">
-                  <span class="t-kicker">From</span>
-                  <input id="fromDate" type="date" aria-label="From date" />
+                  <span class="t-kicker">From <span class="form-required" aria-hidden="true">*</span></span>
+                  <input
+                    id="fromDate"
+                    class="form-input"
+                    type="date"
+                    name="from"
+                    required
+                    aria-describedby="dateRangeHint dateRangeError"
+                  />
                 </label>
                 <label class="t-field" for="toDate">
-                  <span class="t-kicker">To</span>
-                  <input id="toDate" type="date" aria-label="To date" />
+                  <span class="t-kicker">To <span class="form-required" aria-hidden="true">*</span></span>
+                  <input
+                    id="toDate"
+                    class="form-input"
+                    type="date"
+                    name="to"
+                    required
+                    aria-describedby="dateRangeHint dateRangeError"
+                  />
                 </label>
                 <button class="t-btn t-btn--primary" id="applyFilters" type="button">Apply dates</button>
               </div>
+              <p class="visually-hidden" id="dateRangeHint">Custom date range</p>
+              <p class="form-error" id="dateRangeError" role="alert" hidden></p>
             </details>
-            <button class="t-btn t-btn--ghost t-btn--reset" id="allDates" type="button">Reset filters</button>
-          </div>
-        </div>
+            <button class="t-btn t-btn--ghost t-btn--reset" id="allDates" type="reset">Reset filters</button>
+            </div>
+        </form>
 
         <p class="t-ledger-status" id="ledgerStatus" role="status" aria-live="polite">Loading verified activity…</p>
-        <div class="payu-status" id="payuStatus" role="status" aria-live="polite" hidden></div>
+          <div class="payu-status" id="payuStatus" role="status" aria-live="polite" hidden></div>
         <div id="ledger" class="t-ledger-body">
           <div class="t-skeleton-block" aria-hidden="true">
             <div class="t-skeleton-row"></div>
@@ -198,55 +206,14 @@
             <div class="t-skeleton-row"></div>
           </div>
         </div>
-      </section>
+        </section>
 
-      <section class="t-trust" aria-labelledby="trustTitle">
-        <h2 id="trustTitle">Our accountability principles</h2>
-        <details>
-          <summary>How contributions are recorded</summary>
-          <div class="t-trust__body">
-            <p>Contributions are reconciled against available payment records before publication.</p>
-          </div>
-        </details>
-        <details>
-          <summary>How expenses are recorded</summary>
-          <div class="t-trust__body">
-            <p>
-              Expenses are published after verification, with relevant descriptions and supporting receipts wherever
-              available.
-            </p>
-          </div>
-        </details>
-        <details>
-          <summary>Refunds &amp; adjustments</summary>
-          <div class="t-trust__body">
-            <p>Successful refunds and applicable adjustments are reflected in the published financial records.</p>
-          </div>
-        </details>
-        <details>
-          <summary>Historical records</summary>
-          <div class="t-trust__body">
-            <p>
-              Integrated online reporting began in December 2026. Earlier manually maintained records may not be
-              available in the online ledger.
-            </p>
-          </div>
-        </details>
-      </section>
-
-      <section class="section section--tight" aria-labelledby="privacyTitle" style="border-bottom: 0; padding-top: 2rem">
-        <h2 class="section-title" id="privacyTitle">Open records. Protected identities.</h2>
-        <p class="lead">
-          We believe in transparency without compromising personal privacy. Sensitive contributor details such as phone
-          numbers, email addresses, UPI IDs and bank information are never published.
+      <section class="section section--tight section--no-border" aria-labelledby="notesTitle">
+        <h2 class="section-title" id="notesTitle">Notes</h2>
+        <p class="lead lead--compact">
+          We reconcile before publishing. No phone numbers or full payment IDs on this page. Questions:
+          <a href="mailto:justadrop2020@gmail.com">email</a> with date or reference.
         </p>
-      </section>
-
-      <section class="section section--tight" aria-labelledby="tCloseTitle">
-        <h2 class="section-title" id="tCloseTitle">Trust grows when things are open.</h2>
-        <div class="btn-group">
-          <a class="btn btn--primary" href="./contribute.html">Explore the community</a>
-        </div>
       </section>
     </main>
 
@@ -254,16 +221,15 @@
       <div class="site-footer__grid">
         <div>
           <a class="site-footer__brand" href="./">just a drop.</a>
-          <p class="site-footer__tagline">Small acts. Shared kindness. A little more good in the world.</p>
+          <p class="site-footer__tagline">Volunteer-run community. Public ledger.</p>
         </div>
         <div>
           <h3>Explore</h3>
           <ul>
             <li><a href="./">Home</a></li>
-            <li><a href="./story.html">Our story</a></li>
+            <li><a href="./story.html">Our Story</a></li>
             <li><a href="./transparency.html">Transparency</a></li>
             <li><a href="./contribute.html">Volunteer</a></li>
-            <li><a href="./updates.html">Community updates</a></li>
           </ul>
         </div>
         <div>
@@ -299,11 +265,11 @@
           </ul>
         </div>
       </div>
-      <p class="site-footer__closing">Made possible by people who care. · © Just A Drop. A community initiative.</p>
+      <p class="site-footer__closing">© Just A Drop.</p>
     </footer>
 
-    <script src="./assets/site-nav.js"></script>
     <script src="./assets/payu-transparency.js"></script>
+    <script src="./assets/site-nav.js" defer></script>
     <script>
       const PayU = window.justadropPayU;
       const PAYU_START_DATE = PayU.PAYU_START_DATE;
@@ -496,6 +462,59 @@
 
       const PAGE_SIZE = 8;
       let currentPage = 1;
+      let sortKey = 'date';
+      let sortDir = 'desc';
+      const SORT_COLUMNS = [
+        { key: 'date', label: 'Date', col: 'col-date' },
+        { key: 'activity', label: 'Description', col: 'col-activity' },
+        { key: 'contributor', label: 'Contributor', col: 'col-contributor' },
+        { key: 'type', label: 'Type', col: 'col-type' },
+        { key: 'method', label: 'Method', col: 'col-method' },
+        { key: 'reference', label: 'Reference', col: 'col-reference' },
+        { key: 'amount', label: 'Amount', col: 'col-amt', numeric: true },
+      ];
+
+      function sortValue(entry, key) {
+        switch (key) {
+          case 'amount':
+            return (entry.type === 'expense' ? -1 : 1) * Number(entry.amount || 0);
+          case 'activity':
+            return String(resolveActivityName(entry) || entry.description || '').toLocaleLowerCase();
+          case 'contributor':
+            return String(entry.contributor || '').toLocaleLowerCase();
+          case 'method':
+            return String(entry.paymentMode || '').toLocaleLowerCase();
+          case 'reference':
+            return String(entry.reference || '').toLocaleLowerCase();
+          case 'type':
+            return entry.type || '';
+          default:
+            return entry.date || '';
+        }
+      }
+
+      function compareEntries(a, b) {
+        const av = sortValue(a, sortKey);
+        const bv = sortValue(b, sortKey);
+        const result = typeof av === 'number' ? av - bv : String(av).localeCompare(String(bv));
+        const ordered = sortDir === 'asc' ? result : -result;
+        return ordered || (b.date || '').localeCompare(a.date || '');
+      }
+
+      function tableHeadHtml() {
+        return SORT_COLUMNS.map((column) => {
+          const active = column.key === sortKey;
+          const ariaSort = active ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none';
+          const arrow = active ? (sortDir === 'asc' ? '↑' : '↓') : '↕';
+          return (
+            '<th scope="col" aria-sort="' + ariaSort + '"' +
+            (column.numeric ? ' class="t-th-amt"' : '') +
+            '><button type="button" class="t-sort' + (active ? ' is-active' : '') +
+            '" data-sort="' + column.key + '">' + column.label +
+            '<span class="t-sort__icon" aria-hidden="true">' + arrow + '</span></button></th>'
+          );
+        }).join('');
+      }
 
       function buildTransactionMarkup(entry) {
         const isExpense = entry.type === 'expense';
@@ -622,7 +641,7 @@
                   .includes(query),
               ),
           )
-          .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+          .sort(compareEntries);
 
         const statusEl = document.querySelector('#ledgerStatus');
         const typeLabel =
@@ -690,16 +709,31 @@
             : '';
 
         const tableHtml =
-          '<div class="t-table-wrap"><table class="t-desktop-table"><colgroup><col class="col-date" /><col class="col-activity" /><col class="col-contributor" /><col class="col-type" /><col class="col-method" /><col class="col-reference" /><col class="col-amt" /></colgroup><thead><tr><th>Date</th><th>Description</th><th>Contributor</th><th>Type</th><th>Method</th><th>Reference</th><th class="t-th-amt">Amount</th></tr></thead><tbody>' +
+          '<div class="t-table-wrap"><table class="t-desktop-table"><colgroup><col class="col-date" /><col class="col-activity" /><col class="col-contributor" /><col class="col-type" /><col class="col-method" /><col class="col-reference" /><col class="col-amt" /></colgroup><thead><tr>' +
+          tableHeadHtml() +
+          '</tr></thead><tbody>' +
           tableRows +
           '</tbody></table></div>';
-        const useTableLayout = window.matchMedia('(min-width: 900px)').matches;
+        const useTableLayout = window.matchMedia('(min-width: 960px)').matches;
         root.innerHTML = (useTableLayout ? tableHtml : cardsHtml) + pager;
 
         const previous = root.querySelector('#previousPage');
         const next = root.querySelector('#nextPage');
         if (previous) previous.addEventListener('click', () => { currentPage -= 1; render(); });
         if (next) next.addEventListener('click', () => { currentPage += 1; render(); });
+        root.querySelectorAll('.t-sort').forEach((button) =>
+          button.addEventListener('click', () => {
+            const key = button.dataset.sort;
+            if (sortKey === key) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+            else {
+              sortKey = key;
+              sortDir = key === 'date' || key === 'amount' ? 'desc' : 'asc';
+            }
+            currentPage = 1;
+            render();
+            root.querySelector('.t-sort[data-sort="' + key + '"]')?.focus();
+          }),
+        );
       }
 
       function clearPresetHighlight() {
@@ -714,9 +748,9 @@
           clearPresetHighlight();
           document.querySelector('#customDates')?.setAttribute('open', '');
         } else {
-          document.querySelectorAll('.date-preset').forEach((button) =>
-            button.classList.toggle('active', button.dataset.days === String(preset)),
-          );
+        document.querySelectorAll('.date-preset').forEach((button) =>
+          button.classList.toggle('active', button.dataset.days === String(preset)),
+        );
         }
         render();
       }
@@ -735,7 +769,7 @@
           option.classList.toggle('is-selected', selected);
           option.setAttribute('aria-selected', String(selected));
         });
-        closeContributorMenu();
+        closeContributorMenu(true);
         currentPage = 1;
         render();
       }
@@ -763,10 +797,20 @@
           (options.find((option) => option.value === selectedContributor) || options[0]).label;
       }
 
+      function contributorOptions() {
+        return Array.from(contributorMenu.querySelectorAll('.contributor-option'));
+      }
+
       contributorTrigger.addEventListener('click', () => {
         const opening = contributorMenu.hidden;
         contributorMenu.hidden = !opening;
         contributorTrigger.setAttribute('aria-expanded', String(opening));
+        if (opening) {
+          const current =
+            contributorOptions().find((node) => node.getAttribute('aria-selected') === 'true') ||
+            contributorOptions()[0];
+          current?.focus();
+        }
       });
 
       contributorMenu.addEventListener('click', (event) => {
@@ -775,9 +819,37 @@
       });
 
       contributorSelect.addEventListener('keydown', (event) => {
+        const options = contributorOptions();
         if (event.key === 'Escape' && !contributorMenu.hidden) {
           event.preventDefault();
           closeContributorMenu(true);
+          return;
+        }
+        if (contributorMenu.hidden) {
+          if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            contributorMenu.hidden = false;
+            contributorTrigger.setAttribute('aria-expanded', 'true');
+            options[0]?.focus();
+          }
+          return;
+        }
+        const index = options.indexOf(document.activeElement);
+        if (event.key === 'ArrowDown' && index >= 0) {
+          event.preventDefault();
+          options[Math.min(index + 1, options.length - 1)]?.focus();
+        }
+        if (event.key === 'ArrowUp' && index >= 0) {
+          event.preventDefault();
+          options[Math.max(index - 1, 0)]?.focus();
+        }
+        if (event.key === 'Home' && options.length) {
+          event.preventDefault();
+          options[0].focus();
+        }
+        if (event.key === 'End' && options.length) {
+          event.preventDefault();
+          options[options.length - 1].focus();
         }
       });
 
@@ -808,9 +880,37 @@
         render();
       });
 
+      const dateRangeError = document.querySelector('#dateRangeError');
+      const filterForm = document.querySelector('#ledgerFilterForm');
+
+      function clearDateFieldErrors() {
+        fromInput.removeAttribute('aria-invalid');
+        toInput.removeAttribute('aria-invalid');
+        if (dateRangeError) {
+          dateRangeError.hidden = true;
+          dateRangeError.textContent = '';
+        }
+      }
+
+      function showDateFieldError(message) {
+        if (dateRangeError) {
+          dateRangeError.textContent = message;
+          dateRangeError.hidden = false;
+        }
+        fromInput.setAttribute('aria-invalid', 'true');
+        toInput.setAttribute('aria-invalid', 'true');
+      }
+
       function applyCustomDates() {
-        if (!fromInput.value || !toInput.value || fromInput.value > toInput.value) {
-          setPayUStatus('Choose a valid date range. The start date must be on or before the end date.', 'warning');
+        clearDateFieldErrors();
+        if (!fromInput.value || !toInput.value) {
+          showDateFieldError('Enter both start and end dates.');
+          if (!fromInput.value) fromInput.setAttribute('aria-invalid', 'true');
+          if (!toInput.value) toInput.setAttribute('aria-invalid', 'true');
+          return;
+        }
+        if (fromInput.value > toInput.value) {
+          showDateFieldError('Start date must be on or before the end date.');
           return;
         }
         clearPresetHighlight();
@@ -827,16 +927,26 @@
       });
       toInput.addEventListener('change', applyCustomDates);
 
-      document.querySelector('#allDates').addEventListener('click', () => {
+      document.querySelector('#allDates').addEventListener('click', (event) => {
+        event.preventDefault();
         searchInput.value = '';
         chooseContributor('all', 'All contributors');
         activeType = 'all';
         payuStatus.hidden = true;
+        clearDateFieldErrors();
         document.querySelectorAll('.t-tab').forEach((item) => item.classList.toggle('active', item.dataset.type === 'all'));
         document.querySelector('#customDates')?.removeAttribute('open');
         const today = todayIST();
         setRange(shiftDate(today, -29), today, '30');
       });
+
+      filterForm?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        applyCustomDates();
+      });
+
+      fromInput.addEventListener('input', clearDateFieldErrors);
+      toInput.addEventListener('input', clearDateFieldErrors);
 
       async function load() {
         ledgerLoadState = 'ok';
@@ -935,7 +1045,7 @@
 
       if (!window.__ledgerLayoutBound) {
         window.__ledgerLayoutBound = true;
-        window.matchMedia('(min-width: 900px)').addEventListener('change', () => {
+        window.matchMedia('(min-width: 960px)').addEventListener('change', () => {
           if (entries.length) render();
         });
       }
