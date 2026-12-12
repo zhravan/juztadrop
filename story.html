@@ -3,102 +3,183 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#fff6e8" />
+    <meta name="theme-color" content="#fff8eb" />
     <link rel="icon" type="image/png" href="./assets/justadrop-favicon-32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="./assets/justadrop-favicon.png" sizes="48x48" />
     <link rel="apple-touch-icon" href="./assets/justadrop-apple-touch-icon.png" />
-    <meta name="description" content="justadrop community initiative. Our story." />
-    <title>Our Story | justadrop</title>
+    <meta name="description" content="Why Just A Drop exists: small acts, shared by many, with transparency at the centre." />
+    <title>Our Story | Just A Drop</title>
+    <link rel="canonical" href="https://zhravan.github.io/juztadrop/story.html" />
+    <meta property="og:site_name" content="Just A Drop" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Our Story | Just A Drop" />
+    <meta
+      property="og:description"
+      content="A little help, shared by many. Learn how Just A Drop brings people together through small daily contributions."
+    />
+    <meta property="og:url" content="https://zhravan.github.io/juztadrop/story.html" />
+    <meta property="og:image" content="https://zhravan.github.io/juztadrop/assets/justadrop-logo.png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="799" />
+    <meta property="og:image:alt" content="Just A Drop community initiative logo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Our Story | Just A Drop" />
+    <meta
+      name="twitter:description"
+      content="A little help, shared by many. Learn how Just A Drop brings people together through small daily contributions."
+    />
+    <meta name="twitter:image" content="https://zhravan.github.io/juztadrop/assets/justadrop-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./assets/site.css" />
   </head>
   <body>
-    <header class="wrap top">
-      <a class="brand" href="./" aria-label="justadrop home">
-        <img src="./assets/justadrop-logo.png" alt="justadrop" />
-      </a>
-      <button
-        class="menu-toggle"
-        id="menuToggle"
-        type="button"
-        aria-label="Open navigation"
-        aria-expanded="false"
-      >
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav" id="siteNav">
-        <a href="./">Home</a>
-        <a href="./story.html" class="active" aria-current="page">Our story</a>
-        <a href="./transparency.html">Transparency</a>
-        <a href="./contribute.html" class="cta">Volunteer</a>
-      </nav>
+    <header class="top">
+      <div class="wrap top__inner">
+        <a class="brand" href="./" aria-label="Just A Drop home">
+          <img src="./assets/justadrop-logo.png" alt="Just A Drop" />
+        </a>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Open navigation"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav" id="siteNav">
+          <a href="./">Home</a>
+          <a href="./story.html" class="active" aria-current="page">Our story</a>
+          <a href="./transparency.html">Transparency</a>
+          <a href="./contribute.html">Volunteer</a>
+          <a href="./contribute.html#give-financial" class="nav-cta">Contribute</a>
+        </nav>
+      </div>
     </header>
-    <main class="wrap">
-      <section class="page">
-        <div class="eyebrow">Our story</div>
-        <h1>A little help, shared by many.</h1>
-        <p class="lead">
-          justadrop is a community initiative built around a simple idea: small contributions can make a
-          meaningful difference when we come together.
+
+    <main class="wrap page--wide">
+      <section class="section section--tight" aria-labelledby="storyHeroTitle">
+        <p class="eyebrow">Our story</p>
+        <h1 class="section-title" id="storyHeroTitle" style="font-size: clamp(2rem, 4.5vw, 2.75rem); max-width: 18ch">
+          A little help, shared by many.
+        </h1>
+        <p class="lead">When many people show up in small ways, it adds up to something real.</p>
+      </section>
+
+      <section class="section" aria-labelledby="beliefTitle">
+        <h2 class="section-title" id="beliefTitle">It doesn't take a lot to care.</h2>
+        <p class="lead" style="max-width: 36rem">
+          No large donation or big organisation required. A rupee set aside, an hour offered, or simply showing up is
+          enough to start.
         </p>
-        <div class="content">
-          <article class="item">
-            <h2>Start small</h2>
-            <p>
-              We encourage people to set aside ₹1 a day. That adds up to ₹30 a month, and every contribution
-              matters.
-            </p>
+      </section>
+
+      <section class="section" aria-labelledby="rupeeTitle">
+        <h2 class="section-title" id="rupeeTitle">One rupee a day</h2>
+        <div class="editorial-card" style="margin-top: 0.75rem; max-width: 28rem; background: var(--yellow)">
+          <p style="margin: 0; font-family: var(--font-mono); font-size: 1.125rem; font-weight: 600">₹1 / day → ₹30 / month</p>
+          <p style="margin: 10px 0 0; font-size: 0.9375rem; color: var(--ink)">
+            Participation, not pressure. Give only what feels comfortable.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="standTitle">
+        <h2 class="section-title" id="standTitle">What we stand for</h2>
+        <div class="editorial-grid editorial-grid--4">
+          <article class="editorial-card">
+            <span class="editorial-card__num">01</span>
+            <h3>Kindness without conditions</h3>
+            <p>Help should be accessible to everyone, regardless of how much they can contribute.</p>
           </article>
-          <article class="item">
-            <h2>Act together</h2>
-            <p>
-              We bring people together to support community needs, local initiatives and fundraisers.
-            </p>
+          <article class="editorial-card">
+            <span class="editorial-card__num">02</span>
+            <h3>Collective action</h3>
+            <p>Small efforts become stronger when people work together.</p>
           </article>
-          <article class="item">
-            <h2>Stay involved</h2>
-            <p>Contribute, volunteer or help connect someone who needs support with the community.</p>
+          <article class="editorial-card">
+            <span class="editorial-card__num">03</span>
+            <h3>Transparency without compromise</h3>
+            <p>People deserve clarity about how shared contributions are handled.</p>
+          </article>
+          <article class="editorial-card">
+            <span class="editorial-card__num">04</span>
+            <h3>Dignity and respect</h3>
+            <p>Every initiative should put people first and treat those receiving support with respect.</p>
           </article>
         </div>
-        <a class="button" href="./contribute.html">Take part</a>
+      </section>
+
+      <section class="section" aria-labelledby="howTitle">
+        <h2 class="section-title" id="howTitle">How we work</h2>
+        <div class="editorial-grid editorial-grid--4">
+          <article class="editorial-card">
+            <span class="editorial-card__num">01</span>
+            <h3>Identify a need</h3>
+            <p>Listen, connect and understand where support is needed.</p>
+          </article>
+          <article class="editorial-card">
+            <span class="editorial-card__num">02</span>
+            <h3>Bring people together</h3>
+            <p>Invite contributors and volunteers to participate.</p>
+          </article>
+          <article class="editorial-card">
+            <span class="editorial-card__num">03</span>
+            <h3>Organise the initiative</h3>
+            <p>Coordinate resources, people and practical arrangements.</p>
+          </article>
+          <article class="editorial-card">
+            <span class="editorial-card__num">04</span>
+            <h3>Share what happened</h3>
+            <p>Publish relevant updates and financial records wherever applicable.</p>
+          </article>
+        </div>
+        <p class="stat-meta" style="margin-top: 1rem">
+          We review requests and speak with coordinators before sharing initiatives.
+        </p>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="storyCloseTitle">
+        <h2 class="section-title" id="storyCloseTitle">There's room for everyone.</h2>
+        <div class="btn-group">
+          <a class="btn btn--primary" href="./contribute.html">Get involved</a>
+        </div>
       </section>
     </main>
-    <footer class="wrap footer">
-      <a class="footer-brand" href="./">justadrop</a>
-      <nav class="footlinks" aria-label="Footer navigation">
-        <a href="./story.html">Our story</a>
-        <a href="./transparency.html">Transparency</a>
-        <a href="./contribute.html">Volunteer</a>
-        <a href="mailto:justadrop2020@gmail.com">Contact</a>
-        <a href="https://github.com/zhravan/juztadrop" target="_blank" rel="noopener">Open source ↗</a>
-      </nav>
-      <span class="copyright">© justadrop</span>
+
+    <footer class="wrap site-footer">
+      <div class="site-footer__grid">
+        <div>
+          <a class="site-footer__brand" href="./">JUST A DROP</a>
+          <p class="site-footer__tagline">Small acts. Shared kindness.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="./">Home</a></li>
+            <li><a href="./story.html">Our story</a></li>
+            <li><a href="./transparency.html">Transparency</a></li>
+            <li><a href="./contribute.html">Volunteer</a></li>
+            <li><a href="./updates.html">Community updates</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Get in touch</h3>
+          <ul>
+            <li><a href="mailto:justadrop2020@gmail.com">justadrop2020@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/justadrop/?hl=en" target="_blank" rel="noopener">Instagram @justadrop</a></li>
+            <li><a href="https://github.com/zhravan/juztadrop" target="_blank" rel="noopener">Open source on GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="site-footer__closing">Made possible by people who care. · © Just A Drop. A community initiative.</p>
     </footer>
-    <script>
-      const menuToggle = document.querySelector('#menuToggle');
-      const siteNav = document.querySelector('#siteNav');
-      menuToggle.addEventListener('click', () => {
-        const open = siteNav.classList.toggle('open');
-        menuToggle.setAttribute('aria-expanded', String(open));
-        menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-      });
-      siteNav.querySelectorAll('a').forEach((link) =>
-        link.addEventListener('click', () => {
-          siteNav.classList.remove('open');
-          menuToggle.setAttribute('aria-expanded', 'false');
-        }),
-      );
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-          siteNav.classList.remove('open');
-          menuToggle.setAttribute('aria-expanded', 'false');
-        }
-      });
-    </script>
+    <script src="./assets/site-nav.js"></script>
   </body>
 </html>

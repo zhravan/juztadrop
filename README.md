@@ -31,6 +31,8 @@ python3 -m http.server 8000
 
 Open <http://localhost:8000>.
 
+Share previews (Open Graph / Twitter) use absolute URLs for the published site (`https://zhravan.github.io/juztadrop/`) and `assets/justadrop-logo.png`. If the site moves to another domain, update the `canonical`, `og:url`, and `og:image` tags in each HTML page.
+
 ## Transparency
 
 The transparency page combines reviewed records from [`data/ledger.json`](data/ledger.json) with captured payment data from the read-only PayU reporting Worker.

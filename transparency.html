@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#fff6e8" />
+    <meta name="theme-color" content="#fff8eb" />
     <link rel="icon" type="image/png" href="./assets/justadrop-favicon-32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="./assets/justadrop-favicon.png" sizes="48x48" />
     <link rel="apple-touch-icon" href="./assets/justadrop-apple-touch-icon.png" />
@@ -12,77 +12,99 @@
       content="justadrop transparent community ledger of contributions and verified expenses."
     />
     <title>Transparency | justadrop</title>
+    <link rel="canonical" href="https://zhravan.github.io/juztadrop/transparency.html" />
+    <meta property="og:site_name" content="justadrop" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Transparency | justadrop" />
+    <meta
+      property="og:description"
+      content="Every drop counts. See verified contributions and expenses in the public community ledger."
+    />
+    <meta property="og:url" content="https://zhravan.github.io/juztadrop/transparency.html" />
+    <meta property="og:image" content="https://zhravan.github.io/juztadrop/assets/justadrop-logo.png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="799" />
+    <meta property="og:image:alt" content="justadrop community initiative logo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Transparency | justadrop" />
+    <meta
+      name="twitter:description"
+      content="Every drop counts. See verified contributions and expenses in the public community ledger."
+    />
+    <meta name="twitter:image" content="https://zhravan.github.io/juztadrop/assets/justadrop-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./assets/site.css" />
     <link rel="stylesheet" href="./assets/transparency.css" />
   </head>
   <body>
-    <header class="wrap top">
-      <a class="brand" href="./" aria-label="justadrop home"
-        ><img src="./assets/justadrop-logo.png" alt="justadrop"
-      /></a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav" id="siteNav">
-        <a href="./">Home</a>
-        <a href="./story.html">Our story</a>
-        <a href="./transparency.html" class="active" aria-current="page">Transparency</a>
-        <a href="./contribute.html" class="cta">Volunteer</a>
-      </nav>
+    <header class="top">
+      <div class="wrap top__inner">
+        <a class="brand" href="./" aria-label="Just A Drop home">
+          <img src="./assets/justadrop-logo.png" alt="Just A Drop" />
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav" id="siteNav">
+          <a href="./">Home</a>
+          <a href="./story.html">Our story</a>
+          <a href="./transparency.html" class="active" aria-current="page">Transparency</a>
+          <a href="./contribute.html">Volunteer</a>
+          <a href="./contribute.html#give-financial" class="nav-cta">Contribute</a>
+        </nav>
+      </div>
     </header>
 
     <main class="wrap transparency">
       <section class="t-hero" aria-labelledby="heroTitle">
         <div class="t-hero__copy">
           <p class="t-eyebrow">Community transparency</p>
-          <h1 id="heroTitle">Every drop counts.<br />Every rupee matters.</h1>
-          <p class="t-lead">
-            See how our community contributions come together and where every rupee goes: verified
-            activity, shown clearly.
-          </p>
+          <h1 id="heroTitle">Every drop counts.<br />Every rupee accounted for.</h1>
+          <p class="t-lead">Published contributions and verified expenses in one place.</p>
         </div>
-        <aside class="t-hero__stamp" aria-label="Our promise">
-          <p>Open records. Real impact. Names shown only when permission is given.</p>
-          <strong>Trust, by design.</strong>
+        <aside class="t-hero__stamp" aria-label="Trust statement">
+          <p>Open records. Privacy respected.</p>
         </aside>
       </section>
 
-      <section class="t-flow" aria-label="How community funds move">
+      <section class="t-flow" aria-label="The journey of a contribution">
         <div class="t-flow__step">
-          <span class="t-flow__label">Step 1</span>
-          <span class="t-flow__title">Community contributions</span>
+          <span class="t-flow__label">01</span>
+          <span class="t-flow__title">Contributions come together</span>
         </div>
         <div class="t-flow__step">
-          <span class="t-flow__label">Step 2</span>
-          <span class="t-flow__title">Funds available</span>
+          <span class="t-flow__label">02</span>
+          <span class="t-flow__title">Funds are accounted for</span>
         </div>
         <div class="t-flow__step">
-          <span class="t-flow__label">Step 3</span>
-          <span class="t-flow__title">Community impact</span>
+          <span class="t-flow__label">03</span>
+          <span class="t-flow__title">Support reaches initiatives</span>
         </div>
       </section>
+
+      <p class="stat-meta" id="fundsUpdated" style="margin: 0 0 1rem">Loading totals…</p>
 
       <section class="t-summary" aria-label="Financial overview">
         <article class="t-metric t-metric--balance is-loading" id="metricBalance">
           <span class="t-metric__label"><span class="t-metric__dot" aria-hidden="true"></span> Available balance</span>
           <p class="t-metric__value" id="balance" aria-live="polite">…</p>
-          <p class="t-metric__hint">Received minus verified expenses (all published records)</p>
+          <p class="t-metric__hint">Received minus verified expenses</p>
         </article>
         <article class="t-metric t-metric--received is-loading" id="metricReceived">
           <span class="t-metric__label"><span class="t-metric__dot" aria-hidden="true"></span> Total received</span>
           <p class="t-metric__value" id="received" aria-live="polite">…</p>
-          <p class="t-metric__hint">Captured contributions &amp; verified income</p>
+          <p class="t-metric__hint">Eligible contributions</p>
         </article>
         <article class="t-metric t-metric--spent is-loading" id="metricSpent">
           <span class="t-metric__label"><span class="t-metric__dot" aria-hidden="true"></span> Total spent</span>
           <p class="t-metric__value" id="spent" aria-live="polite">…</p>
-          <p class="t-metric__hint">Verified community expenses</p>
+          <p class="t-metric__hint">Verified expenses</p>
         </article>
       </section>
 
@@ -90,7 +112,7 @@
         <header class="t-ledger__head">
           <div>
             <h2 id="ledgerTitle">Community ledger</h2>
-            <p>Activity, donor or purpose, and amount, newest first.</p>
+            <p>Contributions and expenses, newest first.</p>
           </div>
         </header>
 
@@ -144,8 +166,10 @@
                 </div>
               </div>
             </div>
+          </div>
+          <div class="t-filters__row t-filters__row--dates">
             <details class="t-filter-custom" id="customDates">
-              <summary>Custom dates</summary>
+              <summary>Custom date range</summary>
               <div class="t-filter-custom__grid">
                 <label class="t-field" for="fromDate">
                   <span class="t-kicker">From</span>
@@ -178,85 +202,75 @@
         <details>
           <summary>How contributions are recorded</summary>
           <div class="t-trust__body">
-            <p>
-              Verified income appears from the published ledger and from captured PayU payments (read-only
-              via our secure Worker). Each row is checked before it is shown here.
-            </p>
+            <p>From the published ledger and captured PayU payments (read-only). Checked before publication.</p>
           </div>
         </details>
         <details>
           <summary>How expenses are accounted for</summary>
           <div class="t-trust__body">
-            <p>
-              Expenses are added to the public ledger after verification, with a clear description and
-              receipt where available.
-            </p>
+            <p>Added after verification, with a description and receipt when we have one.</p>
           </div>
         </details>
         <details>
           <summary>Refunds &amp; adjustments</summary>
           <div class="t-trust__body">
-            <p>
-              Successful PayU refunds are deducted before totals are published. Ledger entries may also be
-              marked refunded when applicable.
-            </p>
+            <p>PayU refunds are counted before totals go live. Ledger rows may be marked refunded.</p>
           </div>
         </details>
         <details>
           <summary>Historical records</summary>
           <div class="t-trust__body">
-            <p>
-              Integrated reporting began in December 2026. Earlier manual records may not appear online.
-              We note that limit openly so nothing feels hidden.
-            </p>
-          </div>
-        </details>
-        <details>
-          <summary>Contributor privacy</summary>
-          <div class="t-trust__body">
-            <p>
-              We show shortened donor names only when permission is given; otherwise
-              &ldquo;Anonymous contributor.&rdquo; We never publish emails, phone numbers, UPI IDs, or bank
-              details.
-            </p>
+            <p>Online reporting from December 2026. Older manual records may not be listed here.</p>
           </div>
         </details>
       </section>
+
+      <section class="section section--tight" aria-labelledby="privacyTitle" style="border-bottom: 0; padding-top: 2rem">
+        <h2 class="section-title" id="privacyTitle">Contributor privacy</h2>
+        <p class="lead">
+          Names appear shortened only with permission; otherwise &ldquo;Anonymous contributor.&rdquo; We never publish
+          email, phone, UPI, or bank details.
+        </p>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="tCloseTitle">
+        <h2 class="section-title" id="tCloseTitle">Want to take part?</h2>
+        <div class="btn-group">
+          <a class="btn btn--primary" href="./contribute.html">Get involved</a>
+          <a class="btn btn--secondary" href="./contribute.html">Volunteer with us</a>
+        </div>
+      </section>
     </main>
 
-    <footer class="wrap footer">
-      <a class="footer-brand" href="./">justadrop</a>
-      <nav class="footlinks" aria-label="Footer navigation">
-        <a href="./story.html">Our story</a>
-        <a href="./transparency.html">Transparency</a>
-        <a href="./contribute.html">Volunteer</a>
-        <a href="mailto:justadrop2020@gmail.com">Contact</a>
-        <a href="https://github.com/zhravan/juztadrop" target="_blank" rel="noopener">Open source ↗</a>
-      </nav>
-      <span class="copyright">© justadrop</span>
+    <footer class="wrap site-footer">
+      <div class="site-footer__grid">
+        <div>
+          <a class="site-footer__brand" href="./">JUST A DROP</a>
+          <p class="site-footer__tagline">Small acts. Shared kindness.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="./">Home</a></li>
+            <li><a href="./story.html">Our story</a></li>
+            <li><a href="./transparency.html">Transparency</a></li>
+            <li><a href="./contribute.html">Volunteer</a></li>
+            <li><a href="./updates.html">Community updates</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Get in touch</h3>
+          <ul>
+            <li><a href="mailto:justadrop2020@gmail.com">justadrop2020@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/justadrop/?hl=en" target="_blank" rel="noopener">Instagram @justadrop</a></li>
+            <li><a href="https://github.com/zhravan/juztadrop" target="_blank" rel="noopener">Open source on GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="site-footer__closing">Made possible by people who care. · © Just A Drop. A community initiative.</p>
     </footer>
 
-    <script>
-      const menuToggle = document.querySelector('#menuToggle');
-      const siteNav = document.querySelector('#siteNav');
-      menuToggle.addEventListener('click', () => {
-        const open = siteNav.classList.toggle('open');
-        menuToggle.setAttribute('aria-expanded', String(open));
-        menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-      });
-      siteNav.querySelectorAll('a').forEach((link) =>
-        link.addEventListener('click', () => {
-          siteNav.classList.remove('open');
-          menuToggle.setAttribute('aria-expanded', 'false');
-        }),
-      );
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-          siteNav.classList.remove('open');
-          menuToggle.setAttribute('aria-expanded', 'false');
-        }
-      });
-    </script>
+    <script src="./assets/site-nav.js"></script>
     <script src="./assets/payu-transparency.js"></script>
     <script>
       const PayU = window.justadropPayU;
@@ -309,6 +323,8 @@
       };
 
       let entries = [];
+      let ledgerLoadState = 'ok';
+      let payuLoadState = 'skipped';
       let activityLabels = {};
       let activityFallbacks = [];
       let defaultIncomeActivity = 'Community contribution';
@@ -352,10 +368,87 @@
         );
       }
 
-      function setPayUStatus(message, warning = false) {
+      function setPayUStatus(message, tone = 'warning') {
         payuStatus.textContent = message;
-        payuStatus.className = warning ? 'payu-status warning' : 'payu-status';
+        payuStatus.className =
+          tone === 'error' ? 'payu-status error' : tone === 'info' ? 'payu-status info' : 'payu-status warning';
         payuStatus.hidden = false;
+      }
+
+      function renderEmptyState(title, body, actionHtml = '') {
+        return (
+          '<div class="t-empty" role="status">' +
+          '<h3 class="t-empty__title">' +
+          esc(title) +
+          '</h3><p class="t-empty__body">' +
+          esc(body) +
+          '</p>' +
+          (actionHtml ? '<div class="t-empty__actions">' + actionHtml + '</div>' : '') +
+          '</div>'
+        );
+      }
+
+      function wireEmptyStateActions(root) {
+        root.querySelector('#emptyResetFilters')?.addEventListener('click', () => {
+          document.querySelector('#allDates')?.click();
+        });
+        root.querySelector('#ledgerRetryLoad')?.addEventListener('click', () => {
+          load();
+        });
+      }
+
+      function emptyStateForNoData() {
+        const retryBtn =
+          '<button class="t-btn t-btn--primary" id="ledgerRetryLoad" type="button">Try again</button>';
+        const resetBtn =
+          '<button class="t-btn t-btn--primary" id="emptyResetFilters" type="button">Reset filters</button>';
+
+        if (ledgerLoadState === 'error' && payuLoadState === 'error') {
+          return renderEmptyState(
+            'Could not load activity records',
+            'The published ledger and the live payment feed both failed. Refresh or try again in a few minutes.',
+            retryBtn,
+          );
+        }
+
+        if (ledgerLoadState === 'error') {
+          return renderEmptyState(
+            'Published ledger unavailable',
+            'Verified expenses and manual ledger income could not be loaded. Live PayU rows still appear when the payment feed is up.',
+            retryBtn,
+          );
+        }
+
+        if (payuLoadState === 'error') {
+          return renderEmptyState(
+            'Nothing to list yet',
+            'Live payments are offline and there are no verified ledger rows for the current filters. Widen the date range or try again later.',
+            resetBtn,
+          );
+        }
+
+        return renderEmptyState(
+          'No verified activity yet',
+          'When contributions or expenses are verified, they appear here from the published ledger and from captured PayU payments.',
+        );
+      }
+
+      function emptyStateForFilters() {
+        const hints = [];
+        if (activeType === 'income') hints.push('switch to All activity or Spent');
+        if (activeType === 'expense') hints.push('switch to All activity or Received');
+        if (selectedContributor !== 'all') hints.push('choose All contributors');
+        if (searchInput.value.trim()) hints.push('clear the search box');
+        const hintText =
+          hints.length > 0
+            ? ' Try to ' + hints.join(', ') + ', or pick a wider date range.'
+            : ' Try a wider date range (for example 90 days or All time).';
+
+        return renderEmptyState(
+          'No records for this selection.',
+          'Try different filters or a wider date range.' + (hints.length ? hintText : ''),
+          '<button class="t-btn t-btn--primary" id="emptyResetFilters" type="button">Reset filters</button>',
+        );
       }
 
       function clearMetricLoading() {
@@ -416,22 +509,24 @@
             '<tr class="t-tx--' +
             typeClass +
             '">' +
-            '<td class="mono">' +
+            '<td class="t-td-date">' +
             formatDate(entry.date) +
             '</td>' +
-            '<td><strong>' +
+            '<td class="t-td-activity">' +
+            '<span class="t-table-activity__title">' +
             esc(title) +
-            '</strong><br /><span class="mono">' +
-            esc(subtitle) +
             '</span></td>' +
-            '<td><span class="t-tx__pill">' +
+            '<td class="t-td-contributor">' +
+            esc(subtitle) +
+            '</td>' +
+            '<td class="t-td-method"><span class="t-tx__pill">' +
             esc(method) +
             '</span></td>' +
-            '<td class="mono">' +
+            '<td class="t-td-ref">' +
             reference +
             (receipt ? ' ' + receipt : '') +
             '</td>' +
-            '<td class="amt ' +
+            '<td class="t-td-amt amt ' +
             (isExpense ? 't-tx__amount--out' : 't-tx__amount--in') +
             '">' +
             sign +
@@ -450,6 +545,16 @@
         document.querySelector('#balance').textContent = money(received - spent);
         document.querySelector('#received').textContent = money(received);
         document.querySelector('#spent').textContent = money(spent);
+
+        const fundsUpdated = document.querySelector('#fundsUpdated');
+        if (fundsUpdated) {
+          const updated = new Intl.DateTimeFormat('en-IN', {
+            dateStyle: 'medium',
+            timeStyle: 'short',
+            timeZone: 'Asia/Kolkata',
+          }).format(new Date());
+          fundsUpdated.textContent = 'Updated ' + updated + ' IST · All published records';
+        }
 
         const from = fromInput.value || '0001-01-01';
         const to = toInput.value || todayIST();
@@ -496,12 +601,8 @@
 
         const root = document.querySelector('#ledger');
         if (!filtered.length) {
-          root.innerHTML =
-            '<div class="t-empty">' +
-            (entries.length
-              ? 'No matching activity for this period. Try another date range or filter.'
-              : 'No verified transactions have been published yet.') +
-            '</div>';
+          root.innerHTML = entries.length ? emptyStateForFilters() : emptyStateForNoData();
+          wireEmptyStateActions(root);
           return;
         }
 
@@ -550,12 +651,12 @@
               '>Next</button></div></nav>'
             : '';
 
-        root.innerHTML =
-          cardsHtml +
-          '<div class="t-table-wrap"><table class="t-desktop-table"><colgroup><col class="col-date" /><col class="col-activity" /><col class="col-method" /><col class="col-reference" /><col class="col-amt" /></colgroup><thead><tr><th>Date</th><th>Activity</th><th>Method</th><th>Reference</th><th class="t-th-amt">Amount</th></tr></thead><tbody>' +
+        const tableHtml =
+          '<div class="t-table-wrap"><table class="t-desktop-table"><colgroup><col class="col-date" /><col class="col-activity" /><col class="col-contributor" /><col class="col-method" /><col class="col-reference" /><col class="col-amt" /></colgroup><thead><tr><th>Date</th><th>Activity</th><th>Contributor</th><th>Method</th><th>Reference</th><th class="t-th-amt">Amount</th></tr></thead><tbody>' +
           tableRows +
-          '</tbody></table></div>' +
-          pager;
+          '</tbody></table></div>';
+        const useTableLayout = window.matchMedia('(min-width: 900px)').matches;
+        root.innerHTML = (useTableLayout ? tableHtml : cardsHtml) + pager;
 
         const previous = root.querySelector('#previousPage');
         const next = root.querySelector('#nextPage');
@@ -671,7 +772,7 @@
 
       function applyCustomDates() {
         if (!fromInput.value || !toInput.value || fromInput.value > toInput.value) {
-          setPayUStatus('Choose a valid date range.', true);
+          setPayUStatus('Choose a valid date range. The start date must be on or before the end date.', 'warning');
           return;
         }
         clearPresetHighlight();
@@ -700,6 +801,8 @@
       });
 
       async function load() {
+        ledgerLoadState = 'ok';
+        payuLoadState = 'skipped';
         showLedgerSkeleton();
         const today = todayIST();
         fromInput.value = shiftDate(today, -29);
@@ -731,15 +834,21 @@
               /^\d{4}-\d{2}-\d{2}$/.test(entry.date || ''),
           );
         } catch (error) {
-          setPayUStatus('The published ledger could not be loaded. ' + (error.message || ''), true);
+          ledgerLoadState = 'error';
+          setPayUStatus(
+            'Published ledger unavailable. Verified expenses and manual entries may be missing until this loads again.',
+            'error',
+          );
         }
 
         let payuEntries = [];
         if (today >= PAYU_START_DATE) {
+          payuLoadState = 'loading';
           try {
-            setPayUStatus('Loading live PayU contributions…', false);
+            setPayUStatus('Loading live PayU contributions…', 'info');
             const data = await PayU.fetchPublicTransactions(PAYU_START_DATE, today);
-            payuStatus.hidden = true;
+            payuLoadState = 'ok';
+            if (ledgerLoadState === 'ok') payuStatus.hidden = true;
             const ledgerReferences = new Set(
               ledgerEntries.map((entry) => normalisedReference(entry.reference)).filter(Boolean),
             );
@@ -769,17 +878,28 @@
                   entry.amount > 0,
               );
           } catch (error) {
+            payuLoadState = 'error';
+            const detail = error instanceof Error ? error.message : '';
             setPayUStatus(
-              'Live PayU transactions are not available yet. ' +
-                (error instanceof Error ? error.message : 'Please try again later.'),
-              true,
+              'Live payment data is temporarily unavailable. Totals and recent UPI rows may be incomplete until the feed recovers.' +
+                (detail ? ' (' + detail + ')' : ''),
+              'error',
             );
           }
+        } else {
+          payuLoadState = 'skipped';
         }
 
         entries = [...ledgerEntries, ...payuEntries];
         populateContributors();
         render();
+      }
+
+      if (!window.__ledgerLayoutBound) {
+        window.__ledgerLayoutBound = true;
+        window.matchMedia('(min-width: 900px)').addEventListener('change', () => {
+          if (entries.length) render();
+        });
       }
 
       load();

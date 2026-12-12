@@ -3,52 +3,83 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#fff6e8" />
+    <meta name="theme-color" content="#fff8eb" />
     <link rel="icon" type="image/png" href="./assets/justadrop-favicon-32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="./assets/justadrop-favicon.png" sizes="48x48" />
     <link rel="apple-touch-icon" href="./assets/justadrop-apple-touch-icon.png" />
     <meta
       name="description"
-      content="justadrop. A drop of water might fill someone’s thirst. Save ₹1 a day and help someone in need."
+      content="Just A Drop: volunteer, contribute, and view the public community ledger."
     />
-    <title>justadrop | A little help, together</title>
+    <title>Just A Drop | A little can go a long way</title>
+    <link rel="canonical" href="https://zhravan.github.io/juztadrop/" />
+    <meta property="og:site_name" content="Just A Drop" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Just A Drop | A little can go a long way" />
+    <meta
+      property="og:description"
+      content="Small contributions, shared impact. Save ₹1 a day, volunteer, and see how community funds are used."
+    />
+    <meta property="og:url" content="https://zhravan.github.io/juztadrop/" />
+    <meta property="og:image" content="https://zhravan.github.io/juztadrop/assets/justadrop-logo.png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="799" />
+    <meta property="og:image:alt" content="justadrop community initiative logo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Just A Drop | A little can go a long way" />
+    <meta
+      name="twitter:description"
+      content="Small contributions, shared impact. Save ₹1 a day, volunteer, and see how community funds are used."
+    />
+    <meta name="twitter:image" content="https://zhravan.github.io/juztadrop/assets/justadrop-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./assets/site.css" />
     <link rel="stylesheet" href="./assets/home.css" />
 </head>
   <body>
-    <header class="wrap top">
-      <a class="brand" href="./" aria-label="justadrop home">
-        <img src="./assets/justadrop-logo.png" alt="justadrop" />
-      </a>
-      <button
-        class="menu-toggle"
-        id="menuToggle"
-        type="button"
-        aria-label="Open navigation"
-        aria-expanded="false"
-      >
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav" id="siteNav">
-        <a href="./" class="active" aria-current="page">Home</a><a href="./story.html">Our story</a
-        ><a href="./transparency.html">Transparency</a
-        ><a href="./contribute.html" class="cta">Volunteer</a>
-      </nav>
+    <header class="top">
+      <div class="wrap top__inner">
+        <a class="brand" href="./" aria-label="Just A Drop home">
+          <img src="./assets/justadrop-logo.png" alt="Just A Drop" />
+        </a>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Open navigation"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav" id="siteNav">
+          <a href="./" class="active" aria-current="page">Home</a>
+          <a href="./story.html">Our story</a>
+          <a href="./transparency.html">Transparency</a>
+          <a href="./contribute.html">Volunteer</a>
+          <a href="./contribute.html#give-financial" class="nav-cta">Contribute</a>
+        </nav>
+      </div>
     </header>
     <main class="wrap">
       <section class="home-hero">
         <div class="home-hero__copy">
-          <div class="eyebrow"><span class="dot"></span>Community initiative</div>
-          <h1>A drop of water might fill someone’s thirst.</h1>
-          <p class="lead">Save ₹1 a day. Give your time. Help someone in need.</p>
-          <a class="button" href="./contribute.html">Get involved <span aria-hidden="true">↗</span></a>
+          <p class="eyebrow">Community initiative</p>
+          <h1>A little can go a long way.</h1>
+          <p class="lead">
+            Save ₹1 a day, volunteer, or help someone nearby. Small acts add up when we do them together.
+          </p>
+          <div class="btn-group">
+            <a class="btn btn--primary" href="./contribute.html">Get involved</a>
+            <a class="btn btn--secondary" href="./transparency.html">View transparency</a>
+          </div>
         </div>
+        <div class="hero-visual">
         <div
           class="story-visual"
           role="region"
@@ -203,118 +234,207 @@
             <span class="scene-count" id="sceneCount" aria-hidden="true">01 / 04</span>
           </div>
         </div>
+        </div>
       </section>
-      <section class="home-impact" aria-label="Community funds">
-        <div>
-          <div class="eyebrow">Community funds</div>
-          <p>Every contribution is accounted for.</p>
-        </div>
-        <div class="home-impact__figure">
-          <strong id="balance" aria-live="polite">Loading…</strong>
-          <p>Available balance</p>
-        </div>
-        <a class="home-impact__link" href="./transparency.html">View transparency ↗</a>
-      </section>
-      <section class="ways-section" aria-labelledby="waysTitle">
-        <div class="ways-heading">
-          <div>
-            <div class="eyebrow">Make it your way</div>
-            <h2 id="waysTitle">Ways to help.</h2>
-            <p class="lead">Volunteer, contribute, or spread the word. Every bit helps someone nearby.</p>
-          </div>
-          
-        </div>
-        <div class="ways-grid">
-          <article class="way-card way-volunteer">
-            <span class="way-number">01</span>
-            <span class="way-icon" aria-hidden="true">✳</span>
-            <h3>Give your time</h3>
-            <p>Join a community activity.</p>
-            <a href="./contribute.html">Volunteer with us <span aria-hidden="true">↗</span></a>
+
+      <section class="section" aria-labelledby="ripplesTitle">
+        <h2 class="section-title" id="ripplesTitle">Small acts. Bigger ripples.</h2>
+        <div class="editorial-grid editorial-grid--3">
+          <article class="editorial-card">
+            <span class="editorial-card__num">01</span>
+            <h3>Start small</h3>
+            <p>Even ₹1 a day counts. Give only what feels comfortable.</p>
           </article>
-          <article class="way-card way-contribute">
-            <span class="way-number">02</span>
-            <span class="way-icon" aria-hidden="true">♡</span>
-            <h3>Give what you can</h3>
-            <p>Every contribution helps.</p>
-            <a href="./contribute.html">Contribution details <span aria-hidden="true">↗</span></a>
+          <article class="editorial-card">
+            <span class="editorial-card__num">02</span>
+            <h3>Show up</h3>
+            <p>Time and skills matter as much as money.</p>
           </article>
-          <article class="way-card way-share">
-            <span class="way-number">03</span>
-            <span class="way-icon" aria-hidden="true">↗</span>
-            <h3>Spread the word</h3>
-            <p>Share the initiative.</p>
-            <a href="mailto:justadrop2020@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
+          <article class="editorial-card">
+            <span class="editorial-card__num">03</span>
+            <h3>Make it happen</h3>
+            <p>Connect local needs with people who can help.</p>
           </article>
         </div>
       </section>
 
+      <section class="section" aria-labelledby="fundsTitle">
+        <h2 class="section-title" id="fundsTitle">Every rupee has a place.</h2>
+        <div class="stat-grid stat-grid--home">
+          <article class="stat-card stat-card--focus">
+            <span class="stat-card__label">Available balance</span>
+            <p class="stat-card__value" id="balance" aria-live="polite">…</p>
+          </article>
+          <article class="stat-card">
+            <span class="stat-card__label">Total received</span>
+            <p class="stat-card__value" id="homeReceived" aria-live="polite">…</p>
+          </article>
+          <article class="stat-card">
+            <span class="stat-card__label">Total spent</span>
+            <p class="stat-card__value" id="homeSpent" aria-live="polite">…</p>
+          </article>
+        </div>
+        <p class="stat-meta" id="fundsMeta">Loading fund totals…</p>
+        <div class="btn-group">
+          <a class="btn btn--primary" href="./transparency.html">Open the ledger</a>
+        </div>
+      </section>
+
+      <section class="section ways-section" aria-labelledby="waysTitle">
+        <h2 class="section-title" id="waysTitle">Ways to help</h2>
+        <div class="ways-grid editorial-grid editorial-grid--3">
+          <article class="way-card way-volunteer editorial-card">
+            <h3>Give your time</h3>
+            <p>Join local activities and help things get done.</p>
+            <a href="./contribute.html">Volunteer with us</a>
+          </article>
+          <article class="way-card way-contribute editorial-card">
+            <h3>Give what you can</h3>
+            <p>Small amounts help initiatives move forward.</p>
+            <a href="./contribute.html#give-financial">Contribution details</a>
+          </article>
+          <article class="way-card way-share editorial-card">
+            <h3>Spread the word</h3>
+            <p>Share the idea or connect someone who could use a hand.</p>
+            <a href="mailto:justadrop2020@gmail.com">Get in touch</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--mint section--center" aria-labelledby="trustTeaserTitle">
+        <h2 class="section-title" id="trustTeaserTitle">Goodness grows when it's shared.</h2>
+        <p class="lead">Contributions and expenses stay in an open community record.</p>
+        <div class="btn-group btn-group--center">
+          <a class="btn btn--secondary" href="./transparency.html">See the ledger</a>
+          <a class="btn btn--primary" href="https://bit.ly/3oUz4lp" target="_blank" rel="noopener">Join the community</a>
+        </div>
+      </section>
     </main>
-    <footer class="wrap footer">
-      <a class="footer-brand" href="./">justadrop</a>
-      <nav class="footlinks" aria-label="Footer navigation">
-        <a href="./story.html">Our story</a><a href="./transparency.html">Transparency</a
-        ><a href="./contribute.html">Volunteer</a
-        ><a href="mailto:justadrop2020@gmail.com">Contact</a
-        ><a href="https://github.com/zhravan/juztadrop" target="_blank" rel="noopener"
-          >Open source ↗</a
-        >
-      </nav>
-      <span class="copyright">© justadrop</span>
+    <footer class="wrap site-footer">
+      <div class="site-footer__grid">
+        <div>
+          <a class="site-footer__brand" href="./">JUST A DROP</a>
+          <p class="site-footer__tagline">Small acts. Shared kindness.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="./">Home</a></li>
+            <li><a href="./story.html">Our story</a></li>
+            <li><a href="./transparency.html">Transparency</a></li>
+            <li><a href="./contribute.html">Volunteer</a></li>
+            <li><a href="./updates.html">Community updates</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Get in touch</h3>
+          <ul>
+            <li><a href="mailto:justadrop2020@gmail.com">justadrop2020@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/justadrop/?hl=en" target="_blank" rel="noopener">Instagram @justadrop</a></li>
+            <li><a href="https://github.com/zhravan/juztadrop" target="_blank" rel="noopener">Open source on GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="site-footer__closing">Made possible by people who care. · © Just A Drop. A community initiative.</p>
     </footer>
     <script src="./assets/payu-transparency.js"></script>
+    <script src="./assets/site-nav.js"></script>
     <script>
-      const b = document.querySelector('#menuToggle'),
-        n = document.querySelector('#siteNav');
-      b.addEventListener('click', () => {
-        const o = n.classList.toggle('open');
-        b.setAttribute('aria-expanded', String(o));
-        b.setAttribute('aria-label', o ? 'Close navigation' : 'Open navigation');
-      });
-      n.querySelectorAll('a').forEach((a) =>
-        a.addEventListener('click', () => {
-          n.classList.remove('open');
-          b.setAttribute('aria-expanded', 'false');
-        }),
-      );
       async function load() {
-        let entries = [];
+        const balanceEl = document.querySelector('#balance');
+        const receivedEl = document.querySelector('#homeReceived');
+        const spentEl = document.querySelector('#homeSpent');
+        const metaEl = document.querySelector('#fundsMeta');
+        const money = (value) =>
+          new Intl.NumberFormat('en-IN', {
+            style: 'currency',
+            currency: 'INR',
+            maximumFractionDigits: 0,
+          }).format(Number(value) || 0);
+        const setError = (message) => {
+          [balanceEl, receivedEl, spentEl].forEach((el) => {
+            if (el) el.textContent = 'Unavailable';
+          });
+          if (metaEl) {
+            metaEl.textContent = message;
+            metaEl.classList.add('is-error');
+          }
+        };
+
+        let ledgerEntries = [];
+        let ledgerOk = false;
         try {
           const response = await fetch('./data/ledger.json', { cache: 'no-store' });
-          if (response.ok) {
-            const data = await response.json();
-            entries = (data.entries || []).filter((entry) => entry.status === 'verified');
+          if (!response.ok) throw new Error('ledger');
+          const data = await response.json();
+          ledgerEntries = (Array.isArray(data.entries) ? data.entries : []).filter(
+            (entry) =>
+              ['income', 'expense'].includes(entry.type) &&
+              entry.status === 'verified' &&
+              Number.isFinite(Number(entry.amount)) &&
+              Number(entry.amount) >= 0 &&
+              /^\d{4}-\d{2}-\d{2}$/.test(entry.date || ''),
+          );
+          ledgerOk = true;
+        } catch (error) {}
+
+        const PayU = window.justadropPayU;
+        let payuEntries = [];
+        let payuOk = false;
+        try {
+          const today = PayU.todayIST();
+          if (today >= PayU.PAYU_START_DATE) {
+            const data = await PayU.fetchPublicTransactions(PayU.PAYU_START_DATE, today);
+            payuOk = true;
+            const ledgerRefs = new Set(
+              ledgerEntries.map((entry) => PayU.referenceSuffix(entry.reference)).filter(Boolean),
+            );
+            payuEntries = (data.transactions || [])
+              .filter((transaction) => {
+                const suffix = PayU.referenceSuffix(transaction.reference);
+                return !suffix || !ledgerRefs.has(suffix);
+              })
+              .map((transaction) => ({
+                type: 'income',
+                amount: Number(transaction.amount),
+              }))
+              .filter((entry) => Number.isFinite(entry.amount) && entry.amount > 0);
+          } else {
+            payuOk = true;
           }
         } catch (error) {}
 
-        const income = entries
+        if (!ledgerOk && !payuOk) {
+          setError('Fund totals could not be loaded. Try again or visit the transparency ledger.');
+          return;
+        }
+
+        const entries = [...ledgerEntries, ...payuEntries];
+        const received = entries
           .filter((entry) => entry.type === 'income')
           .reduce((sum, entry) => sum + Number(entry.amount || 0), 0);
-        const expenses = entries
+        const spent = entries
           .filter((entry) => entry.type === 'expense')
           .reduce((sum, entry) => sum + Number(entry.amount || 0), 0);
-        let payuIncome = 0;
 
-        try {
-          const PayU = window.justadropPayU;
-          const today = PayU.todayIST();
-          const data = await PayU.fetchPublicTransactions(PayU.PAYU_START_DATE, today);
-          const existingRefs = new Set(
-            entries.map((entry) => PayU.referenceSuffix(entry.reference)).filter(Boolean),
-          );
-          payuIncome = (data.transactions || [])
-            .filter((transaction) => {
-              const suffix = PayU.referenceSuffix(transaction.reference);
-              return !suffix || !existingRefs.has(suffix);
-            })
-            .reduce((sum, transaction) => sum + Number(transaction.amount || 0), 0);
-        } catch (error) {}
+        if (receivedEl) receivedEl.textContent = money(received);
+        if (spentEl) spentEl.textContent = money(spent);
+        balanceEl.removeAttribute('title');
+        balanceEl.textContent = money(received - spent);
 
-        document.querySelector('#balance').textContent = new Intl.NumberFormat('en-IN', {
-          style: 'currency',
-          currency: 'INR',
-          maximumFractionDigits: 0,
-        }).format(income + payuIncome - expenses);
+        if (metaEl) {
+          metaEl.classList.remove('is-error');
+          const updated = new Intl.DateTimeFormat('en-IN', {
+            dateStyle: 'medium',
+            timeStyle: 'short',
+            timeZone: 'Asia/Kolkata',
+          }).format(new Date());
+          const parts = [];
+          if (!ledgerOk) parts.push('Published ledger incomplete');
+          if (!payuOk) parts.push('live payment feed unavailable');
+          metaEl.textContent =
+            'Updated ' + updated + ' IST' + (parts.length ? ' · ' + parts.join('; ') : '');
+        }
       }
       load();
     
