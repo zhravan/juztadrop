@@ -54,7 +54,12 @@
   }
 
   function transactionKey(transaction) {
-    return [transaction.reference, transaction.date, transaction.amount].join('|');
+    return [
+      transaction.reference,
+      transaction.date,
+      transaction.amount,
+      transaction.activityKey || '',
+    ].join('|');
   }
 
   function mergeTransactionPayloads(from, to, payloads) {

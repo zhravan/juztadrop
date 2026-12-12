@@ -28,6 +28,21 @@ jobs:
           from pathlib import Path
 
           ledger = json.loads(Path("data/ledger.json").read_text())
+          links_path = Path("data/payment-links.json")
+          if links_path.exists():
+              payment_links = json.loads(links_path.read_text())
+              assert payment_links.get("schema_version") == 1, "Unsupported payment-links schema_version"
+              labels = payment_links.get("labels")
+              assert isinstance(labels, dict), "payment-links.labels must be an object"
+              fallbacks = payment_links.get("fallback_by_date", [])
+              assert isinstance(fallbacks, list), "payment-links.fallback_by_date must be an array"
+              for index, rule in enumerate(fallbacks):
+                  where = f"payment-links.fallback_by_date[{index}]"
+                  assert isinstance(rule, dict), f"{where} must be an object"
+                  assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(rule.get("from", ""))), f"{where}.from must use YYYY-MM-DD"
+                  assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(rule.get("to", ""))), f"{where}.to must use YYYY-MM-DD"
+                  assert isinstance(rule.get("activity"), str) and rule["activity"].strip(), f"{where}.activity is required"
+
           config = json.loads(Path("workers/payu-transparency/wrangler.jsonc").read_text())
 
           assert ledger.get("schema_version") == 1, "Unsupported ledger schema_version"

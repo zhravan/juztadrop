@@ -11,6 +11,7 @@ This directory contains the Cloudflare Worker used by the Just A Drop public led
 - PayU credentials are read only from the runtime secret bindings `PAYU_MERCHANT_KEY` and `PAYU_MERCHANT_SALT`.
 - Only captured payments are included. Successful refunds are deducted before totals are returned.
 - The response is an explicit public projection; it does not return raw PayU records, contact details, UPI IDs, or bank data.
+- Each transaction may include **`activity`** (public event/purpose text from PayU `udf1` or `productInfo`) and/or **`activityKey`** (slug from `udf1` when the link uses a short code). The website maps `activityKey` through [`data/payment-links.json`](../../data/payment-links.json). Set **`udf1`** on PayU payment links to the slug or event name you want published.
 
 ## Cache behavior and troubleshooting
 

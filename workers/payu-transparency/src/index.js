@@ -220,6 +220,65 @@ function publicContributorName(firstValue, lastValue) {
   const initial = last && !generic.test(last) ? " " + Array.from(last)[0].toUpperCase() + "." : "";
   return first + initial;
 }
+const ACTIVITY_SLUG = /^[a-z0-9][a-z0-9_-]{0,48}$/i;
+function cleanPublicText(value) {
+  return String(value || "")
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 120);
+}
+function looksLikePrivateActivityText(value) {
+  const text = String(value || "");
+  return /@/.test(text) || /\bhttps?:\/\//i.test(text) || /\b\+?\d[\d\s().-]{8,}\d\b/.test(text);
+}
+function isGenericActivityLabel(value) {
+  return /^(community contribution|donation|contribution|payment|payu|order|product( info)?|just a drop)$/i.test(
+    String(value || "").trim()
+  );
+}
+function extractInvoiceActivityKey(details) {
+  const values = [
+    details.transactionId,
+    details.productInfo,
+    details.udf1,
+    details.udf2,
+    details.udf3,
+    details.udf4,
+    details.udf5
+  ];
+  for (const value of values) {
+    const match = String(value || "").match(/\b(INV[A-Za-z0-9]{8,})\b/);
+    if (match) return match[1].toLowerCase();
+  }
+  return "";
+}
+function publicActivityFields(details) {
+  const udf1 = cleanPublicText(details.udf1);
+  const productInfo = cleanPublicText(details.productInfo);
+  const output = {};
+  const invoiceKey = extractInvoiceActivityKey(details);
+  if (invoiceKey) output.activityKey = invoiceKey;
+  if (udf1 && ACTIVITY_SLUG.test(udf1)) {
+    output.activityKey = udf1.toLowerCase();
+  } else if (udf1 && !looksLikePrivateActivityText(udf1) && !isGenericActivityLabel(udf1)) {
+    output.activity = udf1;
+  }
+  if (!output.activity && productInfo && !looksLikePrivateActivityText(productInfo) && !isGenericActivityLabel(productInfo)) {
+    output.activity = productInfo;
+  }
+  for (const field of ["udf2", "udf3", "udf4", "udf5"]) {
+    if (output.activity) break;
+    const candidate = cleanPublicText(details[field]);
+    if (candidate && !looksLikePrivateActivityText(candidate) && !ACTIVITY_SLUG.test(candidate)) {
+      output.activity = candidate;
+    }
+  }
+  if (!output.activity) {
+    output.activity = "Community contribution";
+  }
+  return output;
+}
 async function getPage(pageNumber, from, to, key, salt) {
   const body = JSON.stringify({ pageNumber, startDate: from, endDate: to, totalRecord: 50 });
   const date = new Date().toUTCString();
@@ -441,7 +500,17 @@ export default {
         const amount = Math.round((grossAmount - successfulRefunds) * 100) / 100;
         if (!id || seen.has(id) || !Number.isFinite(amount) || amount <= 0) continue;
         seen.add(id);
-        transactions.push({ reference: "PAY-••••" + id.slice(-6), date: String(d.addedOn || d.updatedOn || ""), amount, paymentMode: String(d.mode || "OTHER").toUpperCase(), contributor: publicContributorName(d.firstName, d.lastName) });
+        const activityFields = publicActivityFields(d);
+        const invoiceKey = extractInvoiceActivityKey(d);
+        transactions.push({
+          reference: "PAY-••••" + id.slice(-6),
+          date: String(d.addedOn || d.updatedOn || ""),
+          amount,
+          paymentMode: String(d.mode || "OTHER").toUpperCase(),
+          contributor: publicContributorName(d.firstName, d.lastName),
+          ...(invoiceKey ? { paymentLinkInvoice: invoiceKey } : {}),
+          ...activityFields
+        });
       }
       transactions.sort((a,b) => b.date.localeCompare(a.date));
       const totalAmount = Math.round(transactions.reduce((s,t) => s + t.amount, 0) * 100) / 100;
