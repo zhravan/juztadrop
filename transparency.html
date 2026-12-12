@@ -1746,6 +1746,7 @@
         }
       });
     </script>
+    <script src="./assets/payu-transparency.js"></script>
     <script>
       const menuButton = document.querySelector('#menuToggle'),
         siteNav = document.querySelector('#siteNav');
@@ -1767,8 +1768,8 @@
         }
       });
 
-      const PAYU_API = 'https://payu-transparency.zhravann.workers.dev';
-      const PAYU_START_DATE = '2026-11-09';
+      const PayU = window.JuztaDropPayU;
+      const PAYU_START_DATE = PayU.PAYU_START_DATE;
       const money = (value) =>
         new Intl.NumberFormat('en-IN', {
           style: 'currency',
@@ -1828,12 +1829,7 @@
       const toInput = document.querySelector('#toDate');
       const payuStatus = document.querySelector('#payuStatus');
 
-      function normalisedReference(value) {
-        return String(value || '')
-          .replace(/[^a-zA-Z0-9]/g, '')
-          .toUpperCase()
-          .slice(-6);
-      }
+      const normalisedReference = PayU.referenceSuffix;
 
       function setPayUStatus(message, warning = false) {
         payuStatus.textContent = message;
@@ -2126,23 +2122,7 @@
         let payuEntries = [];
         if (today >= PAYU_START_DATE) {
           try {
-            const url = new URL('/api/public/transactions', PAYU_API);
-            url.searchParams.set('from', PAYU_START_DATE);
-            url.searchParams.set('to', today);
-            const response = await fetch(url.toString(), {
-              method: 'GET',
-              headers: { Accept: 'application/json' },
-              cache: 'no-store',
-            });
-            const data = await response.json();
-            if (!response.ok) {
-              throw new Error(
-                data.message ||
-                  (response.status === 503
-                    ? 'PayU credentials have not been configured on the secure Worker yet.'
-                    : 'PayU transaction feed is unavailable.'),
-              );
-            }
+            const data = await PayU.fetchPublicTransactions(PAYU_START_DATE, today);
 
             const ledgerReferences = new Set(
               ledgerEntries.map((entry) => normalisedReference(entry.reference)).filter(Boolean),

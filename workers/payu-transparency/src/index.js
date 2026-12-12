@@ -18,6 +18,13 @@ function isDate(s) {
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
 }
 function days(s) { return Date.parse(s + "T00:00:00.000Z") / 86400000; }
+/** PayU reporting allows at most eight calendar days (inclusive) per upstream request. */
+const PAYU_MAX_SEGMENT_DAY_SPAN = 7;
+function segmentEnd(chunkStart, to) {
+  return days(to) - days(chunkStart) > PAYU_MAX_SEGMENT_DAY_SPAN
+    ? new Date((days(chunkStart) + PAYU_MAX_SEGMENT_DAY_SPAN) * 86400000).toISOString().slice(0, 10)
+    : to;
+}
 function base64(buffer) {
   let binary = "";
   for (const byte of new Uint8Array(buffer)) binary += String.fromCharCode(byte);
@@ -135,6 +142,72 @@ function noStore(response) {
   headers.set("Cache-Control", "no-store");
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
+const RATE_LIMIT_BUCKETS = {
+  public: { limit: 60, periodSec: 60, prefix: "rl-public:" },
+  fresh: { limit: 6, periodSec: 60, prefix: "rl-fresh:" },
+  payu: { limit: 15, periodSec: 60, prefix: "rl-payu:" }
+};
+function clientKey(request) {
+  const forwarded = request.headers.get("x-forwarded-for");
+  const ip = request.headers.get("CF-Connecting-IP")
+    || (forwarded ? forwarded.split(",")[0].trim() : "")
+    || "anonymous";
+  return ip.slice(0, 64);
+}
+async function consumeRateLimit(cache, bucket, key) {
+  const cacheKey = new Request(
+    "https://rate-limit.juztadrop.internal/" + bucket.prefix + encodeURIComponent(key)
+  );
+  const now = Date.now();
+  let windowStart = now;
+  let count = 0;
+  const cached = await cache.match(cacheKey);
+  if (cached) {
+    try {
+      const state = await cached.json();
+      if (state && state.expires > now) {
+        windowStart = state.windowStart;
+        count = state.count;
+      }
+    } catch {}
+  }
+  const periodMs = bucket.periodSec * 1000;
+  const expires = windowStart + periodMs;
+  if (count >= bucket.limit) {
+    return {
+      allowed: false,
+      retryAfterSec: Math.max(1, Math.ceil((expires - now) / 1000)),
+      remaining: 0,
+      limit: bucket.limit
+    };
+  }
+  const nextCount = count + 1;
+  await cache.put(cacheKey, new Response(JSON.stringify({
+    windowStart,
+    count: nextCount,
+    expires
+  }), {
+    headers: { "Cache-Control": "max-age=" + bucket.periodSec }
+  }));
+  return {
+    allowed: true,
+    retryAfterSec: 0,
+    remaining: bucket.limit - nextCount,
+    limit: bucket.limit
+  };
+}
+function rateLimitHeaders(result) {
+  return {
+    "X-RateLimit-Limit": String(result.limit),
+    "X-RateLimit-Remaining": String(Math.max(0, result.remaining))
+  };
+}
+function rateLimitedReply(message, code, result) {
+  return reply({ message, code }, 429, {
+    "Retry-After": String(result.retryAfterSec),
+    ...rateLimitHeaders(result)
+  });
+}
 function publicContributorName(firstValue, lastValue) {
   const clean = value => String(value || "")
     .replace(/[\u0000-\u001f\u007f]/g, " ")
@@ -211,6 +284,8 @@ async function getPage(pageNumber, from, to, key, salt) {
         ? "PayU rejected the reporting request (HTTP 403). Verify that Transaction Reporting API access is enabled and that the merchant credentials are authorized."
         : response.status === 401
           ? "PayU authentication failed (HTTP 401). Verify the production merchant Key/Salt pair and configured signing method."
+          : response.status === 400
+            ? "PayU rejected the reporting date range (HTTP 400). Each upstream query is limited to eight calendar days; wider public ranges are assembled from smaller segments."
           : response.status === 429
             ? "PayU rate-limited the reporting request. Please retry shortly."
             : "PayU reporting service returned HTTP " + response.status + ". Please retry later or contact PayU support."
@@ -283,6 +358,16 @@ export default {
     }
 
     const cache = caches.default;
+    const ip = clientKey(request);
+    const publicLimit = await consumeRateLimit(cache, RATE_LIMIT_BUCKETS.public, ip);
+    if (!publicLimit.allowed) {
+      return rateLimitedReply(
+        "Too many transparency requests from this client. Please wait a moment and try again.",
+        "RATE_LIMITED",
+        publicLimit
+      );
+    }
+
     const cacheUrl = new URL(url.origin + url.pathname);
     cacheUrl.searchParams.set("from", from);
     cacheUrl.searchParams.set("to", to);
@@ -290,16 +375,39 @@ export default {
     const bypassCache = cacheBypassRequested(request, url);
     if (!bypassCache) {
       const cached = await cache.match(cacheKey);
-      if (cached) return cached;
+      if (cached) {
+        const headers = new Headers(cached.headers);
+        Object.entries(rateLimitHeaders(publicLimit)).forEach(([name, value]) => headers.set(name, value));
+        return new Response(cached.body, { status: cached.status, statusText: cached.statusText, headers });
+      }
     }
+
+    if (bypassCache) {
+      const freshLimit = await consumeRateLimit(cache, RATE_LIMIT_BUCKETS.fresh, ip);
+      if (!freshLimit.allowed) {
+        return rateLimitedReply(
+          "Too many forced refresh requests. Retry after a short wait or omit fresh=1 to use the shared cache.",
+          "FRESH_RATE_LIMITED",
+          freshLimit
+        );
+      }
+    }
+
+    const payuLimit = await consumeRateLimit(cache, RATE_LIMIT_BUCKETS.payu, ip);
+    if (!payuLimit.allowed) {
+      return rateLimitedReply(
+        "PayU reporting refreshes are temporarily limited for this client. Retry shortly; the site may still show ledger.json data.",
+        "UPSTREAM_RATE_LIMITED",
+        payuLimit
+      );
+    }
+
     try {
       const all = [];
       let chunkStart = from;
       let totalPagesFetched = 0;
       while (chunkStart <= to) {
-        const chunkEnd = days(to) - days(chunkStart) > 30
-          ? new Date((days(chunkStart) + 30) * 86400000).toISOString().slice(0, 10)
-          : to;
+        const chunkEnd = segmentEnd(chunkStart, to);
         const first = await getPage(1, chunkStart, chunkEnd, env.PAYU_MERCHANT_KEY, env.PAYU_MERCHANT_SALT);
         const totalPages = Number(first.totalPages || (first.result.length ? 1 : 0));
         if (!Number.isInteger(totalPages) || totalPages < 0 || totalPages > 60) {
@@ -310,10 +418,12 @@ export default {
         for (let p = 2; p <= totalPages; p++) {
           totalPagesFetched += 1;
           if (totalPagesFetched > 100) return reply({ message: "Too many transactions to display in one request. Narrow the date range." }, 422);
+          await sleep(100);
           const next = await getPage(p, chunkStart, chunkEnd, env.PAYU_MERCHANT_KEY, env.PAYU_MERCHANT_SALT);
           all.push(...next.result);
         }
         chunkStart = new Date((days(chunkEnd) + 1) * 86400000).toISOString().slice(0, 10);
+        if (chunkStart <= to) await sleep(150);
       }
       const seen = new Set(), transactions = [];
       for (const item of all) {
@@ -339,7 +449,8 @@ export default {
       const output = reply({ range: { from, to }, summary: {
         successfulPayments: count, totalAmount, averageAmount: count ? Math.round(totalAmount / count * 100) / 100 : 0, currency: "INR"
       }, transactions, source: "PayU", statusFilter: "captured" }, 200, {
-        "Cache-Control": "public, max-age=60, s-maxage=300"
+        "Cache-Control": "public, max-age=60, s-maxage=300",
+        ...rateLimitHeaders(publicLimit)
       });
       ctx.waitUntil(cache.put(cacheKey, output.clone()));
       return bypassCache ? noStore(output) : output;

@@ -1299,6 +1299,7 @@
       </nav>
       <span class="copyright">© Juzt A Drop</span>
     </footer>
+    <script src="./assets/payu-transparency.js"></script>
     <script>
       const b = document.querySelector('#menuToggle'),
         n = document.querySelector('#siteNav');
@@ -1332,40 +1333,18 @@
         let payuIncome = 0;
 
         try {
-          const today = new Intl.DateTimeFormat('en-CA', {
-            timeZone: 'Asia/Kolkata',
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit',
-          }).format(new Date());
-          const url = new URL(
-            'https://payu-transparency.zhravann.workers.dev/api/public/transactions',
+          const PayU = window.JuztaDropPayU;
+          const today = PayU.todayIST();
+          const data = await PayU.fetchPublicTransactions(PayU.PAYU_START_DATE, today);
+          const existingRefs = new Set(
+            entries.map((entry) => PayU.referenceSuffix(entry.reference)).filter(Boolean),
           );
-          url.searchParams.set('from', '2026-11-09');
-          url.searchParams.set('to', today);
-          const response = await fetch(url, { cache: 'no-store' });
-          if (response.ok) {
-            const data = await response.json();
-            const existingRefs = new Set(
-              entries
-                .map((entry) =>
-                  String(entry.reference || '')
-                    .replace(/[^a-zA-Z0-9]/g, '')
-                    .toUpperCase()
-                    .slice(-6),
-                )
-                .filter(Boolean),
-            );
-            payuIncome = (data.transactions || [])
-              .filter((transaction) => {
-                const suffix = String(transaction.reference || '')
-                  .replace(/[^a-zA-Z0-9]/g, '')
-                  .toUpperCase()
-                  .slice(-6);
-                return !suffix || !existingRefs.has(suffix);
-              })
-              .reduce((sum, transaction) => sum + Number(transaction.amount || 0), 0);
-          }
+          payuIncome = (data.transactions || [])
+            .filter((transaction) => {
+              const suffix = PayU.referenceSuffix(transaction.reference);
+              return !suffix || !existingRefs.has(suffix);
+            })
+            .reduce((sum, transaction) => sum + Number(transaction.amount || 0), 0);
         } catch (error) {}
 
         document.querySelector('#balance').textContent = new Intl.NumberFormat('en-IN', {

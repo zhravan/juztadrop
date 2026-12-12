@@ -15,9 +15,12 @@ This directory contains the Cloudflare Worker used by the Just A Drop public led
 ## Cache behavior and troubleshooting
 
 - Successful transaction summaries are cached for up to five minutes at the Worker edge. Cache keys use only the requested `from` and `to` dates.
+- **Rate limits (per client IP):** up to 60 public API requests/minute; up to 15 PayU upstream refreshes/minute when the edge cache misses; up to 6 forced-refresh (`fresh=1` / `Cache-Control: no-cache`) requests/minute. Over-limit responses use HTTP `429` with `Retry-After` and `code` `RATE_LIMITED`, `FRESH_RATE_LIMITED`, or `UPSTREAM_RATE_LIMITED`.
+- The public site uses a short browser `sessionStorage` cache (five minutes) and coalesces duplicate in-flight requests so Home + Transparency do not hammer the Worker on each navigation.
 - Error responses use `Cache-Control: no-store` and are not cached.
 - Send `Cache-Control: no-cache` (or `Pragma: no-cache`) to bypass the Worker cache. The explicit `fresh=1` query parameter is also supported and is useful for diagnostics.
 - A successful forced-refresh request refreshes the shared edge cache, while its response to that caller is marked `no-store`.
+- PayU's reporting API accepts at most **eight calendar days** per upstream request. Wider `from`/`to` ranges on the public endpoint are fetched as consecutive segments and merged.
 - The Worker retries network errors and PayU HTTP 408, 429, and 5xx responses up to three total attempts with bounded backoff. It does not retry 400, 401, or 403 responses.
 - A failed upstream request returns a stable error `code` and, when available, `upstreamStatus`. The logs capture an allowlisted, redacted error summary and safe request headers; they never record Authorization, merchant credentials, or raw transaction data.
 
