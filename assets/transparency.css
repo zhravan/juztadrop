@@ -1,184 +1,9 @@
-/* justadrop · Transparency — distinctive neo-brutalist editorial system */
+/* justadrop · Transparency page (load ./site.css first) */
 
 :root {
-  color-scheme: light;
-  --paper: #fff6e8;
-  --paper-2: #fffdf7;
-  --ink: #1a1a1a;
-  --muted: #5c5348;
-  --line: #1a1a1a;
-  --yellow: #ffd84d;
-  --coral: #e0635a;
-  --mint: #b8e8c8;
-  --sky: #c5e4f7;
-  --green: #2d6a4f;
-  --green-soft: #e8f5ec;
-  --coral-soft: #fde8e6;
-  --shadow: 5px 5px 0 var(--ink);
-  --shadow-sm: 3px 3px 0 var(--ink);
   --shadow-press: 1px 1px 0 var(--ink);
-  --font-display: 'Darker Grotesque', system-ui, sans-serif;
-  --font-body: 'Darker Grotesque', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --radius: 10px;
-  --motion: 0.18s ease;
+  --font-display: var(--font-ui);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --motion: 0.01ms;
-  }
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  background: var(--paper);
-}
-
-body {
-  margin: 0;
-  background-color: var(--paper);
-  background-image: radial-gradient(rgba(26, 26, 26, 0.08) 1px, transparent 1px);
-  background-size: 18px 18px;
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 18px;
-  line-height: 1.45;
-  letter-spacing: -0.01em;
-}
-
-a {
-  color: inherit;
-  text-underline-offset: 3px;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-.wrap {
-  width: min(100% - 40px, 1080px);
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* ——— Site chrome ——— */
-.top {
-  position: sticky;
-  top: 14px;
-  z-index: 100;
-  margin-top: 14px;
-  min-height: 72px;
-  padding: 0 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  background: var(--paper-2);
-  border: 2px solid var(--ink);
-  border-radius: 12px;
-  box-shadow: var(--shadow-sm);
-}
-
-.brand img {
-  width: 158px;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 14px;
-  font-weight: 800;
-}
-
-.nav a {
-  padding: 8px 12px;
-  border: 2px solid transparent;
-  border-radius: 8px;
-  text-decoration: none;
-  transition: transform var(--motion), box-shadow var(--motion), background var(--motion);
-}
-
-.nav a:hover,
-.nav a.active {
-  background: var(--yellow);
-  border-color: var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
-  transform: translate(-1px, -1px);
-}
-
-.nav .cta {
-  background: var(--yellow) !important;
-  border: 2px solid var(--ink) !important;
-  box-shadow: 2px 2px 0 var(--ink);
-}
-
-.menu-toggle {
-  display: none;
-  width: 44px;
-  height: 44px;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  border: 2px solid var(--ink);
-  border-radius: 8px;
-  background: var(--yellow);
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
-}
-
-.menu-toggle span {
-  width: 18px;
-  height: 2px;
-  background: var(--ink);
-}
-
-.footer {
-  margin-top: 64px;
-  padding: 22px 0 28px;
-  border-top: 2px solid var(--ink);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: 15px;
-  color: var(--muted);
-}
-
-.footer-brand {
-  font-size: 17px;
-  font-weight: 900;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.footlinks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.footlinks a {
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.footlinks a:hover {
-  color: var(--coral);
-}
-
-/* ——— Transparency page ——— */
 .transparency {
   padding: 48px 0 56px;
 }
@@ -212,17 +37,15 @@ img {
 }
 
 .t-hero h1 {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   font-family: var(--font-display);
-  font-size: clamp(2.35rem, 5.5vw, 3.65rem);
-  font-weight: 900;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
 }
 
 .t-hero .t-lead {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: var(--text-lead, 1.0625rem);
   font-weight: 500;
   color: var(--muted);
   max-width: 28rem;
@@ -369,15 +192,15 @@ img {
 .t-metric__value {
   margin: 12px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-size: clamp(1.5rem, 3.2vw, 2.125rem);
   font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.04em;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
 }
 
 .t-metric--balance .t-metric__value {
-  font-size: clamp(2.35rem, 5vw, 3.25rem);
+  font-size: clamp(1.625rem, 3.6vw, 2.25rem);
 }
 
 .t-metric__hint {
@@ -436,7 +259,7 @@ img {
 
 .t-ledger__head h2 {
   margin: 0;
-  font-size: 1.65rem;
+  font-size: 1.375rem;
   font-weight: 900;
   letter-spacing: -0.04em;
 }
@@ -980,31 +803,8 @@ img {
 }
 
 @media (max-width: 700px) {
-  .top {
-    top: 8px;
-    margin-top: 8px;
-  }
-
-  .menu-toggle {
-    display: flex;
-  }
-
-  .nav {
-    display: none;
-    position: absolute;
-    top: calc(100% + 8px);
-    left: -2px;
-    right: -2px;
-    flex-direction: column;
-    padding: 12px;
-    border: 2px solid var(--ink);
-    border-radius: var(--radius);
-    background: var(--paper-2);
-    box-shadow: var(--shadow);
-  }
-
-  .nav.open {
-    display: flex;
+  .transparency {
+    padding: 28px 0 40px;
   }
 
   .t-hero {

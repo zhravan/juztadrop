@@ -1,7 +1,7 @@
 <samp>
 
 <p align="center">
-  <img src="assets/justadrop-logo.svg" alt="justadrop" width="260" />
+  <img src="assets/justadrop-logo.png" alt="justadrop" width="260" />
 </p>
 
 <h2 align="center">Small contributions. Shared impact.</h2>
