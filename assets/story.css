@@ -42,9 +42,9 @@
 
 .story-hero__text {
   max-width: 36rem;
-  margin: 18px 0 0;
-  font-size: 1.02rem;
-  line-height: 1.6;
+  margin: 20px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
   color: #3f3a48;
 }
 
@@ -63,7 +63,7 @@
   position: relative;
   overflow: hidden;
   margin-top: -1px;
-  padding: 8px 0 64px;
+  padding: 28px 0 72px;
   background: #f6f1fb;
   text-align: center;
 }
@@ -140,9 +140,9 @@
 
 .story-note {
   max-width: 40rem;
-  margin: 8px auto 0;
-  font-size: 0.98rem;
-  line-height: 1.55;
+  margin: 20px auto 0;
+  font-size: 1rem;
+  line-height: 1.7;
   color: #4a4458;
 }
 

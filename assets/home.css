@@ -133,9 +133,9 @@
 
 .home-hero__text {
   max-width: 38rem;
-  margin: 18px 0 0;
-  font-size: 1.02rem;
-  line-height: 1.6;
+  margin: 20px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
   color: #3f3a48;
 }
 
@@ -328,9 +328,10 @@
 }
 
 .hero-carousel__note {
-  margin: 14px 0 0;
-  font-size: 0.9rem;
-  line-height: 1.5;
+  max-width: 42rem;
+  margin: 18px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
   color: var(--home-muted);
 }
 
@@ -357,18 +358,23 @@
   font-size: clamp(1.7rem, 3vw, 2.15rem);
 }
 
+.home-steps {
+  margin-top: 12px;
+  padding-top: 8px;
+}
+
 .home-steps__grid {
   display: grid;
-  gap: 14px;
-  margin-top: 22px;
+  gap: 16px;
+  margin-top: 28px;
 }
 
 .home-step {
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr);
-  gap: 8px 12px;
+  gap: 10px 14px;
   align-items: start;
-  padding: 16px 16px 18px 8px;
+  padding: 18px 18px 20px 10px;
   border-radius: 22px;
   background: #f6f3fb;
 }
@@ -406,17 +412,18 @@
 
 .home-step p {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.5;
+  max-width: 36rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
   color: var(--home-muted);
 }
 
 .home-ledger {
   display: grid;
-  gap: 18px 20px;
+  gap: 20px 24px;
   align-items: center;
-  margin-top: 28px;
-  padding: 22px;
+  margin-top: 40px;
+  padding: 28px 26px;
   border-radius: 28px;
   background: #f3eef8;
 }
@@ -426,10 +433,10 @@
 }
 
 .home-ledger__copy p {
-  margin: 10px 0 0;
+  margin: 14px 0 0;
   max-width: 36rem;
-  font-size: 0.95rem;
-  line-height: 1.55;
+  font-size: 0.98rem;
+  line-height: 1.7;
   color: #4a4458;
 }
 

@@ -127,6 +127,60 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Reading copy: justify on wider screens only. Short UI labels stay left. */
+p,
+.lead,
+.t-lead,
+.prose,
+dd,
+blockquote {
+  text-wrap: pretty;
+}
+
+@media (min-width: 640px) {
+  p,
+  .lead,
+  .t-lead,
+  .prose,
+  dd,
+  blockquote {
+    text-align: justify;
+    text-align-last: start;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+}
+
+.eyebrow,
+.home-eyebrow,
+.home-footer__tagline,
+.home-stat__value,
+.home-stat__label,
+.t-metric__value,
+.t-metric__label,
+.t-tx__subtitle,
+.t-tx__title,
+.t-day-group__title,
+.hero-carousel__count,
+.hero-carousel__slide figcaption,
+.upi-payee__label,
+.stat-meta,
+.home-ledger__meta,
+.t-ledger-status,
+.payu-status,
+.form-error,
+.form-status,
+.form-hint,
+.upi-payee__id,
+.join-help a,
+.section--center p,
+.section--center .lead {
+  text-align: start !important;
+  text-align-last: auto;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
 @media (min-width: 768px) {
   body {
     font-size: 1.0625rem;
@@ -487,9 +541,9 @@ h4 {
 
 .lead,
 .t-lead {
-  margin: 0.75rem 0 0;
+  margin: 0.85rem 0 0;
   font-size: var(--text-lead);
-  line-height: 1.6;
+  line-height: 1.7;
   color: var(--muted);
   max-width: var(--max-read);
 }
@@ -497,11 +551,11 @@ h4 {
 .prose {
   max-width: var(--max-read);
   color: var(--muted);
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 .prose p {
-  margin: 0 0 1rem;
+  margin: 0 0 1.15rem;
 }
 
 .prose p:last-child {
