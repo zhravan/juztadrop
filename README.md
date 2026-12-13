@@ -35,12 +35,14 @@ This repository contains the website and its public transparency layer. Built wi
 │   ├── css/                   # Shared and page styles
 │   ├── js/                    # Site scripts
 │   └── images/
-│       ├── stories/           # Carousel / cause photos
+│       ├── stories/           # Cause / story photos
+│       ├── initiatives/       # Initiative posters
 │       ├── pages/             # Page-specific photos
 │       └── archive/           # Unused assets (not linked)
 ├── data/
 │   ├── ledger/                # Verified ledger (summary + yearly shards)
 │   ├── ledger.json            # Deprecated pointer to ledger/
+│   ├── initiatives/           # Featured / past initiatives (summary + yearly shards)
 │   └── payment-links.json     # Payment-link activity labels
 ├── workers/
 │   └── payu-transparency/     # Payment reporting Worker (not published to Pages)

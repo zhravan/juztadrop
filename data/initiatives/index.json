@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "description": "Published initiative shards by season start year. Covers drives, causes, campaigns, and other community efforts. Homepage uses summary.json for featured ids, then loads year files listed here.",
+  "years": [2026]
+}

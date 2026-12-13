@@ -169,32 +169,14 @@
         </div>
       </section>
 
-      <section class="home-feature wrap-block" aria-labelledby="driveTitle">
-        <h2 id="driveTitle">Featured community drive</h2>
-        <p class="home-feature__season">Secret Santa 2026–27</p>
-        <p>
-          Like every year, the community is running Secret Santa with blanket distribution, grocery support, and
-          other seasonal help for people who are less privileged. Contributions and spending for this drive will be
-          published on the ledger as they are verified.
+      <section class="home-feature wrap-block" aria-labelledby="initiativeTitle">
+        <h2 id="initiativeTitle">Initiatives</h2>
+        <p class="home-feature__intro">
+          Seasonal drives, causes, and other community support: active now, or already completed.
         </p>
-        <ul class="home-feature__list">
-          <li>Blanket distribution</li>
-          <li>Grocery support</li>
-          <li>Other seasonal activities</li>
-        </ul>
-        <div class="home-feature__actions">
-          <a class="home-ledger__link" href="./contribute.html#give-financial">Contribute to the drive →</a>
-          <a class="home-ledger__link" href="./transparency.html">See the public ledger →</a>
+        <div id="homeInitiatives" aria-live="polite" aria-busy="true">
+          <p class="home-feature__empty">Loading initiatives…</p>
         </div>
-      </section>
-
-      <section class="home-impact wrap-block" aria-labelledby="impactTitle">
-        <h2 id="impactTitle">Impact so far</h2>
-        <p>
-          Documented activities and outcomes will appear here with real photographs and receipts. Illustrative images
-          will be labelled until those materials are ready.
-        </p>
-        <p class="home-feature__empty">Impact stories will be added as drives are documented.</p>
       </section>
 
       <section class="home-ledger" aria-labelledby="fundsTitle">
@@ -288,6 +270,8 @@
     <script src="./assets/js/payu-transparency.js" defer></script>
     <script src="./assets/js/funds.js" defer></script>
     <script src="./assets/js/home-funds.js" defer></script>
+    <script src="./assets/js/initiatives.js" defer></script>
+    <script src="./assets/js/home-initiatives.js" defer></script>
     <script src="./assets/js/site-nav.js" defer></script>
   </body>
 </html>

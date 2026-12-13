@@ -25,6 +25,8 @@ jobs:
           node --check assets/js/funds.js
           node --check assets/js/home-funds.js
           node --check assets/js/payu-transparency.js
+          node --check assets/js/initiatives.js
+          node --check assets/js/home-initiatives.js
 
       - name: Validate public ledger and Wrangler configuration
         run: |
@@ -134,11 +136,75 @@ jobs:
           stub = json.loads(Path("data/ledger.json").read_text())
           assert stub.get("deprecated") is True, "data/ledger.json should remain a deprecated pointer stub"
 
+          initiatives_index = json.loads(Path("data/initiatives/index.json").read_text())
+          initiatives_summary = json.loads(Path("data/initiatives/summary.json").read_text())
+          assert initiatives_index.get("schema_version") == 1, "Unsupported initiatives index schema_version"
+          assert initiatives_summary.get("schema_version") == 1, "Unsupported initiatives summary schema_version"
+          initiative_years = initiatives_index.get("years")
+          assert isinstance(initiative_years, list) and initiative_years, "initiatives index.years must be a non-empty array"
+          featured_ids = initiatives_summary.get("featured_ids")
+          assert isinstance(featured_ids, list), "initiatives summary.featured_ids must be an array"
+          featured_ids = [str(item).strip() for item in featured_ids if str(item).strip()]
+          assert len(featured_ids) == len(set(featured_ids)), "initiatives summary.featured_ids must be unique"
+
+          all_initiatives = []
+          seen_initiative_ids = set()
+          for year in initiative_years:
+              assert isinstance(year, int) or str(year).isdigit(), f"initiatives year {year!r} is invalid"
+              year_int = int(year)
+              shard_path = Path(f"data/initiatives/{year_int}.json")
+              assert shard_path.exists(), f"Missing initiatives shard for {year_int}"
+              shard = json.loads(shard_path.read_text())
+              assert shard.get("schema_version") == 1, f"Unsupported initiatives schema in {year_int}.json"
+              assert int(shard.get("year")) == year_int, f"initiatives/{year_int}.json year mismatch"
+              initiatives = shard.get("initiatives")
+              assert isinstance(initiatives, list), f"initiatives/{year_int}.json initiatives must be an array"
+              for index, item in enumerate(initiatives):
+                  where = f"initiatives/{year_int}.json initiatives[{index}]"
+                  assert isinstance(item, dict), f"{where} must be an object"
+                  item_id = str(item.get("id") or "").strip()
+                  assert item_id, f"{where}.id is required"
+                  assert item_id not in seen_initiative_ids, f"Duplicate initiative id: {item_id}"
+                  seen_initiative_ids.add(item_id)
+                  status = str(item.get("status") or "").strip()
+                  assert status in {"featured", "past", "draft"}, f"{where}.status is invalid"
+                  assert isinstance(item.get("title"), str) and item["title"].strip(), f"{where}.title is required"
+                  assert isinstance(item.get("summary"), str) and item["summary"].strip(), f"{where}.summary is required"
+                  kind = item.get("kind")
+                  if kind is not None:
+                      assert isinstance(kind, str) and kind.strip(), f"{where}.kind must be a non-empty string when set"
+                  activities = item.get("activities")
+                  assert isinstance(activities, list) and activities, f"{where}.activities must be a non-empty array"
+                  assert all(isinstance(entry, str) and entry.strip() for entry in activities), f"{where}.activities entries must be non-empty strings"
+                  starts_on = item.get("starts_on")
+                  assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(starts_on or "")), f"{where}.starts_on must use YYYY-MM-DD"
+                  ends_on = item.get("ends_on")
+                  if ends_on is not None:
+                      assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(ends_on)), f"{where}.ends_on must use YYYY-MM-DD or null"
+                  poster = item.get("poster")
+                  if poster is not None:
+                      assert isinstance(poster, dict), f"{where}.poster must be an object"
+                      src = str(poster.get("src") or "").strip()
+                      assert src, f"{where}.poster.src is required"
+                      assert src.startswith(("./", "/", "https://")), f"{where}.poster.src must be a site-relative or https path"
+                      if src.startswith("./") or src.startswith("/"):
+                          local = Path(src[2:] if src.startswith("./") else src.lstrip("/"))
+                          assert local.exists(), f"{where}.poster.src file missing: {local}"
+                      assert isinstance(poster.get("alt"), str) and poster["alt"].strip(), f"{where}.poster.alt is required"
+                  all_initiatives.append(item)
+
+          assert int(initiatives_summary.get("initiative_count") or -1) == len(all_initiatives), "initiatives summary.initiative_count must match shard count"
+          initiative_by_id = {str(item["id"]).strip(): item for item in all_initiatives}
+          for featured_id in featured_ids:
+              assert featured_id in initiative_by_id, f"featured initiative id missing from shards: {featured_id}"
+              assert initiative_by_id[featured_id].get("status") == "featured", f"featured id {featured_id} must have status featured"
+
           assert config.get("name") == "payu-transparency", "Unexpected Worker name"
           assert config.get("main") == "./src/index.js", "Unexpected Worker entry point"
           required_secrets = set(config.get("secrets", {}).get("required", []))
           assert required_secrets == {"PAYU_MERCHANT_KEY", "PAYU_MERCHANT_SALT"}, "Declare the expected secret names only"
           print(f"Validated {len(verified)} verified ledger entries across {len(years)} year shard(s).")
+          print(f"Validated {len(all_initiatives)} initiative(s) across {len(initiative_years)} year shard(s).")
           PY
 
       - name: Ensure local secret files are not tracked

@@ -232,7 +232,7 @@
     if (!payuSkipped && payuOk) {
       metaParts.push(
         provisionalPayuReceived > 0
-          ? 'Payments captured (provisional): ' + money(provisionalPayuReceived) + ' — not in verified totals'
+          ? 'Payments captured (provisional): ' + money(provisionalPayuReceived) + ' (not in verified totals)'
           : 'Payment feed checked; no provisional rows',
       );
     }

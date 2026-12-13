@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "year": 2026,
+  "initiatives": [
+    {
+      "id": "secret-santa-2026-27",
+      "status": "featured",
+      "kind": "seasonal_drive",
+      "season": "2026–27",
+      "title": "Secret Santa 2026–27",
+      "summary": "Like every year, the community is running Secret Santa with blanket distribution, grocery support, and other seasonal help for people who are less privileged. Contributions and spending for this initiative will be published on the ledger as they are verified.",
+      "activities": [
+        "Blanket distribution",
+        "Grocery support",
+        "Other seasonal activities"
+      ],
+      "starts_on": "2026-12-01",
+      "ends_on": null,
+      "activity_key": "secret-santa-2026",
+      "contribute_href": "./contribute.html#give-financial",
+      "ledger_href": "./transparency.html",
+      "poster": {
+        "src": "./assets/images/initiatives/secret-santa-2026-27.jpg",
+        "alt": "Blankets folded for a winter community distribution.",
+        "caption": "Illustrative image for Secret Santa blanket support. Official event poster to be published.",
+        "illustrative": true
+      }
+    }
+  ]
+}
