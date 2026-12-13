@@ -21,7 +21,7 @@ python3 -m http.server 8000
 
 Visit <http://localhost:8000>.
 
-Keep new files in the existing layout: page HTML at the repo root, styles in `assets/css/`, scripts in `assets/js/`, brand marks in `assets/brand/`, photos in `assets/images/`, and public JSON in `data/`. The Cloudflare Worker stays under `workers/payu-transparency/` and is not part of the GitHub Pages artifact.
+Keep new files in the existing layout: page HTML at the repo root, styles in `assets/css/`, scripts in `assets/js/`, brand marks in `assets/brand/`, photos in `assets/images/`, and public JSON in `data/`. Verified ledger rows go in `data/ledger/YYYY.json` with matching totals in `data/ledger/summary.json` (see [`data/ledger/README.md`](data/ledger/README.md)). The Cloudflare Worker stays under `workers/payu-transparency/` and is not part of the GitHub Pages artifact.
 
 The Cloudflare Worker is a separate project under `workers/payu-transparency/`. Follow its [README](workers/payu-transparency/README.md) for local development. Never use production credentials in a development environment.
 
@@ -39,8 +39,10 @@ The Cloudflare Worker is a separate project under `workers/payu-transparency/`. 
 Run the checks relevant to your changes:
 
 ```sh
-# Validate the public ledger JSON
-python3 -m json.tool data/ledger.json > /dev/null
+# Validate the public ledger JSON shards
+python3 -m json.tool data/ledger/summary.json > /dev/null
+python3 -m json.tool data/ledger/index.json > /dev/null
+python3 -m json.tool data/ledger/2026.json > /dev/null
 
 # Validate the Cloudflare Worker JavaScript syntax
 node --check workers/payu-transparency/src/index.js
@@ -59,7 +61,7 @@ The GitHub Actions validation workflow runs on pushes and pull requests. The Pag
 
 ## Public-data and privacy rules
 
-This repository is public, and GitHub Pages publishes the website files, including `data/ledger.json`, to everyone.
+This repository is public, and GitHub Pages publishes the website files, including `data/ledger/`, to everyone.
 
 - Never commit PayU merchant keys or salts, Cloudflare API tokens, passwords, private keys, `.env` files or real `.dev.vars` files.
 - Never put secrets in HTML, JavaScript, JSON, workflow files, issue comments, screenshots or commit messages.

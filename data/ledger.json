@@ -1,36 +1,7 @@
 {
   "schema_version": 1,
-  "currency": "INR",
-  "updated_at": "2026-12-13T18:26:30+05:30",
-  "notes": "Set updated_at to an ISO timestamp when reconciled entries are published. Expense rows must include proof_url.",
-  "entries": [
-    {
-      "id": "income-2026-12-13-32304039442",
-      "type": "income",
-      "status": "verified",
-      "date": "2026-12-13",
-      "amount": 100,
-      "currency": "INR",
-      "contributor": "Anonymous contributor",
-      "activity": "Community contribution",
-      "paymentMode": "PAYU",
-      "reference": "PAY-••••039442",
-      "source": "ledger",
-      "notes": "Reconciled from PayU transaction ID ending 039442."
-    },
-    {
-      "id": "income-2026-11-09-31753910131",
-      "type": "income",
-      "status": "verified",
-      "date": "2026-11-09",
-      "amount": 30,
-      "currency": "INR",
-      "contributor": "Anonymous contributor",
-      "activity": "Community contribution",
-      "paymentMode": "PAYU",
-      "reference": "PAY-••••910131",
-      "source": "ledger",
-      "notes": "Reconciled from PayU transaction ID ending 910131."
-    }
-  ]
+  "deprecated": true,
+  "message": "The public ledger is split under data/ledger/. Use summary.json for verified totals and YYYY.json for entries.",
+  "summary": "./ledger/summary.json",
+  "index": "./ledger/index.json"
 }

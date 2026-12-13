@@ -20,6 +20,12 @@ jobs:
       - name: Check Worker JavaScript syntax
         run: node --check workers/payu-transparency/src/index.js
 
+      - name: Check shared funds module syntax
+        run: |
+          node --check assets/js/funds.js
+          node --check assets/js/home-funds.js
+          node --check assets/js/payu-transparency.js
+
       - name: Validate public ledger and Wrangler configuration
         run: |
           python3 - <<'PY'
@@ -27,7 +33,24 @@ jobs:
           import re
           from pathlib import Path
 
-          ledger = json.loads(Path("data/ledger.json").read_text())
+          def reference_suffix(value):
+              return re.sub(r"[^a-zA-Z0-9]", "", str(value or "")).upper()[-6:]
+
+          def validate_entry(entry, where, seen_ids):
+              assert isinstance(entry, dict), f"{where} must be an object"
+              assert entry.get("type") in {"income", "expense"}, f"{where}.type is invalid"
+              assert entry.get("status") in {"verified", "pending", "failed", "refunded"}, f"{where}.status is invalid"
+              assert isinstance(entry.get("id"), str) and entry["id"].strip(), f"{where}.id is required"
+              assert entry["id"] not in seen_ids, f"Duplicate public ledger id: {entry['id']}"
+              seen_ids.add(entry["id"])
+              assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(entry.get("date", ""))), f"{where}.date must use YYYY-MM-DD"
+              amount = entry.get("amount")
+              assert isinstance(amount, (int, float)) and not isinstance(amount, bool) and amount >= 0, f"{where}.amount must be a non-negative number"
+              if entry.get("type") == "expense" and entry.get("status") == "verified":
+                  proof = entry.get("proof_url")
+                  assert isinstance(proof, str) and proof.strip(), f"{where}.proof_url is required for verified expenses"
+                  assert proof.startswith("https://"), f"{where}.proof_url must be an https URL"
+
           links_path = Path("data/payment-links.json")
           if links_path.exists():
               payment_links = json.loads(links_path.read_text())
@@ -45,37 +68,77 @@ jobs:
 
           config = json.loads(Path("workers/payu-transparency/wrangler.jsonc").read_text())
 
-          assert ledger.get("schema_version") == 1, "Unsupported ledger schema_version"
-          assert ledger.get("currency") == "INR", "The public ledger currency must be INR"
-          assert isinstance(ledger.get("entries"), list), "ledger.entries must be an array"
+          index = json.loads(Path("data/ledger/index.json").read_text())
+          summary = json.loads(Path("data/ledger/summary.json").read_text())
+          assert index.get("schema_version") == 1, "Unsupported ledger index schema_version"
+          assert summary.get("schema_version") == 1, "Unsupported ledger summary schema_version"
+          assert summary.get("currency") == "INR", "The public ledger currency must be INR"
+          years = index.get("years")
+          assert isinstance(years, list) and years, "ledger index.years must be a non-empty array"
+
+          updated_at = summary.get("updated_at")
+          if updated_at is not None:
+              assert isinstance(updated_at, str) and updated_at.strip(), "summary.updated_at must be an ISO string or null"
+              assert re.match(r"^\d{4}-\d{2}-\d{2}T", updated_at), "summary.updated_at must look like an ISO timestamp"
 
           seen_ids = set()
-          updated_at = ledger.get("updated_at")
-          if updated_at is not None:
-              assert isinstance(updated_at, str) and updated_at.strip(), "ledger.updated_at must be an ISO string or null"
-              assert re.match(r"^\d{4}-\d{2}-\d{2}T", updated_at), "ledger.updated_at must look like an ISO timestamp"
+          all_entries = []
+          for year in years:
+              assert isinstance(year, int) or str(year).isdigit(), f"ledger year {year!r} is invalid"
+              year_int = int(year)
+              shard_path = Path(f"data/ledger/{year_int}.json")
+              assert shard_path.exists(), f"Missing ledger shard for {year_int}"
+              shard = json.loads(shard_path.read_text())
+              assert shard.get("schema_version") == 1, f"{shard_path}: unsupported schema_version"
+              assert int(shard.get("year")) == year_int, f"{shard_path}: year field mismatch"
+              assert shard.get("currency") == "INR", f"{shard_path}: currency must be INR"
+              entries = shard.get("entries")
+              assert isinstance(entries, list), f"{shard_path}: entries must be an array"
+              for index_entry, entry in enumerate(entries):
+                  where = f"{shard_path}.entries[{index_entry}]"
+                  validate_entry(entry, where, seen_ids)
+                  assert str(entry["date"]).startswith(f"{year_int}-"), f"{where}.date must fall in {year_int}"
+                  all_entries.append(entry)
 
-          for index, entry in enumerate(ledger["entries"]):
-              where = f"ledger.entries[{index}]"
-              assert isinstance(entry, dict), f"{where} must be an object"
-              assert entry.get("type") in {"income", "expense"}, f"{where}.type is invalid"
-              assert entry.get("status") in {"verified", "pending", "failed", "refunded"}, f"{where}.status is invalid"
-              assert isinstance(entry.get("id"), str) and entry["id"].strip(), f"{where}.id is required"
-              assert entry["id"] not in seen_ids, f"Duplicate public ledger id: {entry['id']}"
-              seen_ids.add(entry["id"])
-              assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(entry.get("date", ""))), f"{where}.date must use YYYY-MM-DD"
-              amount = entry.get("amount")
-              assert isinstance(amount, (int, float)) and not isinstance(amount, bool) and amount >= 0, f"{where}.amount must be a non-negative number"
-              if entry.get("type") == "expense" and entry.get("status") == "verified":
-                  proof = entry.get("proof_url")
-                  assert isinstance(proof, str) and proof.strip(), f"{where}.proof_url is required for verified expenses"
-                  assert proof.startswith("https://"), f"{where}.proof_url must be an https URL"
+          verified = [
+              entry
+              for entry in all_entries
+              if entry.get("status") == "verified" and entry.get("type") in {"income", "expense"}
+          ]
+          received = sum(float(entry["amount"]) for entry in verified if entry["type"] == "income")
+          spent = sum(float(entry["amount"]) for entry in verified if entry["type"] == "expense")
+          balance = received - spent
+
+          summary_verified = summary.get("verified") or {}
+          assert abs(float(summary_verified.get("received", -1)) - received) < 0.001, "summary.verified.received does not match year shards"
+          assert abs(float(summary_verified.get("spent", -1)) - spent) < 0.001, "summary.verified.spent does not match year shards"
+          assert abs(float(summary_verified.get("balance", -1)) - balance) < 0.001, "summary.verified.balance does not match year shards"
+          assert int(summary.get("entry_count", -1)) == len(verified), "summary.entry_count does not match verified rows"
+
+          expected_suffixes = sorted(
+              {
+                  reference_suffix(entry.get("reference"))
+                  for entry in verified
+                  if reference_suffix(entry.get("reference"))
+              }
+          )
+          actual_suffixes = sorted(
+              {
+                  reference_suffix(value)
+                  for value in (summary.get("reference_suffixes") or [])
+                  if reference_suffix(value)
+              }
+          )
+          assert actual_suffixes == expected_suffixes, "summary.reference_suffixes must match verified ledger references"
+
+          stub = json.loads(Path("data/ledger.json").read_text())
+          assert stub.get("deprecated") is True, "data/ledger.json should remain a deprecated pointer stub"
 
           assert config.get("name") == "payu-transparency", "Unexpected Worker name"
           assert config.get("main") == "./src/index.js", "Unexpected Worker entry point"
           required_secrets = set(config.get("secrets", {}).get("required", []))
           assert required_secrets == {"PAYU_MERCHANT_KEY", "PAYU_MERCHANT_SALT"}, "Declare the expected secret names only"
-          print(f"Validated {len(ledger['entries'])} ledger entries and Wrangler configuration.")
+          print(f"Validated {len(verified)} verified ledger entries across {len(years)} year shard(s).")
           PY
 
       - name: Ensure local secret files are not tracked

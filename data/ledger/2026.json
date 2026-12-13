@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "year": 2026,
+  "currency": "INR",
+  "entries": [
+    {
+      "id": "income-2026-12-13-32304039442",
+      "type": "income",
+      "status": "verified",
+      "date": "2026-12-13",
+      "amount": 100,
+      "currency": "INR",
+      "contributor": "Anonymous contributor",
+      "activity": "Community contribution",
+      "paymentMode": "PAYU",
+      "reference": "PAY-••••039442",
+      "source": "ledger",
+      "notes": "Reconciled from PayU transaction ID ending 039442."
+    },
+    {
+      "id": "income-2026-11-09-31753910131",
+      "type": "income",
+      "status": "verified",
+      "date": "2026-11-09",
+      "amount": 30,
+      "currency": "INR",
+      "contributor": "Anonymous contributor",
+      "activity": "Community contribution",
+      "paymentMode": "PAYU",
+      "reference": "PAY-••••910131",
+      "source": "ledger",
+      "notes": "Reconciled from PayU transaction ID ending 910131."
+    }
+  ]
+}

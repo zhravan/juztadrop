@@ -25,7 +25,10 @@
   async function load() {
     setBusy(true);
     try {
-      const snapshot = await Funds.loadFundSnapshot({ PayU: window.justadropPayU });
+      const snapshot = await Funds.loadFundSnapshot({
+        PayU: window.justadropPayU,
+        includeEntries: false,
+      });
       if (!snapshot.ledgerOk && !snapshot.payuOk) {
         setError('Totals could not be loaded. Open Transparency for the ledger.');
         return;

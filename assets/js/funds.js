@@ -1,10 +1,12 @@
 /**
  * Shared fund totals for Just A Drop.
- * Verified ledger rows are the published source of truth.
- * PayU captured payments are provisional until reconciled into the ledger.
+ * Verified totals come from data/ledger/summary.json.
+ * Entry history is sharded by year under data/ledger/YYYY.json.
+ * PayU captured payments are provisional until reconciled into a year file.
  */
 (function (global) {
-  const LEDGER_URL = './data/ledger.json';
+  const LEDGER_SUMMARY_URL = './data/ledger/summary.json';
+  const LEDGER_INDEX_URL = './data/ledger/index.json';
 
   function money(value) {
     return new Intl.NumberFormat('en-IN', {
@@ -62,10 +64,17 @@
       .reduce((sum, entry) => sum + Number(entry.amount || 0), 0);
   }
 
-  function mapPayuTransactions(transactions, ledgerEntries, PayU) {
+  function mapPayuTransactions(transactions, ledgerEntries, PayU, extraSuffixes) {
     const ledgerRefs = new Set(
       ledgerEntries.map((entry) => referenceSuffix(entry.reference, PayU)).filter(Boolean),
     );
+    (Array.isArray(extraSuffixes) ? extraSuffixes : []).forEach((suffix) => {
+      const normalized = String(suffix || '')
+        .replace(/[^a-zA-Z0-9]/g, '')
+        .toUpperCase()
+        .slice(-6);
+      if (normalized) ledgerRefs.add(normalized);
+    });
     return (Array.isArray(transactions) ? transactions : [])
       .filter((transaction) => {
         const suffix = referenceSuffix(transaction.reference, PayU);
@@ -91,16 +100,46 @@
       );
   }
 
-  async function loadLedger() {
-    const response = await fetch(LEDGER_URL, { cache: 'no-store' });
-    if (!response.ok) throw new Error('Published ledger is unavailable.');
-    const data = await response.json();
+  async function fetchJson(url) {
+    const response = await fetch(url, { cache: 'no-store' });
+    if (!response.ok) throw new Error('Failed to load ' + url);
+    return response.json();
+  }
+
+  async function loadSummary() {
+    const data = await fetchJson(LEDGER_SUMMARY_URL);
+    const verified = data.verified || {};
+    const received = Number(verified.received);
+    const spent = Number(verified.spent);
+    const balance =
+      verified.balance != null ? Number(verified.balance) : received - spent;
     return {
       currency: data.currency || 'INR',
       updatedAt: data.updated_at || null,
-      entries: filterVerifiedLedgerEntries(data.entries),
+      entryCount: Number(data.entry_count) || 0,
+      referenceSuffixes: Array.isArray(data.reference_suffixes) ? data.reference_suffixes : [],
+      verified: {
+        received: Number.isFinite(received) ? received : 0,
+        spent: Number.isFinite(spent) ? spent : 0,
+        balance: Number.isFinite(balance) ? balance : 0,
+      },
       raw: data,
     };
+  }
+
+  async function loadLedgerEntries(options = {}) {
+    const index = await fetchJson(LEDGER_INDEX_URL);
+    const years = Array.isArray(index.years) ? index.years : [];
+    const wanted = options.years
+      ? years.filter((year) => options.years.includes(Number(year)))
+      : years;
+    const shards = await Promise.all(
+      wanted.map(async (year) => {
+        const data = await fetchJson('./data/ledger/' + year + '.json');
+        return filterVerifiedLedgerEntries(data.entries);
+      }),
+    );
+    return shards.flat();
   }
 
   async function loadPayu(PayU) {
@@ -121,35 +160,45 @@
   }
 
   /**
-   * @returns {Promise<{
-   *   ledgerOk: boolean,
-   *   payuOk: boolean,
-   *   payuSkipped: boolean,
-   *   ledgerUpdatedAt: string|null,
-   *   payuCheckedAt: string|null,
-   *   ledgerEntries: object[],
-   *   payuEntries: object[],
-   *   entries: object[],
-   *   verified: { received: number, spent: number, balance: number },
-   *   provisionalPayuReceived: number,
-   *   warnings: string[],
-   *   metaLine: string
-   * }>}
+   * @param {{ PayU?: object, includeEntries?: boolean }} options
+   * includeEntries defaults to true (Transparency). Homepage can pass false and
+   * still get provisional PayU via summary reference_suffixes.
    */
   async function loadFundSnapshot(options = {}) {
     const PayU = options.PayU || global.justadropPayU;
+    const includeEntries = options.includeEntries !== false;
     const warnings = [];
     let ledgerOk = false;
     let ledgerUpdatedAt = null;
     let ledgerEntries = [];
+    let summarySuffixes = [];
+    let verified = { received: 0, spent: 0, balance: 0 };
 
     try {
-      const ledger = await loadLedger();
-      ledgerEntries = ledger.entries;
-      ledgerUpdatedAt = ledger.updatedAt;
+      const summary = await loadSummary();
+      verified = summary.verified;
+      ledgerUpdatedAt = summary.updatedAt;
+      summarySuffixes = summary.referenceSuffixes;
       ledgerOk = true;
     } catch (error) {
-      warnings.push('published ledger incomplete');
+      warnings.push('published ledger summary incomplete');
+    }
+
+    if (includeEntries) {
+      try {
+        ledgerEntries = await loadLedgerEntries();
+        if (!ledgerOk) {
+          verified = {
+            received: sumByType(ledgerEntries, 'income'),
+            spent: sumByType(ledgerEntries, 'expense'),
+            balance: 0,
+          };
+          verified.balance = verified.received - verified.spent;
+          ledgerOk = true;
+        }
+      } catch (error) {
+        warnings.push('published ledger history incomplete');
+      }
     }
 
     let payuOk = false;
@@ -170,9 +219,7 @@
       warnings.push('PayU payment feed unavailable');
     }
 
-    const payuEntries = mapPayuTransactions(payuRaw, ledgerEntries, PayU);
-    const verifiedReceived = sumByType(ledgerEntries, 'income');
-    const verifiedSpent = sumByType(ledgerEntries, 'expense');
+    const payuEntries = mapPayuTransactions(payuRaw, ledgerEntries, PayU, summarySuffixes);
     const provisionalPayuReceived = sumByType(payuEntries, 'income');
 
     const metaParts = [];
@@ -200,11 +247,7 @@
       ledgerEntries,
       payuEntries,
       entries: [...ledgerEntries, ...payuEntries],
-      verified: {
-        received: verifiedReceived,
-        spent: verifiedSpent,
-        balance: verifiedReceived - verifiedSpent,
-      },
+      verified,
       provisionalPayuReceived,
       warnings,
       metaLine: metaParts.join(' · ') || 'Totals unavailable.',
@@ -217,6 +260,8 @@
     money,
     formatIst,
     loadFundSnapshot,
+    loadSummary,
+    loadLedgerEntries,
     filterVerifiedLedgerEntries,
     mapPayuTransactions,
     referenceSuffix,

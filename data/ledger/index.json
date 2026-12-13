@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "description": "Published ledger shards by year. Homepage uses summary.json; Transparency loads year files listed here.",
+  "years": [2026]
+}

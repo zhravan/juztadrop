@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "currency": "INR",
+  "updated_at": "2026-12-13T18:26:30+05:30",
+  "entry_count": 2,
+  "verified": {
+    "received": 130,
+    "spent": 0,
+    "balance": 130
+  },
+  "reference_suffixes": ["039442", "910131"],
+  "notes": "Keep verified totals and reference_suffixes in sync with yearly shard files. CI checks this."
+}
