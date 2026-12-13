@@ -385,6 +385,7 @@
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
+  color: var(--charcoal);
 }
 
 .t-tx {
@@ -433,6 +434,7 @@
   font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 600;
+  color: var(--charcoal);
 }
 
 .t-tx__subtitle {
