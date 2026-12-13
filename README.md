@@ -29,6 +29,7 @@ This repository contains the website and its public transparency layer. Built wi
 ├── story.html                 # Our Story
 ├── transparency.html          # Public ledger
 ├── contribute.html            # Volunteer / contribute
+├── security.html              # Security policy
 ├── updates.html               # Community updates (draft)
 ├── assets/
 │   ├── brand/                 # Logo, favicons

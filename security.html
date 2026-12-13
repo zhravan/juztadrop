@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#4a1874" />
+    <link rel="icon" type="image/png" href="./assets/brand/justadrop-favicon-32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="./assets/brand/justadrop-favicon.png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="./assets/brand/justadrop-apple-touch-icon.png" />
+    <meta
+      name="description"
+      content="How to report a vulnerability for Just A Drop, and the boundaries for security testing."
+    />
+    <title>Security | Just A Drop</title>
+    <link rel="canonical" href="https://zhravan.github.io/juztadrop/security.html" />
+    <meta property="og:site_name" content="Just A Drop" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Security | Just A Drop" />
+    <meta
+      property="og:description"
+      content="How to report a vulnerability for Just A Drop, and the boundaries for security testing."
+    />
+    <meta property="og:url" content="https://zhravan.github.io/juztadrop/security.html" />
+    <meta property="og:image" content="https://zhravan.github.io/juztadrop/assets/brand/justadrop-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/site.css" />
+    <link rel="stylesheet" href="./assets/css/home.css" />
+    <link rel="stylesheet" href="./assets/css/security.css" />
+  </head>
+  <body class="home security">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="top">
+      <div class="wrap top__inner">
+        <a class="brand" href="./" aria-label="Just A Drop home">
+          <span class="brand__mark">
+            <img src="./assets/brand/justadrop-logo.png" alt="" width="1024" height="799" decoding="async" />
+          </span>
+          <span class="brand__word">Just A Drop</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav" id="siteNav" aria-label="Primary">
+          <a href="./">Home</a>
+          <a href="./story.html">Our Story</a>
+          <a href="./transparency.html">Transparency</a>
+          <a href="./contribute.html">Volunteer</a>
+          <a href="./contribute.html#give-financial" class="nav-cta">
+            <svg class="nav-cta__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4.6-7 9-7 9z" />
+            </svg>
+            Contribute
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap" id="main-content">
+      <header class="security-hero" aria-labelledby="securityTitle">
+        <p class="home-eyebrow">Trust</p>
+        <h1 id="securityTitle">Security</h1>
+        <p class="security-hero__text">
+          How to report a vulnerability for this website and Worker, and what stays out of scope for testing.
+        </p>
+      </header>
+
+      <div class="security-body">
+        <section class="security-block" aria-labelledby="supportedTitle">
+          <h2 id="supportedTitle">Supported code</h2>
+          <p>
+            Security reports are welcome for the current default branch and the live website or Worker configuration
+            maintained by this project.
+          </p>
+        </section>
+
+        <section class="security-block" aria-labelledby="reportTitle">
+          <h2 id="reportTitle">Reporting a vulnerability</h2>
+          <p>
+            <strong>Please do not report exploitable security vulnerabilities in a public GitHub issue, discussion,
+            or pull request.</strong>
+          </p>
+          <p>
+            Prefer GitHub's private vulnerability reporting for the repository when it is enabled. Otherwise email
+            <a href="mailto:justadrop2020@gmail.com?subject=%5BSecurity%5D%20justadrop%20vulnerability%20report"
+              >justadrop2020@gmail.com</a
+            >
+            with the subject line
+            <code>[Security] justadrop vulnerability report</code>.
+          </p>
+          <p>Include, where possible:</p>
+          <ul>
+            <li>A short description of the issue and its potential impact.</li>
+            <li>The affected page, file, endpoint, or component.</li>
+            <li>Minimal reproduction steps or a proof of concept that does not access real users' data.</li>
+            <li>Any suggested mitigation.</li>
+          </ul>
+          <p>
+            Please do not include real payment credentials, payment details, personal data, or other secrets in the
+            report. Redact tokens, request headers, and identifiers from screenshots and logs.
+          </p>
+          <p>
+            We will review reports and coordinate a fix and disclosure with the reporter. Please allow maintainers
+            time to investigate before sharing details publicly. There is no guaranteed response or remediation SLA.
+          </p>
+          <div class="btn-group security-actions">
+            <a class="btn btn--primary" href="mailto:justadrop2020@gmail.com?subject=%5BSecurity%5D%20justadrop%20vulnerability%20report"
+              >Email a security report</a
+            >
+            <a
+              class="btn btn--secondary"
+              href="https://github.com/zhravan/juztadrop/security/advisories/new"
+              target="_blank"
+              rel="noopener"
+              >GitHub private report</a
+            >
+          </div>
+        </section>
+
+        <section class="security-block" aria-labelledby="scopeTitle">
+          <h2 id="scopeTitle">Scope and boundaries</h2>
+          <p>
+            The public site and payment reporting endpoint are designed to be read-only. Do not test against real
+            payer or beneficiary data, attempt unauthorized payment actions, perform denial-of-service testing, or
+            access accounts and systems you do not own or have explicit permission to test.
+          </p>
+          <p>
+            For general bugs and non-sensitive feature requests, use the
+            <a href="https://github.com/zhravan/juztadrop/issues" target="_blank" rel="noopener">public issue tracker</a>.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="home-footer">
+      <svg class="home-footer__wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#4a1874" d="M0 54C160 18 280 78 460 48 680 10 820 72 1040 46 1200 26 1320 58 1440 34V90H0Z" />
+      </svg>
+      <div class="wrap home-footer__inner">
+        <a class="home-footer__brand" href="./">
+          <span class="brand__mark">
+            <img src="./assets/brand/justadrop-logo.png" alt="" width="1024" height="799" decoding="async" />
+          </span>
+          <span class="brand__word">Just A Drop</span>
+        </a>
+        <p class="home-footer__tagline">A community that turns everyday savings into real help.</p>
+        <p class="home-footer__contact">
+          <a href="mailto:justadrop2020@gmail.com">justadrop2020@gmail.com</a>
+          ·
+          <a href="https://bit.ly/3oUz4lp" target="_blank" rel="noopener">WhatsApp</a>
+        </p>
+        <nav class="home-footer__nav" aria-label="Footer">
+          <a href="./story.html">Our Story</a>
+          <a href="./transparency.html">Transparency</a>
+          <a href="./contribute.html">Volunteer</a>
+          <a href="./security.html" aria-current="page">Security</a>
+          <a class="home-footer__cta" href="./contribute.html#give-financial">
+            Contribute
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4.6-7 9-7 9z" />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </footer>
+    <script src="./assets/js/site-nav.js" defer></script>
+  </body>
+</html>

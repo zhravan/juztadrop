@@ -1,0 +1,93 @@
+/* Security page */
+
+.security main {
+  padding-bottom: var(--space-8);
+}
+
+.security-hero {
+  padding: var(--space-6) 0 var(--space-4);
+}
+
+.security-hero h1 {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  font-size: clamp(2.15rem, 4.2vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--home-purple);
+}
+
+.security-hero__text {
+  max-width: 38rem;
+  margin: 18px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #3f3a48;
+}
+
+.security-body {
+  display: grid;
+  gap: 22px;
+  margin: 12px 0 40px;
+}
+
+.security-block {
+  padding: 26px 24px;
+  border-radius: 24px;
+  background-color: #f8f4fb;
+  background-image: var(--dot-on-tint);
+  background-size: var(--dot-size);
+  background-position: var(--dot-position);
+}
+
+.security-block h2 {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  font-size: clamp(1.2rem, 2vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--home-purple);
+}
+
+.security-block p,
+.security-block li {
+  color: #3f3a48;
+  line-height: 1.7;
+}
+
+.security-block p {
+  margin: 12px 0 0;
+  max-width: 42rem;
+}
+
+.security-block ul {
+  margin: 12px 0 0;
+  padding-left: 1.2rem;
+  max-width: 42rem;
+}
+
+.security-block li + li {
+  margin-top: 6px;
+}
+
+.security-block a {
+  color: var(--home-purple);
+  font-weight: 700;
+}
+
+.security-block a:hover {
+  color: var(--home-magenta);
+}
+
+.security-block code {
+  font-family: 'IBM Plex Mono', var(--font-mono);
+  font-size: 0.9em;
+  font-weight: 600;
+  color: var(--home-purple);
+  word-break: break-word;
+}
+
+.security-actions {
+  margin-top: 18px;
+}

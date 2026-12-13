@@ -1,5 +1,7 @@
 # Security Policy
 
+A public version of this policy lives on the site at [`security.html`](./security.html).
+
 ## Supported code
 
 Security reports are welcome for the current default branch and the live website/Worker configuration maintained by this repository.
@@ -8,7 +10,7 @@ Security reports are welcome for the current default branch and the live website
 
 **Please do not report exploitable security vulnerabilities in a public GitHub issue, discussion or pull request.**
 
-Use GitHub's private vulnerability reporting feature for this repository when it is enabled. Otherwise, email **justadrop2020@gmail.com** with the subject line `[Security] justadrop vulnerability report`.
+Use GitHub's private vulnerability reporting feature for this repository when it is enabled. Otherwise, email **<justadrop2020@gmail.com>** with the subject line `[Security] justadrop vulnerability report`.
 
 Include, where possible:
 
