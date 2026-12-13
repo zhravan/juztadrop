@@ -52,17 +52,6 @@
   margin-top: 14px;
 }
 
-.story-art {
-  margin: 0;
-}
-
-.story-art svg {
-  display: block;
-  width: min(100%, 540px);
-  height: auto;
-  margin-inline: auto;
-}
-
 .story-wave {
   display: block;
   width: 100%;
