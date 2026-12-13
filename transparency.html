@@ -75,12 +75,14 @@
       <header class="page-head section section--tight" aria-labelledby="heroTitle">
         <p class="eyebrow">Public ledger</p>
         <h1 id="heroTitle">Transparency</h1>
-        <p class="lead">Verified contributions and expenses.</p>
+        <p class="lead">Verified ledger totals, with PayU captures shown as provisional until reconciled.</p>
       </header>
 
-      <h2 class="section-title t-totals-heading" id="totalsHeading">Totals</h2>
+      <h2 class="section-title t-totals-heading" id="totalsHeading">Verified totals</h2>
       <p class="form-hint" id="totalsGlossary">
-        <strong>Received</strong> in · <strong>Spent</strong> out · <strong>Balance</strong> = received minus spent.
+        <strong>Verified received</strong> and <strong>verified spent</strong> come only from reconciled ledger
+        entries. <strong>Balance</strong> = verified received minus verified spent. PayU captured payments are
+        listed below as provisional and are not added to these totals.
       </p>
       <p class="stat-meta" id="fundsUpdated" role="status" aria-live="polite">
         Loading totals…
@@ -88,15 +90,15 @@
 
       <section class="t-summary" aria-labelledby="totalsHeading" aria-describedby="totalsGlossary">
         <article class="t-metric t-metric--balance is-loading" id="metricBalance">
-          <span class="t-metric__label"><span class="t-metric__dot" aria-hidden="true"></span> Available balance</span>
+          <span class="t-metric__label"><span class="t-metric__dot" aria-hidden="true"></span> Verified balance</span>
           <p class="t-metric__value" id="balance" aria-live="polite">…</p>
         </article>
         <article class="t-metric t-metric--received is-loading" id="metricReceived">
-          <span class="t-metric__label"><span class="t-metric__dot" aria-hidden="true"></span> Total received</span>
+          <span class="t-metric__label"><span class="t-metric__dot" aria-hidden="true"></span> Verified received</span>
           <p class="t-metric__value" id="received" aria-live="polite">…</p>
         </article>
         <article class="t-metric t-metric--spent is-loading" id="metricSpent">
-          <span class="t-metric__label"><span class="t-metric__dot" aria-hidden="true"></span> Total spent</span>
+          <span class="t-metric__label"><span class="t-metric__dot" aria-hidden="true"></span> Verified spent</span>
           <p class="t-metric__value" id="spent" aria-live="polite">…</p>
         </article>
       </section>
@@ -127,48 +129,51 @@
             </label>
           </div>
 
-          <div class="t-filters__bar t-filters__bar--fields">
-            <label class="t-field t-field--search" for="search">
-              <span class="visually-hidden">Search</span>
-              <input
-                id="search"
-                class="form-input"
-                type="search"
-                name="q"
-                placeholder="Search activity or reference"
-                autocomplete="off"
-                enterkeyhint="search"
-              />
-            </label>
-            <div class="t-field t-field--contributor">
-              <span class="visually-hidden" id="contributorLabel">Contributor</span>
-              <div class="t-contributor" id="contributorSelect">
-                <button
-                  class="t-contributor-trigger"
-                  id="contributorTrigger"
-                  type="button"
-                  aria-labelledby="contributorLabel contributorValue"
-                  aria-haspopup="listbox"
-                  aria-expanded="false"
-                >
-                  <span id="contributorValue">All contributors</span>
-                  <span class="t-chevron" aria-hidden="true">⌄</span>
-                </button>
-                <div class="t-contributor-menu" id="contributorMenu" role="listbox" aria-labelledby="contributorLabel" hidden>
+          <details class="t-filters-advanced">
+            <summary>More filters</summary>
+            <div class="t-filters__bar t-filters__bar--fields">
+              <label class="t-field t-field--search" for="search">
+                <span class="visually-hidden">Search</span>
+                <input
+                  id="search"
+                  class="form-input"
+                  type="search"
+                  name="q"
+                  placeholder="Search activity or reference"
+                  autocomplete="off"
+                  enterkeyhint="search"
+                />
+              </label>
+              <div class="t-field t-field--contributor">
+                <span class="visually-hidden" id="contributorLabel">Contributor</span>
+                <div class="t-contributor" id="contributorSelect">
                   <button
-                    class="t-contributor-option contributor-option is-selected"
+                    class="t-contributor-trigger"
+                    id="contributorTrigger"
                     type="button"
-                    role="option"
-                    aria-selected="true"
-                    data-value="all"
+                    aria-labelledby="contributorLabel contributorValue"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
                   >
-                    <span>All contributors</span>
+                    <span id="contributorValue">All contributors</span>
+                    <span class="t-chevron" aria-hidden="true">⌄</span>
                   </button>
+                  <div class="t-contributor-menu" id="contributorMenu" role="listbox" aria-labelledby="contributorLabel" hidden>
+                    <button
+                      class="t-contributor-option contributor-option is-selected"
+                      type="button"
+                      role="option"
+                      aria-selected="true"
+                      data-value="all"
+                    >
+                      <span>All contributors</span>
+                    </button>
+                  </div>
                 </div>
               </div>
+              <button class="t-reset" id="allDates" type="reset" hidden>Reset</button>
             </div>
-            <button class="t-reset" id="allDates" type="reset" hidden>Reset</button>
-          </div>
+          </details>
 
           <div class="t-filter-custom" id="customDates" hidden>
             <label class="t-field" for="fromDate">
@@ -211,11 +216,21 @@
         </section>
 
       <section class="section section--tight section--no-border" aria-labelledby="notesTitle">
-        <h2 class="section-title" id="notesTitle">Notes</h2>
-        <p class="lead lead--compact">
-          We reconcile before publishing. No phone numbers or full payment IDs on this page. Questions:
-          <a href="mailto:justadrop2020@gmail.com">email</a> with date or reference.
-        </p>
+        <h2 class="section-title" id="notesTitle">Fund management</h2>
+        <div class="lead lead--compact t-process">
+          <p>
+            <strong>Verified ledger</strong> rows are reconciled by organisers before publishing. Direct UPI to
+            <code>justadrop@ybl</code> appears here only after that reconciliation.
+          </p>
+          <p>
+            <strong>PayU captured</strong> payments appear automatically as provisional income until they are
+            matched and marked verified in the ledger. They are not included in the verified totals above.
+          </p>
+          <p>
+            Expense rows should include a bill or receipt link. No phone numbers or full payment IDs are shown.
+            Questions: <a href="mailto:justadrop2020@gmail.com">email</a> with date or reference.
+          </p>
+        </div>
       </section>
     </main>
 
@@ -231,6 +246,11 @@
           <span class="brand__word">Just A Drop</span>
         </a>
         <p class="home-footer__tagline">A community that turns everyday savings into real help.</p>
+        <p class="home-footer__contact">
+          <a href="mailto:justadrop2020@gmail.com">justadrop2020@gmail.com</a>
+          ·
+          <a href="https://bit.ly/3oUz4lp" target="_blank" rel="noopener">WhatsApp</a>
+        </p>
         <nav class="home-footer__nav" aria-label="Footer">
           <a href="./story.html">Our Story</a>
           <a href="./transparency.html" aria-current="page">Transparency</a>
@@ -246,6 +266,7 @@
     </footer>
 
     <script src="./assets/js/payu-transparency.js"></script>
+    <script src="./assets/js/funds.js"></script>
     <script src="./assets/js/site-nav.js" defer></script>
     <script>
       const PayU = window.justadropPayU;
@@ -297,11 +318,12 @@
         return date.toISOString().slice(0, 10);
       };
 
+      const Funds = window.justadropFunds;
       let entries = [];
+      let fundSnapshot = null;
       let ledgerLoadState = 'ok';
       let payuLoadState = 'skipped';
       let activityLabels = {};
-      let activityFallbacks = [];
       let defaultIncomeActivity = 'Community contribution';
       let activeType = 'all';
       let activePreset = '30';
@@ -329,19 +351,18 @@
           labelForActivityKey(entry.activityKey) || labelForActivityKey(entry.paymentLinkInvoice);
         if (keyed) return keyed;
         if (entry.activity && entry.activity !== defaultIncomeActivity) return entry.activity;
-        if (entry.source === 'PayU') {
-          for (const rule of activityFallbacks) {
-            const sources = Array.isArray(rule.sources) ? rule.sources : ['PayU'];
-            if (!sources.includes('PayU')) continue;
-            if ((entry.date || '') >= rule.from && (entry.date || '') <= rule.to) return rule.activity;
-          }
+        if (entry.source === 'payu' || entry.source === 'PayU') {
+          return 'Unlabelled PayU payment';
         }
-        return (
-          entry.activity ||
-          entry.description ||
-          entry.project ||
-          (entry.source === 'PayU' ? defaultIncomeActivity : 'Community entry')
-        );
+        return entry.activity || entry.description || entry.project || defaultIncomeActivity;
+      }
+
+      function sourceLabel(entry) {
+        if (entry.verification === 'provisional' || entry.source === 'payu' || entry.source === 'PayU') {
+          return 'PayU · provisional';
+        }
+        if (entry.source === 'upi') return 'Direct UPI · verified';
+        return 'Ledger · verified';
       }
 
       function setPayUStatus(message, tone = 'warning') {
@@ -504,16 +525,21 @@
         const reference = entry.reference ? esc(entry.reference) : '-';
         const receipt = entry.proof_url
           ? '<a href="' + safeUrl(entry.proof_url) + '" target="_blank" rel="noopener">Receipt ↗</a>'
-          : '';
+          : isExpense
+            ? '<span class="t-tx__missing">Receipt pending</span>'
+            : '';
         const typeClass = isExpense ? 'expense' : 'income';
-        const typeLabel = isExpense ? 'Spent' : 'Received';
+        const provisional = entry.verification === 'provisional';
+        const typeLabel = isExpense ? 'Spent' : provisional ? 'Provisional' : 'Received';
         const sign = isExpense ? '−' : '+';
         const amountClass = isExpense ? 't-tx__amount--out' : 't-tx__amount--in';
-        const badge = isExpense ? 'OUT' : 'IN';
+        const badge = isExpense ? 'OUT' : provisional ? 'PAYU' : 'IN';
+        const sourcePill = '<span class="t-tx__pill t-tx__pill--source">' + esc(sourceLabel(entry)) + '</span>';
         return {
           card:
             '<article class="t-tx t-tx--' +
             typeClass +
+            (provisional ? ' t-tx--provisional' : '') +
             '">' +
             '<div class="t-tx__badge" aria-hidden="true">' +
             badge +
@@ -522,7 +548,9 @@
             esc(title) +
             '</h3><p class="t-tx__subtitle">' +
             esc(subtitle) +
-            '</p><div class="t-tx__meta"><span class="t-tx__pill">' +
+            '</p><div class="t-tx__meta">' +
+            sourcePill +
+            '<span class="t-tx__pill">' +
             esc(method) +
             '</span><span>' +
             reference +
@@ -538,6 +566,7 @@
           row:
             '<tr class="t-tx--' +
             typeClass +
+            (provisional ? ' t-tx--provisional' : '') +
             '">' +
             '<td class="t-td-date">' +
             formatDate(entry.date) +
@@ -556,7 +585,9 @@
             '</span></td>' +
             '<td class="t-td-method"><span class="t-tx__pill">' +
             esc(method) +
-            '</span></td>' +
+            '</span> ' +
+            sourcePill +
+            '</td>' +
             '<td class="t-td-ref">' +
             reference +
             (receipt ? ' ' + receipt : '') +
@@ -574,36 +605,35 @@
         const periodSelect = document.querySelector('#periodSelect');
         const customDates = document.querySelector('#customDates');
         const reset = document.querySelector('#allDates');
+        const advanced = document.querySelector('.t-filters-advanced');
         if (periodSelect && periodSelect.value !== activePreset) periodSelect.value = activePreset;
         if (customDates) customDates.hidden = activePreset !== 'custom';
+        const advancedDirty =
+          selectedContributor !== 'all' || searchInput.value.trim() !== '';
         const dirty =
           activeType !== 'all' ||
-          selectedContributor !== 'all' ||
-          searchInput.value.trim() !== '' ||
+          advancedDirty ||
           activePreset !== '30';
         if (reset) reset.hidden = !dirty;
+        if (advanced && advancedDirty) advanced.open = true;
       }
 
       function render() {
         syncFilterChrome();
         clearMetricLoading();
-        const income = entries.filter((entry) => entry.type === 'income');
-        const expenses = entries.filter((entry) => entry.type === 'expense');
-        const received = income.reduce((sum, entry) => sum + Number(entry.amount || 0), 0);
-        const spent = expenses.reduce((sum, entry) => sum + Number(entry.amount || 0), 0);
+        const verified = fundSnapshot
+          ? fundSnapshot.verified
+          : { received: 0, spent: 0, balance: 0 };
 
-        document.querySelector('#balance').textContent = money(received - spent);
-        document.querySelector('#received').textContent = money(received);
-        document.querySelector('#spent').textContent = money(spent);
+        document.querySelector('#balance').textContent = money(verified.balance);
+        document.querySelector('#received').textContent = money(verified.received);
+        document.querySelector('#spent').textContent = money(verified.spent);
 
         const fundsUpdated = document.querySelector('#fundsUpdated');
         if (fundsUpdated) {
-          const updated = new Intl.DateTimeFormat('en-IN', {
-            dateStyle: 'medium',
-            timeStyle: 'short',
-            timeZone: 'Asia/Kolkata',
-          }).format(new Date());
-          fundsUpdated.textContent = 'Updated ' + updated + ' IST · All published records';
+          fundsUpdated.textContent = fundSnapshot
+            ? fundSnapshot.metaLine + ' · List filters do not change verified totals'
+            : 'Verified totals unavailable';
         }
 
         const from = fromInput.value || '0001-01-01';
@@ -942,84 +972,59 @@
           if (linksResponse.ok) {
             const links = await linksResponse.json();
             activityLabels = links?.labels && typeof links.labels === 'object' ? links.labels : {};
-            activityFallbacks = Array.isArray(links.fallback_by_date) ? links.fallback_by_date : [];
             if (typeof links.default_income_activity === 'string' && links.default_income_activity.trim()) {
               defaultIncomeActivity = links.default_income_activity.trim();
             }
           }
         } catch (error) {}
 
-        let ledgerEntries = [];
+        if (!Funds) {
+          ledgerLoadState = 'error';
+          setPayUStatus('Fund totals module failed to load.', 'error');
+          entries = [];
+          fundSnapshot = null;
+          populateContributors();
+          render();
+          return;
+        }
+
+        setPayUStatus('Loading verified ledger and PayU captures…', 'info');
         try {
-          const response = await fetch('./data/ledger.json', { cache: 'no-store' });
-          if (!response.ok) throw new Error('Published ledger is unavailable.');
-          const data = await response.json();
-          ledgerEntries = (Array.isArray(data.entries) ? data.entries : []).filter(
-            (entry) =>
-              ['income', 'expense'].includes(entry.type) &&
-              entry.status === 'verified' &&
-              Number.isFinite(Number(entry.amount)) &&
-              Number(entry.amount) >= 0 &&
-              /^\d{4}-\d{2}-\d{2}$/.test(entry.date || ''),
-          );
+          fundSnapshot = await Funds.loadFundSnapshot({ PayU });
+          ledgerLoadState = fundSnapshot.ledgerOk ? 'ok' : 'error';
+          payuLoadState = fundSnapshot.payuSkipped ? 'skipped' : fundSnapshot.payuOk ? 'ok' : 'error';
+          entries = fundSnapshot.entries;
+
+          if (!fundSnapshot.ledgerOk) {
+            setPayUStatus(
+              'Published ledger unavailable. Verified expenses and manual entries may be missing until this loads again.',
+              'error',
+            );
+          } else if (!fundSnapshot.payuOk && !fundSnapshot.payuSkipped) {
+            setPayUStatus(
+              'PayU payment feed is temporarily unavailable. Provisional PayU rows may be incomplete until the feed recovers.',
+              'error',
+            );
+          } else if (fundSnapshot.provisionalPayuReceived > 0) {
+            setPayUStatus(
+              'PayU captured payments are shown as provisional and are not included in verified totals.',
+              'info',
+            );
+          } else {
+            payuStatus.hidden = true;
+          }
         } catch (error) {
           ledgerLoadState = 'error';
+          payuLoadState = 'error';
+          fundSnapshot = null;
+          entries = [];
+          const detail = error instanceof Error ? error.message : '';
           setPayUStatus(
-            'Published ledger unavailable. Verified expenses and manual entries may be missing until this loads again.',
+            'Could not load fund data.' + (detail ? ' (' + detail + ')' : ''),
             'error',
           );
         }
 
-        let payuEntries = [];
-        if (today >= PAYU_START_DATE) {
-          payuLoadState = 'loading';
-          try {
-            setPayUStatus('Loading live PayU contributions…', 'info');
-            const data = await PayU.fetchPublicTransactions(PAYU_START_DATE, today);
-            payuLoadState = 'ok';
-            if (ledgerLoadState === 'ok') payuStatus.hidden = true;
-            const ledgerReferences = new Set(
-              ledgerEntries.map((entry) => normalisedReference(entry.reference)).filter(Boolean),
-            );
-            payuEntries = (Array.isArray(data.transactions) ? data.transactions : [])
-              .filter((transaction) => {
-                const suffix = normalisedReference(transaction.reference);
-                return !suffix || !ledgerReferences.has(suffix);
-              })
-              .map((transaction) => ({
-                id: 'payu-' + String(transaction.reference || transaction.date || 'entry'),
-                type: 'income',
-                status: 'verified',
-                date: String(transaction.date || '').slice(0, 10),
-                contributor: String(transaction.contributor || 'Anonymous contributor'),
-                activity: String(transaction.activity || '').trim(),
-                activityKey: String(transaction.activityKey || '').trim().toLowerCase(),
-                paymentLinkInvoice: String(transaction.paymentLinkInvoice || '').trim().toLowerCase(),
-                paymentMode: String(transaction.paymentMode || 'PayU').toUpperCase(),
-                amount: Number(transaction.amount),
-                reference: String(transaction.reference || ''),
-                source: 'PayU',
-              }))
-              .filter(
-                (entry) =>
-                  /^\d{4}-\d{2}-\d{2}$/.test(entry.date) &&
-                  Number.isFinite(entry.amount) &&
-                  entry.amount > 0,
-              );
-          } catch (error) {
-            payuLoadState = 'error';
-            const detail = error instanceof Error ? error.message : '';
-            setPayUStatus(
-              'Live payment data is temporarily unavailable. Totals and recent UPI rows may be incomplete until the feed recovers.' +
-                (detail ? ' (' + detail + ')' : ''),
-              'error',
-            );
-          }
-        } else {
-          payuLoadState = 'skipped';
-        }
-
-        entries = [...ledgerEntries, ...payuEntries];
         populateContributors();
         render();
       }

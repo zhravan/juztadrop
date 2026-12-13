@@ -178,6 +178,62 @@
   }
 }
 
+.join-roles {
+  margin-top: 56px;
+  padding: 8px 0 12px;
+}
+
+.join-roles h2 {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--home-purple);
+}
+
+.join-roles__lead {
+  max-width: 36rem;
+  margin: 14px 0 0;
+  color: #4a3d5c;
+  line-height: 1.65;
+}
+
+.join-roles__list {
+  display: grid;
+  gap: 16px;
+  margin: 28px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 800px) {
+  .join-roles__list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.join-roles__list li {
+  padding: 20px 18px;
+  border-radius: 22px;
+  background-color: #f6f1fa;
+  background-image: var(--dot-on-tint);
+  background-size: var(--dot-size);
+  background-position: var(--dot-position);
+}
+
+.join-roles__list h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--home-purple);
+}
+
+.join-roles__list p {
+  margin: 8px 0 0;
+  color: #4a3d5c;
+  line-height: 1.55;
+}
+
 .join-help {
   position: relative;
   margin-top: 64px;

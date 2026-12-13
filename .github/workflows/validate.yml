@@ -50,6 +50,11 @@ jobs:
           assert isinstance(ledger.get("entries"), list), "ledger.entries must be an array"
 
           seen_ids = set()
+          updated_at = ledger.get("updated_at")
+          if updated_at is not None:
+              assert isinstance(updated_at, str) and updated_at.strip(), "ledger.updated_at must be an ISO string or null"
+              assert re.match(r"^\d{4}-\d{2}-\d{2}T", updated_at), "ledger.updated_at must look like an ISO timestamp"
+
           for index, entry in enumerate(ledger["entries"]):
               where = f"ledger.entries[{index}]"
               assert isinstance(entry, dict), f"{where} must be an object"
@@ -61,6 +66,10 @@ jobs:
               assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(entry.get("date", ""))), f"{where}.date must use YYYY-MM-DD"
               amount = entry.get("amount")
               assert isinstance(amount, (int, float)) and not isinstance(amount, bool) and amount >= 0, f"{where}.amount must be a non-negative number"
+              if entry.get("type") == "expense" and entry.get("status") == "verified":
+                  proof = entry.get("proof_url")
+                  assert isinstance(proof, str) and proof.strip(), f"{where}.proof_url is required for verified expenses"
+                  assert proof.startswith("https://"), f"{where}.proof_url must be an https URL"
 
           assert config.get("name") == "payu-transparency", "Unexpected Worker name"
           assert config.get("main") == "./src/index.js", "Unexpected Worker entry point"

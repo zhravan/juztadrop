@@ -2,5 +2,6 @@
   "schema_version": 1,
   "currency": "INR",
   "updated_at": null,
+  "notes": "Set updated_at to an ISO timestamp when reconciled entries are published. Expense rows must include proof_url.",
   "entries": []
 }

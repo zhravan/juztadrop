@@ -72,17 +72,17 @@
   --color-error-bg: #fff8f8;
   --color-warning-bg: #fff4d6;
 
-  /* Site-wide dotted field */
-  --dot-purple: rgba(67, 24, 110, 0.12);
-  --dot-magenta: rgba(227, 19, 112, 0.055);
+  /* Site-wide dotted field (kept subtle) */
+  --dot-purple: rgba(67, 24, 110, 0.06);
+  --dot-magenta: rgba(227, 19, 112, 0.03);
   --dot-pattern:
-    radial-gradient(var(--dot-purple) 1.1px, transparent 1.25px),
-    radial-gradient(var(--dot-magenta) 1.15px, transparent 1.3px);
-  --dot-size: 17px 17px, 34px 34px;
-  --dot-position: 0 0, 8.5px 8.5px;
+    radial-gradient(var(--dot-purple) 1px, transparent 1.15px),
+    radial-gradient(var(--dot-magenta) 1px, transparent 1.15px);
+  --dot-size: 18px 18px, 36px 36px;
+  --dot-position: 0 0, 9px 9px;
   --dot-on-tint:
-    radial-gradient(rgba(67, 24, 110, 0.1) 1.05px, transparent 1.2px),
-    radial-gradient(rgba(227, 19, 112, 0.045) 1.1px, transparent 1.25px);
+    radial-gradient(rgba(67, 24, 110, 0.05) 1px, transparent 1.15px),
+    radial-gradient(rgba(227, 19, 112, 0.025) 1px, transparent 1.15px);
 
   /* Legacy aliases (transparency + scripts) */
   --paper: var(--ivory);
@@ -180,48 +180,14 @@ blockquote {
   text-wrap: pretty;
 }
 
-@media (min-width: 640px) {
-  p,
-  .lead,
-  .t-lead,
-  .prose,
-  dd,
-  blockquote {
-    text-align: justify;
-    text-align-last: start;
-    hyphens: auto;
-    -webkit-hyphens: auto;
-  }
-}
-
-.eyebrow,
-.home-eyebrow,
-.home-footer__tagline,
-.home-stat__value,
-.home-stat__label,
-.t-metric__value,
-.t-metric__label,
-.t-tx__subtitle,
-.t-tx__title,
-.t-day-group__title,
-.hero-carousel__count,
-.hero-carousel__slide figcaption,
-.upi-payee__label,
-.stat-meta,
-.home-ledger__meta,
-.t-ledger-status,
-.payu-status,
-.form-error,
-.form-status,
-.form-hint,
-.upi-payee__id,
-.join-help a,
-.section--center p,
-.section--center .lead {
-  text-align: start !important;
-  text-align-last: auto;
+p,
+.lead,
+.t-lead,
+.prose,
+dd,
+blockquote {
+  text-align: start;
   hyphens: manual;
-  -webkit-hyphens: manual;
 }
 
 @media (min-width: 768px) {
@@ -1226,6 +1192,22 @@ h4 {
   font-size: 0.92rem;
   line-height: 1.45;
   color: rgba(255, 255, 255, 0.92);
+}
+
+.home-footer__contact {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.home-footer__contact a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home-footer__contact a:hover {
+  text-decoration: underline;
 }
 
 .home-footer__nav {
