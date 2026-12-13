@@ -12,10 +12,10 @@
       "currency": "INR",
       "contributor": "Anonymous contributor",
       "activity": "Community contribution",
-      "paymentMode": "PAYU",
+      "paymentMode": "PAYMENT",
       "reference": "PAY-••••039442",
       "source": "ledger",
-      "notes": "Reconciled from PayU transaction ID ending 039442."
+      "notes": "Reconciled from payment ID ending 039442."
     },
     {
       "id": "income-2026-11-09-31753910131",
@@ -26,10 +26,10 @@
       "currency": "INR",
       "contributor": "Anonymous contributor",
       "activity": "Community contribution",
-      "paymentMode": "PAYU",
+      "paymentMode": "PAYMENT",
       "reference": "PAY-••••910131",
       "source": "ledger",
-      "notes": "Reconciled from PayU transaction ID ending 910131."
+      "notes": "Reconciled from payment ID ending 910131."
     }
   ]
 }

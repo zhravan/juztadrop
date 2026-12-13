@@ -1,13 +1,13 @@
 /**
- * Shared client for the read-only PayU transparency Worker.
- * PayU accepts at most eight calendar days per upstream query, so wider ranges
+ * Shared client for the read-only payment transparency Worker.
+ * Upstream reporting accepts at most eight calendar days per query, so wider ranges
  * are requested as consecutive segments and merged here (works even before the
  * Worker itself is redeployed with matching segmentation).
  */
 (function (global) {
   const PAYU_API = 'https://payu-transparency.zhravann.workers.dev';
   const PAYU_START_DATE = '2026-11-09';
-  /** Inclusive window: start + 7 days = 8 calendar days (PayU reporting limit). */
+  /** Inclusive window: start + 7 days = 8 calendar days (upstream reporting limit). */
   const MAX_SEGMENT_DAY_SPAN = 7;
   const SESSION_CACHE_TTL_MS = 5 * 60 * 1000;
   const MIN_FETCH_INTERVAL_MS = 15 * 1000;
@@ -87,7 +87,7 @@
         currency: 'INR',
       },
       transactions,
-      source: 'PayU',
+      source: 'payment',
       statusFilter: 'captured',
     };
   }
@@ -165,8 +165,8 @@
               (response.status === 429
                 ? 'Transparency feed is temporarily rate limited. Please wait a moment and refresh.'
                 : response.status === 503
-                  ? 'PayU credentials have not been configured on the secure Worker yet.'
-                  : 'PayU transaction feed is unavailable.'),
+                  ? 'Payment credentials have not been configured on the secure Worker yet.'
+                  : 'Payment feed is unavailable.'),
           );
           error.status = response.status;
           error.code = data.code;
@@ -189,7 +189,7 @@
       }
     }
 
-    throw lastError || new Error('PayU transaction feed is unavailable.');
+    throw lastError || new Error('Payment feed is unavailable.');
   }
 
   async function fetchSegmentedRange(from, to, options = {}) {

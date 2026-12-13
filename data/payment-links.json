@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Public activity names for PayU payment links. Map udf1 slugs or payment-link invoice ids (lowercase) in labels. Prefer explicit identifiers; do not invent campaigns from date ranges.",
+  "description": "Public activity names for payment links. Map udf1 slugs or payment-link invoice ids (lowercase) in labels. Prefer explicit identifiers; do not invent campaigns from date ranges.",
   "labels": {
     "general": "General community fund",
     "secret-santa-2026": "justadrop Secret Santa Event",

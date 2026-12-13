@@ -41,9 +41,9 @@ This repository contains the website and its public transparency layer. Built wi
 ├── data/
 │   ├── ledger/                # Verified ledger (summary + yearly shards)
 │   ├── ledger.json            # Deprecated pointer to ledger/
-│   └── payment-links.json     # PayU activity labels
+│   └── payment-links.json     # Payment-link activity labels
 ├── workers/
-│   └── payu-transparency/     # Cloudflare Worker (not published to Pages)
+│   └── payu-transparency/     # Payment reporting Worker (not published to Pages)
 └── .github/workflows/         # Pages deploy + contribution checks
 ```
 
@@ -63,9 +63,9 @@ Share previews (Open Graph / Twitter) use absolute URLs for the published site (
 
 ## Transparency
 
-The transparency page combines reviewed records from [`data/ledger/`](data/ledger/) (summary + yearly shards) with captured payment data from the read-only PayU reporting Worker.
+The transparency page combines reviewed records from [`data/ledger/`](data/ledger/) (summary + yearly shards) with captured payment data from the read-only payment reporting Worker.
 
-The Worker runs separately on Cloudflare. Configure `PAYU_MERCHANT_KEY` and `PAYU_MERCHANT_SALT` as Cloudflare **Secrets**. Never commit merchant credentials or private payment data.
+The Worker runs separately on Cloudflare. Configure merchant key and salt as Cloudflare **Secrets**. Never commit merchant credentials or private payment data.
 
 See [workers/payu-transparency/README.md](workers/payu-transparency/README.md) for setup.
 

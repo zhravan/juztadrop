@@ -75,13 +75,13 @@
       <header class="page-head section section--tight" aria-labelledby="heroTitle">
         <p class="eyebrow">Public ledger</p>
         <h1 id="heroTitle">Transparency</h1>
-        <p class="lead">Verified ledger totals, with PayU captures shown as provisional until reconciled.</p>
+        <p class="lead">Verified ledger totals, with captured payments shown as provisional until reconciled.</p>
       </header>
 
       <h2 class="section-title t-totals-heading" id="totalsHeading">Verified totals</h2>
       <p class="form-hint" id="totalsGlossary">
         <strong>Verified received</strong> and <strong>verified spent</strong> come only from reconciled ledger
-        entries. <strong>Balance</strong> = verified received minus verified spent. PayU captured payments are
+        entries. <strong>Balance</strong> = verified received minus verified spent. Captured payments are
         listed below as provisional and are not added to these totals.
       </p>
       <p class="stat-meta" id="fundsUpdated" role="status" aria-live="polite">
@@ -223,7 +223,7 @@
             <code>justadrop@ybl</code> appears here only after that reconciliation.
           </p>
           <p>
-            <strong>PayU captured</strong> payments appear automatically as provisional income until they are
+            <strong>Captured payments</strong> appear automatically as provisional income until they are
             matched and marked verified in the ledger. They are not included in the verified totals above.
           </p>
           <p>
@@ -352,17 +352,24 @@
         if (keyed) return keyed;
         if (entry.activity && entry.activity !== defaultIncomeActivity) return entry.activity;
         if (entry.source === 'payu' || entry.source === 'PayU') {
-          return 'Unlabelled PayU payment';
+          return 'Unlabelled payment';
         }
         return entry.activity || entry.description || entry.project || defaultIncomeActivity;
       }
 
       function sourceLabel(entry) {
         if (entry.verification === 'provisional' || entry.source === 'payu' || entry.source === 'PayU') {
-          return 'PayU · provisional';
+          return 'Payment · provisional';
         }
         if (entry.source === 'upi') return 'Direct UPI · verified';
         return 'Ledger · verified';
+      }
+
+      function displayPaymentMode(value) {
+        const mode = String(value || '').trim();
+        if (!mode) return '-';
+        if (/^payu$/i.test(mode)) return 'Payment';
+        return mode;
       }
 
       function setPayUStatus(message, tone = 'warning') {
@@ -411,7 +418,7 @@
         if (ledgerLoadState === 'error') {
           return renderEmptyState(
             'Published ledger unavailable',
-            'Verified expenses and manual ledger income could not be loaded. Live PayU rows still appear when the payment feed is up.',
+            'Verified expenses and manual ledger income could not be loaded. Live payment rows still appear when the payment feed is up.',
             retryBtn,
           );
         }
@@ -426,7 +433,7 @@
 
         return renderEmptyState(
           'No verified activity yet',
-          'When contributions or expenses are verified, they appear here from the published ledger and from captured PayU payments.',
+          'When contributions or expenses are verified, they appear here from the published ledger and from captured payments.',
         );
       }
 
@@ -521,7 +528,7 @@
         const subtitle = isExpense
           ? entry.project || entry.contributor || 'Verified expense'
           : entry.contributor || 'Anonymous contributor';
-        const method = entry.paymentMode || '-';
+        const method = displayPaymentMode(entry.paymentMode);
         const reference = entry.reference ? esc(entry.reference) : '-';
         const receipt = entry.proof_url
           ? '<a href="' + safeUrl(entry.proof_url) + '" target="_blank" rel="noopener">Receipt ↗</a>'
@@ -533,7 +540,7 @@
         const typeLabel = isExpense ? 'Spent' : provisional ? 'Provisional' : 'Received';
         const sign = isExpense ? '−' : '+';
         const amountClass = isExpense ? 't-tx__amount--out' : 't-tx__amount--in';
-        const badge = isExpense ? 'OUT' : provisional ? 'PAYU' : 'IN';
+        const badge = isExpense ? 'OUT' : provisional ? 'PROV' : 'IN';
         const sourcePill = '<span class="t-tx__pill t-tx__pill--source">' + esc(sourceLabel(entry)) + '</span>';
         return {
           card:
@@ -988,7 +995,7 @@
           return;
         }
 
-        setPayUStatus('Loading verified ledger and PayU captures…', 'info');
+        setPayUStatus('Loading verified ledger and payment captures…', 'info');
         try {
           fundSnapshot = await Funds.loadFundSnapshot({ PayU });
           ledgerLoadState = fundSnapshot.ledgerOk ? 'ok' : 'error';
@@ -1002,12 +1009,12 @@
             );
           } else if (!fundSnapshot.payuOk && !fundSnapshot.payuSkipped) {
             setPayUStatus(
-              'PayU payment feed is temporarily unavailable. Provisional PayU rows may be incomplete until the feed recovers.',
+              'Payment feed is temporarily unavailable. Provisional payment rows may be incomplete until the feed recovers.',
               'error',
             );
           } else if (fundSnapshot.provisionalPayuReceived > 0) {
             setPayUStatus(
-              'PayU captured payments are shown as provisional and are not included in verified totals.',
+              'Captured payments are shown as provisional and are not included in verified totals.',
               'info',
             );
           } else {

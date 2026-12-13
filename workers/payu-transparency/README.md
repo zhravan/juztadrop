@@ -1,4 +1,4 @@
-# PayU transparency Worker
+# Payment transparency Worker
 
 This directory contains the Cloudflare Worker used by the justadrop public ledger.
 

@@ -17,12 +17,12 @@ Include, where possible:
 - Minimal reproduction steps or a proof of concept that does not access real users' data.
 - Any suggested mitigation.
 
-Please do not include real PayU credentials, payment details, personal data or other secrets in the report. Redact tokens, request headers and identifiers from screenshots and logs.
+Please do not include real payment credentials, payment details, personal data or other secrets in the report. Redact tokens, request headers and identifiers from screenshots and logs.
 
 We will review reports and coordinate a fix and disclosure with the reporter. Please allow maintainers time to investigate before sharing details publicly. There is no guaranteed response or remediation SLA.
 
 ## Scope and boundaries
 
-The public site and PayU reporting endpoint are designed to be read-only. Do not test against real payer or beneficiary data, attempt unauthorized payment actions, perform denial-of-service testing, or access accounts and systems you do not own or have explicit permission to test.
+The public site and payment reporting endpoint are designed to be read-only. Do not test against real payer or beneficiary data, attempt unauthorized payment actions, perform denial-of-service testing, or access accounts and systems you do not own or have explicit permission to test.
 
 For general bugs and non-sensitive feature requests, use the repository's public issue tracker.

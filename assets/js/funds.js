@@ -2,7 +2,7 @@
  * Shared fund totals for Just A Drop.
  * Verified totals come from data/ledger/summary.json.
  * Entry history is sharded by year under data/ledger/YYYY.json.
- * PayU captured payments are provisional until reconciled into a year file.
+ * Captured payments are provisional until reconciled into a year file.
  */
 (function (global) {
   const LEDGER_SUMMARY_URL = './data/ledger/summary.json';
@@ -90,7 +90,7 @@
         activity: String(transaction.activity || '').trim(),
         activityKey: String(transaction.activityKey || '').trim().toLowerCase(),
         paymentLinkInvoice: String(transaction.paymentLinkInvoice || '').trim().toLowerCase(),
-        paymentMode: String(transaction.paymentMode || 'PayU').toUpperCase(),
+        paymentMode: String(transaction.paymentMode || 'PAYMENT').toUpperCase().replace(/^PAYU$/, 'PAYMENT'),
         amount: Number(transaction.amount),
         reference: String(transaction.reference || ''),
         source: 'payu',
@@ -162,7 +162,7 @@
   /**
    * @param {{ PayU?: object, includeEntries?: boolean }} options
    * includeEntries defaults to true (Transparency). Homepage can pass false and
-   * still get provisional PayU via summary reference_suffixes.
+   * still get provisional payments via summary reference_suffixes.
    */
   async function loadFundSnapshot(options = {}) {
     const PayU = options.PayU || global.justadropPayU;
@@ -216,7 +216,7 @@
     } catch (error) {
       payuOk = false;
       payuSkipped = false;
-      warnings.push('PayU payment feed unavailable');
+      warnings.push('Payment feed unavailable');
     }
 
     const payuEntries = mapPayuTransactions(payuRaw, ledgerEntries, PayU, summarySuffixes);
@@ -232,8 +232,8 @@
     if (!payuSkipped && payuOk) {
       metaParts.push(
         provisionalPayuReceived > 0
-          ? 'PayU captured (provisional): ' + money(provisionalPayuReceived) + ' — not in verified totals'
-          : 'PayU feed checked; no provisional rows',
+          ? 'Payments captured (provisional): ' + money(provisionalPayuReceived) + ' — not in verified totals'
+          : 'Payment feed checked; no provisional rows',
       );
     }
     if (warnings.length) metaParts.push('Note: ' + warnings.join('; '));

@@ -4,7 +4,7 @@ Thanks for considering a contribution to justadrop. Small, focused improvements 
 
 ## Before you start
 
-- Read the [README](README.md) to understand the static-site and PayU Worker architecture.
+- Read the [README](README.md) to understand the static-site and payment Worker architecture.
 - Read the [Code of Conduct](CODE_OF_CONDUCT.md).
 - Search existing [issues](https://github.com/zhravan/juztadrop/issues) and pull requests so work is not duplicated.
 - For substantial changes, open an issue first to discuss scope and the expected user impact.
@@ -63,13 +63,13 @@ The GitHub Actions validation workflow runs on pushes and pull requests. The Pag
 
 This repository is public, and GitHub Pages publishes the website files, including `data/ledger/`, to everyone.
 
-- Never commit PayU merchant keys or salts, Cloudflare API tokens, passwords, private keys, `.env` files or real `.dev.vars` files.
+- Never commit payment merchant keys or salts, Cloudflare API tokens, passwords, private keys, `.env` files or real `.dev.vars` files.
 - Never put secrets in HTML, JavaScript, JSON, workflow files, issue comments, screenshots or commit messages.
 - Never use real payer, contributor or beneficiary data in test fixtures, example records or screenshots.
 - Do not add unmasked references, bank details, UPI IDs, phone numbers, email addresses, residential addresses, identity documents or private receipts.
 - Do not publish a contributor name unless permission to display it has been obtained and recorded. Otherwise use `Anonymous contributor`.
 - Ledger changes must be based on reconciled source records. Do not add made-up, sample or estimated amounts to the live ledger.
-- Do not expose raw PayU API responses or add payment mutation endpoints to the public Worker.
+- Do not expose raw payment API responses or add payment mutation endpoints to the public Worker.
 
 If a proposed change requires sensitive data, describe the required data shape with synthetic values instead.
 
