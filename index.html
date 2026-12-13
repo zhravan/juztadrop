@@ -36,199 +36,296 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./assets/site.css" />
     <link rel="stylesheet" href="./assets/forms.css" />
     <link rel="stylesheet" href="./assets/home.css" />
-    <link rel="stylesheet" href="./assets/story.css" />
   </head>
-  <body>
+  <body class="home">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="top">
       <div class="wrap top__inner">
         <a class="brand" href="./" aria-label="Just A Drop home">
-          <img
-            src="./assets/justadrop-logo.png"
-            alt="Just A Drop"
-            width="51"
-            height="40"
-            decoding="async"
-            fetchpriority="high"
-          />
+          <span class="brand__mark">
+            <img
+              src="./assets/justadrop-logo.png"
+              alt=""
+              width="1024"
+              height="799"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </span>
+          <span class="brand__word">Just A Drop</span>
         </a>
-        <button
-        class="menu-toggle"
-        id="menuToggle"
-          type="button"
-        aria-label="Open navigation"
-        aria-expanded="false"
-      >
-        <span></span><span></span><span></span>
-      </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
         <nav class="nav" id="siteNav" aria-label="Primary">
-          <a href="./" class="active" aria-current="page">Home</a>
           <a href="./story.html">Our Story</a>
           <a href="./transparency.html">Transparency</a>
           <a href="./contribute.html">Volunteer</a>
-          <a href="./contribute.html#give-financial" class="nav-cta">Contribute</a>
-      </nav>
+          <a href="./contribute.html#give-financial" class="nav-cta">
+            <svg class="nav-cta__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4.6-7 9-7 9z" />
+            </svg>
+            Contribute
+          </a>
+        </nav>
       </div>
     </header>
     <main class="wrap" id="main-content">
       <section class="home-hero">
         <div class="home-hero__copy">
-          <p class="eyebrow">Initiative</p>
-          <h1>Just A Drop</h1>
-          <p class="lead">Just a Drop of water might fill someone&rsquo;s thirst.</p>
-          <p class="prose">
+          <p class="home-eyebrow">A community-led initiative</p>
+          <h1>A little from each of us.<br />A lot for <em>someone.</em></h1>
+          <p class="home-hero__text">
             Save ₹1 from daily spending, set it aside for a month, and you&rsquo;ll have about ₹30 to share with
             someone who needs it. Together we can.
           </p>
           <div class="btn-group">
-            <a class="btn btn--primary" href="./contribute.html">Volunteer or contribute</a>
-            <a class="btn btn--secondary" href="./story.html">Our story</a>
+            <a class="btn btn--primary" href="./contribute.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="9" r="2.2" />
+                <circle cx="16" cy="9" r="2.2" />
+                <circle cx="12" cy="8" r="2.2" />
+                <path d="M4.5 18.5c.6-2.4 2.4-3.6 4.6-3.6.7 0 1.3.1 1.8.4M19.5 18.5c-.6-2.4-2.4-3.6-4.6-3.6-.7 0-1.3.1-1.8.4M8.2 18.6c.7-2.2 2.2-3.3 3.8-3.3s3.1 1.1 3.8 3.3" />
+              </svg>
+              Volunteer or contribute
+            </a>
+            <a class="btn btn--secondary" href="./story.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="8.25" />
+                <path d="M10.2 8.8v6.4L16 12l-5.8-3.2z" fill="currentColor" stroke="none" />
+              </svg>
+              Our story
+            </a>
           </div>
         </div>
-        <figure class="story-visual story-visual--static">
-          <svg class="scene-art" viewBox="0 0 620 410" role="img" aria-labelledby="heroIllustrationTitle">
-            <title id="heroIllustrationTitle">Water drop illustration with ripples</title>
-            <path d="M306 47C306 47 190 181 190 253a116 116 0 0 0 232 0C422 181 306 47 306 47Z" fill="#D4DAF5" stroke="#1E1C1C" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M250 245c0-24 19-43 43-43" fill="none" stroke="#fffdf7" stroke-width="13" stroke-linecap="round"/>
-            <path d="M269 274q13 15 26 0M326 274q13 15 26 0" fill="none" stroke="#1E1C1C" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M294 301q12 12 24 0" fill="none" stroke="#1E1C1C" stroke-width="2" stroke-linecap="round"/>
-            <path d="M111 330q195 62 390 0" fill="none" stroke="#1E1C1C" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M150 354q155 42 310 0" fill="none" stroke="#1E1C1C" stroke-width="1.75" stroke-linecap="round"/>
-            <path d="m113 118 13 26 28 4-21 19 5 28-25-14-25 14 5-28-21-19 28-4Z" fill="#EDE6F5" stroke="#1E1C1C" stroke-width="1.75" stroke-linejoin="round"/>
-            <path d="m487 119 9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3Z" fill="#FCE8F0" stroke="#1E1C1C" stroke-width="1.75" stroke-linejoin="round"/>
-            <circle cx="470" cy="287" r="12" fill="#E6EAF7" stroke="#1E1C1C" stroke-width="1.75"/>
-            <circle cx="147" cy="263" r="9" fill="#EDE6F5" stroke="#1E1C1C" stroke-width="1.75"/>
-              </svg>
+        <figure class="hero-art">
+          <svg viewBox="0 0 640 600" role="img" aria-labelledby="heroArtTitle">
+            <title id="heroArtTitle">A volunteer wrapping a neighbour in a warm blanket</title>
+            <defs>
+              <clipPath id="heroDrop">
+                <path d="M292 58c-70 18-150 110-162 214-14 112 48 214 162 232 118 18 214-62 224-168 8-86-22-168-78-230-28-32-86-62-146-48z" />
+              </clipPath>
+              <clipPath id="blanketClip">
+                <path d="M168 318c18-36 70-58 124-48 48 8 86 40 96 86 8 70-30 130-104 142-78 12-150-28-162-96-8-40 16-66 46-84z" />
+              </clipPath>
+              <filter id="heroShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#43186e" flood-opacity="0.16" />
+              </filter>
+              <linearGradient id="heroSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f3e2b8" />
+                <stop offset="0.45" stop-color="#d5e4ae" />
+                <stop offset="1" stop-color="#7ea45a" />
+              </linearGradient>
+            </defs>
+            <g stroke="#5a2784" stroke-width="16" stroke-linecap="round">
+              <path d="M430 118V42" />
+              <path d="M458 132l48-42" />
+              <path d="M478 160l62-18" />
+              <path d="M404 108l-36-52" />
+              <path d="M486 108l46-36" />
+              <path d="M392 146l-58-28" />
+            </g>
+            <path
+              d="M292 58c-70 18-150 110-162 214-14 112 48 214 162 232 118 18 214-62 224-168 8-86-22-168-78-230-28-32-86-62-146-48z"
+              fill="#fff"
+              filter="url(#heroShadow)"
+            />
+            <g clip-path="url(#heroDrop)">
+              <rect x="80" y="40" width="460" height="500" fill="url(#heroSky)" />
+              <ellipse cx="210" cy="150" rx="90" ry="54" fill="#f7edd2" opacity="0.9" />
+              <ellipse cx="430" cy="120" rx="70" ry="46" fill="#9bb86e" />
+              <ellipse cx="160" cy="200" rx="54" ry="36" fill="#8aaf5c" />
+              <ellipse cx="300" cy="500" rx="210" ry="78" fill="#6f984c" />
+              <g clip-path="url(#blanketClip)">
+                <rect x="140" y="270" width="280" height="230" fill="#9a3354" />
+                <g fill="#1e3f86">
+                  <rect x="140" y="286" width="280" height="16" />
+                  <rect x="140" y="330" width="280" height="16" />
+                  <rect x="140" y="374" width="280" height="16" />
+                  <rect x="140" y="418" width="280" height="16" />
+                  <rect x="168" y="270" width="16" height="230" />
+                  <rect x="220" y="270" width="16" height="230" />
+                  <rect x="272" y="270" width="16" height="230" />
+                  <rect x="324" y="270" width="16" height="230" />
+                </g>
+                <g fill="#f6f1e6" opacity="0.9">
+                  <rect x="140" y="308" width="280" height="5" />
+                  <rect x="140" y="352" width="280" height="5" />
+                  <rect x="140" y="396" width="280" height="5" />
+                  <rect x="196" y="270" width="5" height="230" />
+                  <rect x="248" y="270" width="5" height="230" />
+                  <rect x="300" y="270" width="5" height="230" />
+                </g>
+              </g>
+              <circle cx="262" cy="292" r="34" fill="#e4b48e" />
+              <path d="M230 286c4-26 22-42 38-42 18 0 34 14 38 34-6-14-18-20-30-18-14 2-24 14-28 28-2 6-14 4-18-2z" fill="#f7f4ef" />
+              <path d="M248 292c1 3 3 5 6 5M278 292c1 3 3 5 6 5" fill="none" stroke="#6b4636" stroke-width="2" stroke-linecap="round" />
+              <path d="M252 310c8 7 16 8 26 2" fill="none" stroke="#c47b73" stroke-width="2" stroke-linecap="round" />
+              <path d="M338 268c10 36 6 72-8 96 22 6 58 10 90 28 10 6 20-2 16-12-8-42-22-84-52-108-14-12-34-14-46-4z" fill="#f7f8fb" />
+              <path d="M332 286c-18 18-12 46 6 58" fill="none" stroke="#e4b48e" stroke-width="12" stroke-linecap="round" />
+              <circle cx="372" cy="228" r="30" fill="#d7a27c" />
+              <path d="M346 220c4-24 22-36 42-30 16 4 26 20 22 36-12-14-28-16-40-8-8 6-16 4-24 2z" fill="#2a221e" />
+              <path d="M400 208c16 10 20 28 8 40" fill="none" stroke="#2a221e" stroke-width="8" stroke-linecap="round" />
+              <circle cx="362" cy="232" r="7" fill="none" stroke="#243044" stroke-width="2" />
+              <circle cx="384" cy="230" r="7" fill="none" stroke="#243044" stroke-width="2" />
+              <path d="M369 232h8" stroke="#243044" stroke-width="2" />
+              <path d="M364 246c7 6 16 6 22 1" fill="none" stroke="#c47b73" stroke-width="2" stroke-linecap="round" />
+            </g>
+            <path
+              d="M292 58c-70 18-150 110-162 214-14 112 48 214 162 232 118 18 214-62 224-168 8-86-22-168-78-230-28-32-86-62-146-48z"
+              fill="none"
+              stroke="#fff"
+              stroke-width="10"
+            />
+            <path d="M468 300c62 8 108 64 92 132" fill="none" stroke="#e31370" stroke-width="16" stroke-linecap="round" />
+          </svg>
         </figure>
       </section>
 
-      <section class="section home-initiative" aria-labelledby="initiativeTitle">
-        <h2 class="section-title" id="initiativeTitle">How the initiative works</h2>
-        <div class="editorial-grid editorial-grid--3">
-          <article class="editorial-card">
-            <span class="editorial-card__num">01</span>
-            <h3>Save ₹1 every day</h3>
-            <p>
-              Put aside ₹1 from daily expenditure. Over a month that becomes about ₹30, your share for someone less
-              privileged.
-            </p>
+      <section class="home-steps" aria-labelledby="initiativeTitle">
+        <h2 id="initiativeTitle">How the initiative works</h2>
+        <div class="home-steps__grid">
+          <article class="home-step">
+            <span class="home-step__icon" aria-hidden="true">
+              <svg viewBox="0 0 72 72">
+                <path d="M36 8c0 0-20 22-20 34a20 20 0 0 0 40 0C56 30 36 8 36 8z" fill="#d7ecfb" />
+                <ellipse cx="30" cy="40" rx="7" ry="7" fill="none" stroke="#2f6fad" stroke-width="2" />
+                <ellipse cx="42" cy="46" rx="6" ry="6" fill="none" stroke="#2f6fad" stroke-width="2" />
+                <path d="M30 37v6M27 40h6M42 43.5v5M39.5 46h5" stroke="#2f6fad" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div>
+              <h3><span>01</span> Save ₹1 every day</h3>
+              <p>
+                Put aside ₹1 from daily expenditure. Over a month that becomes about ₹30, your share for someone less
+                privileged.
+              </p>
+            </div>
           </article>
-          <article class="editorial-card">
-            <span class="editorial-card__num">02</span>
-            <h3>Our motto</h3>
-            <p>
-              A small step from our side: extend a helping hand to people who need support and are not getting it
-              elsewhere.
-            </p>
+          <article class="home-step">
+            <span class="home-step__icon" aria-hidden="true">
+              <svg viewBox="0 0 72 72">
+                <path d="M36 8c0 0-20 22-20 34a20 20 0 0 0 40 0C56 30 36 8 36 8z" fill="#f8d5e4" />
+                <path d="M26 40c2-6 6-8 10-6 2 4 0 8-4 10M46 40c-2-6-6-8-10-6-2 4 0 8 4 10" fill="none" stroke="#c2185b" stroke-width="2" stroke-linecap="round" />
+                <path d="M30 44h12" stroke="#c2185b" stroke-width="2" stroke-linecap="round" />
+                <path d="M24 48c4 2 8 2 12 0M36 48c4 2 8 2 12 0" fill="none" stroke="#c2185b" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div>
+              <h3><span>02</span> Our motto</h3>
+              <p>
+                A small step from our side: extend a helping hand to people who need support and are not getting it
+                elsewhere.
+              </p>
+            </div>
           </article>
-          <article class="editorial-card">
-            <span class="editorial-card__num">03</span>
-            <h3>Volunteer together</h3>
-            <p>
-              Savings go toward making someone&rsquo;s life better. Start &ldquo;Just A Drop&rdquo; in your circle, or
-              join our community.
-            </p>
+          <article class="home-step">
+            <span class="home-step__icon" aria-hidden="true">
+              <svg viewBox="0 0 72 72">
+                <path d="M36 8c0 0-20 22-20 34a20 20 0 0 0 40 0C56 30 36 8 36 8z" fill="#e6dff6" />
+                <circle cx="28" cy="38" r="4" fill="none" stroke="#5b2a86" stroke-width="2" />
+                <circle cx="44" cy="38" r="4" fill="none" stroke="#5b2a86" stroke-width="2" />
+                <circle cx="36" cy="34" r="4.5" fill="none" stroke="#5b2a86" stroke-width="2" />
+                <path d="M22 52c2-5 5-7 8-7M50 52c-2-5-5-7-8-7M30 52c1.5-5 4-7 6-7s4.5 2 6 7" fill="none" stroke="#5b2a86" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div>
+              <h3><span>03</span> Volunteer together</h3>
+              <p>
+                Savings go toward making someone&rsquo;s life better. Start &ldquo;Just A Drop&rdquo; in your circle, or
+                join our community.
+              </p>
+            </div>
           </article>
         </div>
-        <a class="text-link" href="./story.html">Full story →</a>
       </section>
 
-      <section class="section section--sage home-about-teaser" aria-labelledby="aboutTeaserTitle">
-        <h2 class="section-title" id="aboutTeaserTitle">About us</h2>
-        <p class="lead">
-          A bunch of young buds with a common mindset, contributing towards the betterment of society.
-        </p>
-        <div class="prose">
+      <section class="home-ledger" aria-labelledby="fundsTitle">
+        <div class="home-ledger__copy">
+          <h2 id="fundsTitle">Every rupee, accounted for.</h2>
           <p>
             We collect monthly savings, pool them for social service, urgent requests, and fundraisers, and publish
-            verified money on the <a href="./transparency.html">transparency ledger</a>.
+            verified money on the transparency ledger.
           </p>
         </div>
-      </section>
-
-      <section class="section" aria-labelledby="fundsTitle">
-        <h2 class="section-title" id="fundsTitle">Totals</h2>
         <p class="visually-hidden" id="totalsGlossary">
           Total received, total spent, and available balance from the public ledger.
         </p>
         <div
-          class="stat-grid stat-grid--home"
+          class="stat-grid stat-grid--home home-ledger__stats"
           aria-labelledby="fundsTitle"
           aria-describedby="totalsGlossary fundsMeta"
           aria-busy="true"
         >
-          <article class="stat-card stat-card--focus">
-            <span class="stat-card__label">Available balance</span>
-            <p class="stat-card__value" id="balance">…</p>
-            </article>
-          <article class="stat-card">
-            <span class="stat-card__label">Total received</span>
-            <p class="stat-card__value" id="homeReceived">…</p>
-            </article>
-          <article class="stat-card">
-            <span class="stat-card__label">Total spent</span>
-            <p class="stat-card__value" id="homeSpent">…</p>
-            </article>
-          </div>
-        <p class="stat-meta" id="fundsMeta" role="status" aria-live="polite">Loading totals…</p>
-        <a class="text-link" href="./transparency.html">See every entry →</a>
+          <article class="home-stat">
+            <span class="home-stat__icon home-stat__icon--balance" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="6" width="18" height="13" rx="2" />
+                <path d="M3 10h18M7 15h4" />
+              </svg>
+            </span>
+            <span class="home-stat__text">
+              <span class="home-stat__label">Available balance</span>
+              <p class="home-stat__value" id="balance">…</p>
+            </span>
+          </article>
+          <article class="home-stat">
+            <span class="home-stat__icon home-stat__icon--in" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v12M7 12l5 5 5-5" />
+              </svg>
+            </span>
+            <span class="home-stat__text">
+              <span class="home-stat__label">Total received</span>
+              <p class="home-stat__value" id="homeReceived">…</p>
+            </span>
+          </article>
+          <article class="home-stat">
+            <span class="home-stat__icon home-stat__icon--out" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19V7M7 12l5-5 5 5" />
+              </svg>
+            </span>
+            <span class="home-stat__text">
+              <span class="home-stat__label">Total spent</span>
+              <p class="home-stat__value" id="homeSpent">…</p>
+            </span>
+          </article>
+        </div>
+        <a class="home-ledger__link" href="./transparency.html">See every entry →</a>
+        <p class="home-ledger__meta stat-meta" id="fundsMeta" role="status" aria-live="polite">Loading totals…</p>
       </section>
     </main>
-    <footer class="wrap site-footer">
-      <div class="site-footer__grid">
-        <div>
-          <a class="site-footer__brand" href="./">just a drop.</a>
-          <p class="site-footer__tagline">Together we can: small savings, shared impact, public ledger.</p>
-        </div>
-        <div>
-          <h3>Explore</h3>
-          <ul>
-            <li><a href="./">Home</a></li>
-            <li><a href="./story.html">Our Story</a></li>
-            <li><a href="./transparency.html">Transparency</a></li>
-            <li><a href="./contribute.html">Volunteer</a></li>
-          </ul>
-        </div>
-          <div>
-          <h3>Get in touch</h3>
-          <ul>
-            <li>
-              <a class="footer-link" href="mailto:justadrop2020@gmail.com">
-                <svg class="footer-link__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 6h16v12H4z" /><path d="m4 7 8 6 8-6" />
-                </svg>
-                justadrop2020@gmail.com
-              </a>
-            </li>
-            <li>
-              <a class="footer-link" href="https://www.instagram.com/justadrop/?hl=en" target="_blank" rel="noopener">
-                <svg class="footer-link__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                </svg>
-                Instagram @justadrop
-              </a>
-            </li>
-            <li>
-              <a class="footer-link" href="https://github.com/zhravan/juztadrop" target="_blank" rel="noopener">
-                <svg class="footer-link__icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none">
-                  <path
-                    d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.12-1.47-1.12-1.47-.92-.63.07-.62.07-.62 1.02.07 1.55 1.05 1.55 1.05.9 1.55 2.36 1.1 2.94.84.09-.66.35-1.1.64-1.35-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.8c.85 0 1.7.11 2.5.33 1.9-1.3 2.74-1.03 2.74-1.03.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"
-                  />
-                </svg>
-                Open source on GitHub
-              </a>
-            </li>
-          </ul>
-        </div>
-        </div>
-      <p class="site-footer__closing">© Just A Drop.</p>
+    <footer class="home-footer">
+      <svg class="home-footer__wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#4a1874" d="M0 54C160 18 280 78 460 48 680 10 820 72 1040 46 1200 26 1320 58 1440 34V90H0Z" />
+      </svg>
+      <div class="wrap home-footer__inner">
+        <a class="home-footer__brand" href="./">
+          <span class="brand__mark">
+            <img src="./assets/justadrop-logo.png" alt="" width="1024" height="799" decoding="async" />
+          </span>
+          <span class="brand__word">Just A Drop</span>
+        </a>
+        <p class="home-footer__tagline">A community that turns everyday savings into real help.</p>
+        <nav class="home-footer__nav" aria-label="Footer">
+          <a href="./story.html">Our Story</a>
+          <a href="./transparency.html">Transparency</a>
+          <a href="./contribute.html">Volunteer</a>
+          <a class="home-footer__cta" href="./contribute.html#give-financial">
+            Contribute
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4.6-7 9-7 9z" />
+            </svg>
+          </a>
+        </nav>
+      </div>
     </footer>
     <script src="./assets/payu-transparency.js" defer></script>
     <script src="./assets/home-funds.js" defer></script>
