@@ -468,13 +468,16 @@
 .home-feature__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 22px;
-  margin-top: 18px;
+  gap: 12px;
+  margin-top: 20px;
 }
 
-.home-feature .home-ledger__link {
-  display: inline-block;
-  margin-top: 0;
+.home-feature__actions.btn-group {
+  margin-top: 20px;
+}
+
+.home-feature__actions .btn {
+  text-decoration: none;
 }
 
 .home-initiative__poster {

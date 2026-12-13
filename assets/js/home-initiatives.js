@@ -73,13 +73,13 @@
       season +
       summary +
       activitiesMarkup(item) +
-      '<div class="home-feature__actions">' +
-      '<a class="home-ledger__link" href="' +
+      '<div class="home-feature__actions btn-group">' +
+      '<a class="btn btn--primary" href="' +
       Initiatives.esc(item.contributeHref) +
-      '">Support this initiative →</a>' +
-      '<a class="home-ledger__link" href="' +
+      '">Support this initiative</a>' +
+      '<a class="btn btn--secondary" href="' +
       Initiatives.esc(item.ledgerHref) +
-      '">See the public ledger →</a>' +
+      '">See the public ledger</a>' +
       '</div></div>' +
       posterMarkup(item, false) +
       '</article>'
