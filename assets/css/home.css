@@ -199,9 +199,52 @@
   color: var(--home-purple);
 }
 
+.home-feature__season {
+  margin-top: 10px !important;
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--home-magenta);
+}
+
+.home-feature__list {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  max-width: 28rem;
+}
+
+.home-feature__list li {
+  position: relative;
+  padding-left: 1.1rem;
+  color: #3d3748;
+  line-height: 1.5;
+}
+
+.home-feature__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--home-magenta);
+}
+
+.home-feature__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: 18px;
+}
+
 .home-feature .home-ledger__link {
   display: inline-block;
-  margin-top: 16px;
+  margin-top: 0;
 }
 
 .home .btn-group {

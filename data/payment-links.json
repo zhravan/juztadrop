@@ -3,8 +3,8 @@
   "description": "Public activity names for payment links. Map udf1 slugs or payment-link invoice ids (lowercase) in labels. Prefer explicit identifiers; do not invent campaigns from date ranges.",
   "labels": {
     "general": "General community fund",
-    "secret-santa-2026": "justadrop Secret Santa Event",
-    "inv90023a9d086449d9aa93faca42e8c902": "justadrop Secret Santa Event"
+    "secret-santa-2026": "Secret Santa 2026–27",
+    "inv90023a9d086449d9aa93faca42e8c902": "Secret Santa 2026–27"
   },
   "default_income_activity": "Community contribution",
   "fallback_by_date": []
