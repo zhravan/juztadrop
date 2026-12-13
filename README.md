@@ -17,7 +17,7 @@
 
 ## About
 
-justadrop is a community initiative that brings people together to support people in need through small contributions.
+justadrop is a community initiative, active since June 2020, that brings people together to support people in need through small contributions. The public ledger on this site covers verified money from the digital platform period onward.
 
 This repository contains the website and its public transparency layer. Built with plain HTML, CSS and JavaScript.
 
