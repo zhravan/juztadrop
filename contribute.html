@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#223997" />
+    <meta name="theme-color" content="#4a1874" />
     <link rel="icon" type="image/png" href="./assets/justadrop-favicon-32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="./assets/justadrop-favicon.png" sizes="48x48" />
     <link rel="apple-touch-icon" href="./assets/justadrop-apple-touch-icon.png" />
@@ -33,7 +33,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./assets/site.css" />
@@ -45,7 +45,10 @@
     <header class="top">
       <div class="wrap top__inner">
         <a class="brand" href="./" aria-label="Just A Drop home">
-          <img src="./assets/justadrop-logo.png" alt="Just A Drop" width="51" height="40" decoding="async" />
+          <span class="brand__mark">
+            <img src="./assets/justadrop-logo.png" alt="" width="1024" height="799" decoding="async" />
+          </span>
+          <span class="brand__word">Just A Drop</span>
         </a>
         <button
           class="menu-toggle"
@@ -61,7 +64,12 @@
           <a href="./story.html">Our Story</a>
           <a href="./transparency.html">Transparency</a>
           <a href="./contribute.html" class="active" aria-current="page">Volunteer</a>
-          <a href="./contribute.html#give-financial" class="nav-cta">Contribute</a>
+          <a href="./contribute.html#give-financial" class="nav-cta">
+            <svg class="nav-cta__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4.6-7 9-7 9z" />
+            </svg>
+            Contribute
+          </a>
         </nav>
       </div>
     </header>
@@ -158,55 +166,30 @@
       </section>
     </main>
 
-    <footer class="wrap site-footer">
-      <div class="site-footer__grid">
-        <div>
-          <a class="site-footer__brand" href="./">just a drop.</a>
-          <p class="site-footer__tagline">Together we can: small savings, shared impact, public ledger.</p>
-        </div>
-        <div>
-          <h3>Explore</h3>
-          <ul>
-            <li><a href="./">Home</a></li>
-            <li><a href="./story.html">Our Story</a></li>
-            <li><a href="./transparency.html">Transparency</a></li>
-            <li><a href="./contribute.html">Volunteer</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Get in touch</h3>
-          <ul>
-            <li>
-              <a class="footer-link" href="mailto:justadrop2020@gmail.com">
-                <svg class="footer-link__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 6h16v12H4z" /><path d="m4 7 8 6 8-6" />
-                </svg>
-                justadrop2020@gmail.com
-              </a>
-            </li>
-            <li>
-              <a class="footer-link" href="https://www.instagram.com/justadrop/?hl=en" target="_blank" rel="noopener">
-                <svg class="footer-link__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                </svg>
-                Instagram @justadrop
-              </a>
-            </li>
-            <li>
-              <a class="footer-link" href="https://github.com/zhravan/juztadrop" target="_blank" rel="noopener">
-                <svg class="footer-link__icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none">
-                  <path
-                    d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.12-1.47-1.12-1.47-.92-.63.07-.62.07-.62 1.02.07 1.55 1.05 1.55 1.05.9 1.55 2.36 1.1 2.94.84.09-.66.35-1.1.64-1.35-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.8c.85 0 1.7.11 2.5.33 1.9-1.3 2.74-1.03 2.74-1.03.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"
-                  />
-                </svg>
-                Open source on GitHub
-              </a>
-            </li>
-          </ul>
-        </div>
+    <footer class="home-footer">
+      <svg class="home-footer__wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#4a1874" d="M0 54C160 18 280 78 460 48 680 10 820 72 1040 46 1200 26 1320 58 1440 34V90H0Z" />
+      </svg>
+      <div class="wrap home-footer__inner">
+        <a class="home-footer__brand" href="./">
+          <span class="brand__mark">
+            <img src="./assets/justadrop-logo.png" alt="" width="1024" height="799" decoding="async" />
+          </span>
+          <span class="brand__word">Just A Drop</span>
+        </a>
+        <p class="home-footer__tagline">A community that turns everyday savings into real help.</p>
+        <nav class="home-footer__nav" aria-label="Footer">
+          <a href="./story.html">Our Story</a>
+          <a href="./transparency.html">Transparency</a>
+          <a href="./contribute.html" aria-current="page">Volunteer</a>
+          <a class="home-footer__cta" href="./contribute.html#give-financial">
+            Contribute
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4.6-7 9-7 9z" />
+            </svg>
+          </a>
+        </nav>
       </div>
-      <p class="site-footer__closing">© Just A Drop.</p>
     </footer>
     <script src="./assets/contribute-upi.js" defer></script>
     <script src="./assets/site-nav.js" defer></script>

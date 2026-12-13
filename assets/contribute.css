@@ -14,8 +14,8 @@
 .upi-payee {
   padding: var(--space-4);
   border-radius: var(--radius);
-  background: var(--sage-soft);
-  border: 1px solid rgba(34, 57, 151, 0.12);
+  background: #f6f1fa;
+  border: 1px solid rgba(67, 24, 110, 0.12);
 }
 
 .upi-payee__label {
@@ -37,7 +37,7 @@
   font-family: var(--font-mono);
   font-size: clamp(1rem, 3.5vw, 1.125rem);
   font-weight: 600;
-  color: var(--forest);
+  color: var(--home-purple);
   word-break: break-all;
 }
 
@@ -88,15 +88,15 @@
 }
 
 .upi-amount-preset:hover {
-  border-color: var(--brand-blue-mid);
-  background: var(--sage-soft);
+  border-color: var(--home-purple);
+  background: #f6f1fa;
 }
 
 .upi-amount-preset[aria-pressed='true'] {
-  border-color: var(--forest);
-  background: var(--sage-soft);
-  color: var(--forest);
-  box-shadow: inset 0 0 0 1px var(--forest);
+  border-color: var(--home-purple);
+  background: #f6f1fa;
+  color: var(--home-purple);
+  box-shadow: inset 0 0 0 1px var(--home-purple);
 }
 
 .upi-amount-preset:focus-visible {
@@ -113,14 +113,14 @@
   font: inherit;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--forest);
+  color: var(--home-purple);
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .upi-amount-custom-toggle:hover {
-  color: var(--forest-hover);
+  color: #3b145f;
 }
 
 .upi-amount-custom-toggle:focus-visible {
@@ -185,12 +185,12 @@
   transform: translateY(-50%);
   font-size: 1.25rem;
   font-weight: 400;
-  color: var(--forest);
+  color: var(--home-purple);
 }
 
 .faq-item[open] summary {
   border-bottom: var(--border);
-  background: var(--sage-soft);
+  background: #f6f1fa;
 }
 
 .faq-item[open] summary::after {
@@ -215,7 +215,7 @@
   font-family: var(--font-mono);
   font-size: 1.125rem;
   font-weight: 600;
-  color: var(--forest);
+  color: var(--home-purple);
 }
 
 .is-note {

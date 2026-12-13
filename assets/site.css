@@ -1077,16 +1077,6 @@ h4 {
     font-size: 0.95rem;
     letter-spacing: 0.06em;
   }
-
-  .home-footer__tagline {
-    padding-left: 0;
-    border-left: 0;
-    max-width: none;
-  }
-
-  .home-footer__nav {
-    margin-left: 0;
-  }
 }
 
 .home-footer {
@@ -1174,4 +1164,16 @@ h4 {
 
 .home-footer__cta:hover {
   background: #f6f1fa;
+}
+
+@media (max-width: 960px) {
+  .home-footer__tagline {
+    padding-left: 0;
+    border-left: 0;
+    max-width: none;
+  }
+
+  .home-footer__nav {
+    margin-left: 0;
+  }
 }
