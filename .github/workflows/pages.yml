@@ -28,10 +28,17 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Assemble public site
+        run: |
+          mkdir -p _site
+          cp *.html _site/
+          cp -R assets data _site/
+          # Keep the live site free of Worker source, CI config, and docs-only files.
+
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy site
         id: deployment

@@ -64,7 +64,10 @@
   overflow: hidden;
   margin-top: -1px;
   padding: 28px 0 72px;
-  background: #f6f1fb;
+  background-color: #f6f1fb;
+  background-image: var(--dot-on-tint);
+  background-size: var(--dot-size);
+  background-position: var(--dot-position);
   text-align: center;
 }
 

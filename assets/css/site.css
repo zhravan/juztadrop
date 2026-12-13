@@ -72,6 +72,18 @@
   --color-error-bg: #fff8f8;
   --color-warning-bg: #fff4d6;
 
+  /* Site-wide dotted field */
+  --dot-purple: rgba(67, 24, 110, 0.12);
+  --dot-magenta: rgba(227, 19, 112, 0.055);
+  --dot-pattern:
+    radial-gradient(var(--dot-purple) 1.1px, transparent 1.25px),
+    radial-gradient(var(--dot-magenta) 1.15px, transparent 1.3px);
+  --dot-size: 17px 17px, 34px 34px;
+  --dot-position: 0 0, 8.5px 8.5px;
+  --dot-on-tint:
+    radial-gradient(rgba(67, 24, 110, 0.1) 1.05px, transparent 1.2px),
+    radial-gradient(rgba(227, 19, 112, 0.045) 1.1px, transparent 1.25px);
+
   /* Legacy aliases (transparency + scripts) */
   --paper: var(--ivory);
   --paper-2: var(--white);
@@ -109,7 +121,7 @@
 
 html {
   scroll-behavior: smooth;
-  background: var(--ivory);
+  background: #fbfafc;
 }
 
 body.nav-open {
@@ -118,13 +130,44 @@ body.nav-open {
 
 body {
   margin: 0;
-  background: #fff;
   color: #2c2433;
   font-family: var(--font-sans);
   font-size: var(--text-base);
   font-weight: 400;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  /* Soft dual-scale dotted field across the whole site.
+     Use longhands so later page rules cannot wipe the pattern
+     with a `background` shorthand. */
+  background-color: #fbfafc;
+  background-image: var(--dot-pattern);
+  background-size: var(--dot-size);
+  background-position: var(--dot-position);
+  background-repeat: repeat;
+  background-attachment: fixed;
+}
+
+body.home,
+body.story {
+  background-color: #fbfafc;
+  background-image: var(--dot-pattern);
+  background-size: var(--dot-size);
+  background-position: var(--dot-position);
+  background-repeat: repeat;
+}
+
+@media (max-width: 960px) {
+  body {
+    /* Fixed backgrounds can jank on mobile Safari */
+    background-attachment: scroll;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  body {
+    background-image: none;
+    background-color: #fff;
+  }
 }
 
 /* Reading copy: justify on wider screens only. Short UI labels stay left. */
@@ -1137,7 +1180,12 @@ h4 {
   position: relative;
   margin-top: 72px;
   padding: 18px 0 28px;
-  background: var(--home-purple-deep);
+  background-color: var(--home-purple-deep);
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.12) 1.05px, transparent 1.2px),
+    radial-gradient(rgba(255, 194, 220, 0.08) 1.1px, transparent 1.25px);
+  background-size: var(--dot-size);
+  background-position: var(--dot-position);
   color: #fff;
 }
 

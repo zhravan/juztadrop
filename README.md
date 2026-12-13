@@ -1,7 +1,7 @@
 <samp>
 
 <p align="center">
-  <img src="assets/justadrop-logo.png" alt="justadrop" width="260" />
+  <img src="assets/brand/justadrop-logo.png" alt="justadrop" width="260" />
 </p>
 
 <h2 align="center">Small contributions. Shared impact.</h2>
@@ -21,6 +21,33 @@ justadrop is a community initiative that brings people together to support peopl
 
 This repository contains the website and its public transparency layer. Built with plain HTML, CSS and JavaScript.
 
+## Project structure
+
+```text
+.
+├── index.html                 # Home
+├── story.html                 # Our Story
+├── transparency.html          # Public ledger
+├── contribute.html            # Volunteer / contribute
+├── updates.html               # Community updates (draft)
+├── assets/
+│   ├── brand/                 # Logo, favicons
+│   ├── css/                   # Shared and page styles
+│   ├── js/                    # Site scripts
+│   └── images/
+│       ├── stories/           # Carousel / cause photos
+│       ├── pages/             # Page-specific photos
+│       └── archive/           # Unused assets (not linked)
+├── data/
+│   ├── ledger.json            # Reviewed public ledger
+│   └── payment-links.json     # PayU activity labels
+├── workers/
+│   └── payu-transparency/     # Cloudflare Worker (not published to Pages)
+└── .github/workflows/         # Pages deploy + contribution checks
+```
+
+GitHub Pages publishes only HTML, `assets/`, and `data/`. The Worker and repository docs stay in the repo but are not part of the public site artifact.
+
 ## Run locally
 
 ```bash
@@ -31,7 +58,7 @@ python3 -m http.server 8000
 
 Open <http://localhost:8000>.
 
-Share previews (Open Graph / Twitter) use absolute URLs for the published site (`https://zhravan.github.io/juztadrop/`) and `assets/justadrop-logo.png`. If the site moves to another domain, update the `canonical`, `og:url`, and `og:image` tags in each HTML page.
+Share previews (Open Graph / Twitter) use absolute URLs for the published site (`https://zhravan.github.io/juztadrop/`) and `assets/brand/justadrop-logo.png`. If the site moves to another domain, update the `canonical`, `og:url`, and `og:image` tags in each HTML page.
 
 ## Transparency
 

@@ -5,7 +5,6 @@
   --home-purple-deep: #4a1874;
   --home-magenta: #e31370;
   --home-muted: #5c5670;
-  background: #fff;
   color: #2c2433;
 }
 
@@ -376,7 +375,10 @@
   align-items: start;
   padding: 18px 18px 20px 10px;
   border-radius: 22px;
-  background: #f6f3fb;
+  background-color: #f6f3fb;
+  background-image: var(--dot-on-tint);
+  background-size: var(--dot-size);
+  background-position: var(--dot-position);
 }
 
 .home-step__icon {
@@ -425,7 +427,10 @@
   margin-top: 40px;
   padding: 28px 26px;
   border-radius: 28px;
-  background: #f3eef8;
+  background-color: #f3eef8;
+  background-image: var(--dot-on-tint);
+  background-size: var(--dot-size);
+  background-position: var(--dot-position);
 }
 
 .home-ledger h2 {

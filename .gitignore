@@ -13,6 +13,7 @@ workers/**/.wrangler/
 # Dependencies and generated output
 node_modules/
 dist/
+_site/
 coverage/
 
 # Local machine files

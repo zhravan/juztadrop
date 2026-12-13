@@ -2,10 +2,11 @@
 
 .join-page {
   padding-bottom: var(--space-12);
-  background:
+  background-color: transparent;
+  background-image:
     radial-gradient(520px 240px at 8% 18%, rgba(227, 19, 112, 0.05), transparent 70%),
-    radial-gradient(480px 280px at 92% 8%, rgba(91, 42, 134, 0.06), transparent 70%),
-    #fff;
+    radial-gradient(480px 280px at 92% 8%, rgba(91, 42, 134, 0.06), transparent 70%);
+  background-repeat: no-repeat;
 }
 
 .join-hero {
@@ -101,11 +102,17 @@
 }
 
 .join-card--give {
-  background: #f8eef8;
+  background-color: #f8eef8;
+  background-image: var(--dot-on-tint);
+  background-size: var(--dot-size);
+  background-position: var(--dot-position);
 }
 
 .join-card--time {
-  background: #e8eafc;
+  background-color: #e8eafc;
+  background-image: var(--dot-on-tint);
+  background-size: var(--dot-size);
+  background-position: var(--dot-position);
 }
 
 .join-card__icon {

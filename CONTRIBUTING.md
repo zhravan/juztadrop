@@ -21,6 +21,8 @@ python3 -m http.server 8000
 
 Visit <http://localhost:8000>.
 
+Keep new files in the existing layout: page HTML at the repo root, styles in `assets/css/`, scripts in `assets/js/`, brand marks in `assets/brand/`, photos in `assets/images/`, and public JSON in `data/`. The Cloudflare Worker stays under `workers/payu-transparency/` and is not part of the GitHub Pages artifact.
+
 The Cloudflare Worker is a separate project under `workers/payu-transparency/`. Follow its [README](workers/payu-transparency/README.md) for local development. Never use production credentials in a development environment.
 
 ## Suggested workflow
