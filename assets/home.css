@@ -195,11 +195,32 @@
   inset: 0;
   margin: 0;
   opacity: 0;
-  transition: opacity 0.45s ease;
+  transform: translateX(6%);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  z-index: 0;
 }
 
-.hero-carousel__slide.is-active {
+.hero-carousel__frame[data-dir='prev'] .hero-carousel__slide {
+  transform: translateX(-6%);
+}
+
+.hero-carousel__slide.is-active,
+.hero-carousel__frame[data-dir='prev'] .hero-carousel__slide.is-active,
+.hero-carousel__frame[data-dir='next'] .hero-carousel__slide.is-active {
   opacity: 1;
+  transform: none;
+  z-index: 2;
+}
+
+.hero-carousel__frame[data-dir='next'] .hero-carousel__slide.is-leaving {
+  opacity: 0;
+  transform: translateX(-6%);
+  z-index: 1;
+}
+
+.hero-carousel__frame[data-dir='prev'] .hero-carousel__slide.is-leaving {
+  opacity: 0;
+  transform: translateX(6%);
   z-index: 1;
 }
 
@@ -210,18 +231,43 @@
   object-fit: cover;
 }
 
+.hero-carousel__count {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--home-purple);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
 .hero-carousel__slide figcaption {
   position: absolute;
   right: 0;
   bottom: 0;
   left: 0;
   margin: 0;
-  padding: 36px 56px 16px;
-  background: linear-gradient(transparent, rgba(44, 20, 60, 0.78));
+  padding: 48px 56px 16px;
+  background: linear-gradient(transparent, rgba(44, 20, 60, 0.82));
   color: #fff;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   font-weight: 600;
   line-height: 1.35;
+}
+
+.hero-carousel__beat {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffd0e4;
 }
 
 .hero-carousel__btn {
@@ -281,8 +327,18 @@
   background: var(--home-magenta);
 }
 
+.hero-carousel__note {
+  margin: 14px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--home-muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-carousel__slide {
+  .hero-carousel__slide,
+  .hero-carousel__frame[data-dir='prev'] .hero-carousel__slide,
+  .hero-carousel__slide.is-leaving {
+    transform: none;
     transition: none;
   }
 }
